@@ -192,6 +192,18 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 #btn-back:active{transform:scale(.94)}
 #btn-back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sec-title{font-size:13px;font-weight:700;color:var(--sub);margin:18px 2px 10px;letter-spacing:.02em}
+/* ---- 请假记录 & 登记 ---- */
+.lv-row{display:flex;align-items:baseline;gap:10px;border-radius:var(--radius-xs);padding:11px 14px;margin-bottom:8px;animation:rise .4s var(--ease) both}
+.lv-row .lv-d{flex:none;font-size:12px;font-weight:700;color:var(--purple);font-variant-numeric:tabular-nums;background:rgba(120,110,200,.12);padding:3px 10px;border-radius:999px}
+.lv-row .lv-r{font-size:13.5px;line-height:1.6}
+.lv-form{border-radius:var(--radius);padding:16px 16px 14px;margin-top:12px}
+.lv-f-title{font-size:13px;font-weight:700;margin-bottom:12px}
+.lv-form label{display:block;font-size:11.5px;color:var(--sub);font-weight:600;margin-bottom:10px}
+.lv-form input,.lv-form textarea{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit;outline:none;resize:vertical;transition:border .2s,box-shadow .2s}
+.lv-form input:focus,.lv-form textarea:focus{border-color:#7c4ae8;box-shadow:0 0 0 3px rgba(124,74,232,.14)}
+#lv-copy{width:100%;height:42px;border:none;border-radius:11px;background:var(--grad);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(109,74,232,.32);transition:transform .16s var(--ease)}
+#lv-copy:active{transform:scale(.96)}
+.lv-note{font-size:11px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.6}
 
 /* ---- 大图（毛玻璃暗场） ---- */
 #lb{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
@@ -324,10 +336,11 @@ const THEME={
 };
 /* ======================================== */
 
-/* 球员档案：名单待教练提供——name姓名/age年龄/pos场上位置/perf表现，填好即在档案页显示；
-   个人照文件名以 p<号码>_ 开头（如 p7_xxxx.jpg）会自动归到该球员名下 */
+/* 球员档案：名单待教练提供——name姓名/birth出生年月(格式2015-06)/pos场上位置/perf表现，填好即在档案页显示；
+   个人照文件名以 p<号码>_ 开头（如 p7_xxxx.jpg）会自动归到该球员名下；
+   leaves请假记录：{d:'2026-09-20',r:'原因'}，按时间倒序展示 */
 const PLAYER_ICON='<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></svg>';
-const PLAYERS=Array.from({length:25},(_,i)=>({num:i+1,name:"",age:"",pos:"",perf:""}));
+const PLAYERS=Array.from({length:25},(_,i)=>({num:i+1,name:"",birth:"",pos:"",perf:"",leaves:[]}));
 
 const $=s=>document.querySelector(s);
 const gate=$("#gate"), app=$("#app"), albumsBox=$("#albums"), lb=$("#lb"), drawer=$("#drawer"), mask=$("#drawer-mask");
@@ -580,6 +593,18 @@ function playerPhotos(p){
   const re=new RegExp("^p0*"+p.num+"[_-]","i");
   return photos.filter(x=>x.a==="个人照"&&re.test(x.u.split("/").pop()));
 }
+/* 出生年月：'2015-06' → '2015年6月（11岁）' */
+function fmtBirth(b){
+  if(!b)return"—";
+  const m=/^(\d{4})(?:-(\d{1,2}))?$/.exec(String(b).trim());
+  if(!m)return String(b);
+  let s=+m[1]+"年"+(m[2]?(+m[2])+"月":"");
+  const n=new Date();
+  let a=n.getFullYear()-(+m[1]);
+  if(m[2])a-=((n.getMonth()+1)<(+m[2]))?1:0;
+  if(a>=0&&a<100)s+="（"+a+"岁）";
+  return s;
+}
 function openPlayer(i){
   const p=PLAYERS[i], box=$("#player-detail"), own=playerPhotos(p);
   const nm=esc(p.name||("球员"+p.num+"号"));
@@ -590,13 +615,45 @@ function openPlayer(i){
       return '<div class="ph" data-i="'+idx+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\')"></div>';
     }).join("")+'</div></div>';
   }
-  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+'</div><div class="pl-pz">'+esc(p.pos||"场上位置待录入")+(p.age?(" · "+esc(p.age)+"岁"):"")+'</div></div></div>'
-    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">年龄</div><div class="v">'+esc(p.age?(p.age+"岁"):"—")+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(p.pos||"—")+'</div></div></div>'
+  /* 请假记录（按时间倒序） */
+  const leaves=(p.leaves||[]).slice().sort((x,y)=>x.d<y.d?1:-1);
+  let lv='<div class="state glass" style="padding:30px 20px;font-size:13px;margin-bottom:0">暂无请假记录</div>';
+  if(leaves.length){
+    lv=leaves.map((l,k)=>'<div class="lv-row glass" style="animation-delay:'+Math.min(k*50,400)+'ms"><span class="lv-d">'+esc(l.d||"日期未填")+'</span><span class="lv-r">'+esc(l.r||"—")+'</span></div>').join("");
+  }
+  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+'</div><div class="pl-pz">'+esc(p.pos||"场上位置待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div></div>'
+    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">出生年月</div><div class="v">'+(p.birth?esc(fmtBirth(p.birth)):"—")+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(p.pos||"—")+'</div></div></div>'
     +'<div class="sec-title">表现记录</div>'
     +(p.perf?'<div class="glass" style="border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line">'+esc(p.perf)+'</div>'
             :'<div class="state glass" style="padding:30px 20px;font-size:13px;margin-bottom:0">表现记录待补充</div>')
+    +'<div class="sec-title">请假记录</div>'+lv
+    +'<div class="lv-form glass"><div class="lv-f-title">请假登记（家长）</div>'
+      +'<label>请假时间<input id="lv-date" type="date"></label>'
+      +'<label>请假原因<textarea id="lv-reason" rows="2" placeholder="如：感冒发烧 / 学校活动"></textarea></label>'
+      +'<button id="lv-copy">生成请假信息并复制</button>'
+      +'<div class="lv-note">复制后粘贴发送到家长群 @教练 即完成登记</div>'
+    +'</div>'
     +'<div class="sec-title">TA的照片</div>'+ph;
   box.querySelectorAll(".ph").forEach(el=>el.addEventListener("click",()=>openLb(+el.dataset.i)));
+  /* 请假登记：生成文本并复制（静态站无服务器，走剪贴板→微信转发） */
+  const dEl=box.querySelector("#lv-date");
+  if(dEl)dEl.value=new Date().toISOString().slice(0,10);
+  const cp=box.querySelector("#lv-copy");
+  if(cp)cp.addEventListener("click",async()=>{
+    const d=(box.querySelector("#lv-date").value||"").trim();
+    const r=(box.querySelector("#lv-reason").value||"").trim();
+    if(!d||!r){cp.textContent="请填写请假时间和原因";setTimeout(()=>cp.textContent="生成请假信息并复制",2000);return}
+    const txt="【请假登记】\n球员："+(p.name||("球员"+p.num+"号"))+"（"+p.num+"号）\n请假时间："+d+"\n原因："+r+"\n——来自球队相册";
+    let ok=false;
+    try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
+      try{
+        const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+        document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");document.body.removeChild(ta);
+      }catch(e2){ok=false}
+    }
+    cp.textContent=ok?"✓ 已复制，请粘贴发给教练":"复制失败，请截图发给教练";
+    setTimeout(()=>cp.textContent="生成请假信息并复制",2600);
+  });
   setView("player");
 }
 $("#btn-back").addEventListener("click",()=>setView("players"));
