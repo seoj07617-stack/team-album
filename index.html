@@ -204,6 +204,42 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 #lv-copy{width:100%;height:42px;border:none;border-radius:11px;background:var(--grad);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(109,74,232,.32);transition:transform .16s var(--ease)}
 #lv-copy:active{transform:scale(.96)}
 .lv-note{font-size:11px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.6}
+/* ---- 训练评价 ---- */
+.ev-card{border-radius:var(--radius);padding:14px 15px 12px;margin-bottom:10px;cursor:pointer;transition:transform .18s var(--ease);animation:rise .5s var(--ease) both}
+.ev-card:active{transform:scale(.97)}
+.ev-head{border-radius:var(--radius);padding:14px 15px 12px;margin-bottom:12px;animation:rise .5s var(--ease) both}
+.ev-h{display:flex;align-items:center;gap:8px}
+.ev-type{font-size:11px;font-weight:700;color:#fff;background:var(--grad);padding:3px 10px;border-radius:999px;flex:none}
+.ev-d{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.ev-topic{font-size:12px;color:var(--sub);margin-top:6px}
+.ev-stats{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ev-stats span{font-size:11px;font-weight:600;color:var(--sub);background:rgba(120,110,200,.09);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
+.ev-go{font-size:11.5px;font-weight:600;color:var(--purple);margin-top:10px}
+.ev-legend{font-size:11px;color:var(--sub);margin:0 4px 10px;line-height:1.7}
+.lc-disc{color:#d97706}.lc-perf{color:#059669}
+.ev-back{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;margin-bottom:14px;transition:transform .16s var(--ease)}
+.ev-back:active{transform:scale(.94)}
+.ev-rows{display:flex;flex-direction:column}
+.ev-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto;gap:9px;align-items:center;border-radius:var(--radius-xs);padding:10px 12px;margin-bottom:8px;cursor:pointer;animation:rise .4s var(--ease) both}
+.ev-row:active{transform:scale(.985)}
+.ev-row.static{cursor:default}
+.ev-av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.ev-nm{min-width:0}
+.ev-nm .n{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-note{font-size:10.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-note-row{grid-column:1/-1;font-size:11px;color:var(--sub);line-height:1.5}
+.ev-rt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}
+.ev-rt .k{font-size:9.5px;font-weight:700;color:var(--sub)}
+.ev-wide .k{font-size:11px}
+.att{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;flex:none;font-variant-numeric:tabular-nums}
+.a-ok{color:#059669;background:rgba(5,150,105,.12)}
+.a-late{color:#d97706;background:rgba(217,119,6,.12)}
+.a-lv{color:#2563eb;background:rgba(37,99,235,.12)}
+.a-abs{color:#86868b;background:rgba(134,134,139,.12)}
+.st{font-size:12px;letter-spacing:1.5px;line-height:1}
+.st.s-disc{color:#d97706}.st.s-perf{color:#059669}
+.st-off{color:rgba(120,110,200,.28)}
+.st-none{font-size:12px;color:var(--sub);opacity:.5}
 
 /* ---- 大图（毛玻璃暗场） ---- */
 #lb{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
@@ -290,6 +326,11 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
     <button id="btn-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>返回球员列表</button>
     <div id="player-detail"></div>
     <footer>仅限球队家庭查看 · 请勿将链接与密码外传</footer>
+  </div>
+  <!-- 视图：训练评价（独立模块：考勤/纪律/表现） -->
+  <div id="view-eval" class="hidden">
+    <div id="eval-box"></div>
+    <footer>评价与考勤由教练记录更新 · 仅限球队家庭查看</footer>
   </div>
 </div>
 
@@ -381,12 +422,14 @@ mask.addEventListener("click",closeDrawer);
 function theme(name){return THEME[name]||THEME["_default"]}
 
 function renderNav(){
+  const on=v=>{if(view==="album")return v==="album";if(view==="eval")return v==="eval";return v==="players"};
   const items=[
     {v:"album",label:"相册",icon:THEME["全部"].icon,cnt:photos.length},
+    {v:"eval",label:"训练评价",icon:EVAL_ICON,cnt:EVALS.length},
     {v:"players",label:"球员档案",icon:PLAYER_ICON,cnt:PLAYERS.length}
   ];
   $("#dr-nav").innerHTML=items.map(it=>
-    '<div class="dr-item'+(((view==="album"&&it.v==="album")||(view!=="album"&&it.v==="players"))?' on':'')+'" data-v="'+it.v+'"><div class="chip" style="color:var(--sub);background:rgba(120,110,200,.09)">'+it.icon+'</div><span>'+it.label+'</span><span class="n">'+it.cnt+'</span></div>'
+    '<div class="dr-item'+(on(it.v)?' on':'')+'" data-v="'+it.v+'"><div class="chip" style="color:var(--sub);background:rgba(120,110,200,.09)">'+it.icon+'</div><span>'+it.label+'</span><span class="n">'+it.cnt+'</span></div>'
   ).join("");
   $("#dr-nav").querySelectorAll(".dr-item").forEach(el=>el.addEventListener("click",()=>setView(el.dataset.v)));
 }
@@ -403,9 +446,11 @@ function setView(v){
   $("#view-album").classList.toggle("hidden",v!=="album");
   $("#view-players").classList.toggle("hidden",v!=="players");
   $("#view-player").classList.toggle("hidden",v!=="player");
+  $("#view-eval").classList.toggle("hidden",v!=="eval");
   $("#dock").classList.toggle("hidden",v!=="album");
   renderNav();
   if(v==="players")renderPlayers();
+  if(v==="eval")renderEval();
   window.scrollTo(0,0);
 }
 function setTab(name){
@@ -657,6 +702,83 @@ function openPlayer(i){
   setView("player");
 }
 $("#btn-back").addEventListener("click",()=>setView("players"));
+
+/* ---- 训练评价（独立模块：考勤/纪律/表现，不放球员档案） ---- */
+const EVAL_ICON='<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>';
+/* 评价记录：{d:'2026-09-14',type:'训练'|'比赛',topic:'传接球专项',
+   rec:{ <号码>:{att:'出|迟|假|缺',disc:1-5纪律,perf:1-5表现,note:'备注'} }} */
+const EVALS=[];
+const ATT_LAB={出:"出勤",迟:"迟到",假:"请假",缺:"缺席"};
+const ATT_CLS={出:"a-ok",迟:"a-late",假:"a-lv",缺:"a-abs"};
+function PL(n){return PLAYERS.find(p=>p.num===n)||{num:n,name:""}}
+function stars(n,cls){return n>0?'<span class="st '+cls+'">'+"★★★★★".slice(0,n)+'<span class="st-off">'+"★★★★★".slice(0,5-n)+"</span></span>":'<span class="st-none">—</span>'}
+function attPill(a){return '<span class="att '+(ATT_CLS[a]||"a-abs")+'">'+(ATT_LAB[a]||"未记")+'</span>'}
+function evAvg(rec,key){const v=Object.values(rec||{}).filter(r=>r[key]>0).map(r=>r[key]);return v.length?v.reduce((s,x)=>s+x,0)/v.length:0}
+function evHeadHtml(e){
+  const recs=Object.values(e.rec||{});
+  return '<div class="ev-h"><span class="ev-type">'+esc(e.type||"训练")+'</span><span class="ev-d">'+esc(e.d)+'</span></div>'
+    +(e.topic?'<div class="ev-topic">'+esc(e.topic)+'</div>':'')
+    +'<div class="ev-stats"><span>出勤 '+recs.filter(r=>r.att==="出").length+'/'+recs.length+'</span>'
+    +'<span>迟到 '+recs.filter(r=>r.att==="迟").length+'</span><span>请假 '+recs.filter(r=>r.att==="假").length+'</span>'
+    +'<span>纪律均分 '+evAvg(e.rec,"disc").toFixed(1)+'</span><span>表现均分 '+evAvg(e.rec,"perf").toFixed(1)+'</span></div>';
+}
+function renderEval(){
+  const box=$("#eval-box");
+  if(!EVALS.length){
+    box.innerHTML='<div class="state glass">还没有评价记录<div class="es-s">每次训练/比赛后，把出勤情况与纪律、表现评价发给助手，即可添加到此处</div></div>';
+    return;
+  }
+  const list=EVALS.map((e,i)=>({e,i})).sort((a,b)=>a.e.d<b.e.d?1:-1);
+  box.innerHTML=list.map((x,k)=>'<div class="ev-card glass" data-i="'+x.i+'" style="animation-delay:'+Math.min(k*60,420)+'ms">'+evHeadHtml(x.e)+'<div class="ev-go">查看全队 ›</div></div>').join("");
+  box.querySelectorAll(".ev-card").forEach(el=>el.addEventListener("click",()=>renderEvalPeriod(+el.dataset.i)));
+}
+function renderEvalPeriod(i){
+  const e=EVALS[i]||{},box=$("#eval-box");
+  const recs=Object.entries(e.rec||{}).map(([n,r])=>({num:+n,r})).sort((a,b)=>a.num-b.num);
+  let html='<button class="ev-back">‹ 返回评价列表</button>'
+    +'<div class="ev-head glass">'+evHeadHtml(e)+'</div>'
+    +'<div class="ev-legend">考勤 · <b class="lc-disc">纪律</b>（守时/服从/专注） · <b class="lc-perf">表现</b>（训练质量/临场发挥），点击球员行可看历次记录</div>'
+    +'<div class="ev-rows">';
+  for(const x of recs){
+    const p=PL(x.num),nm=esc(p.name||("球员"+x.num+"号"));
+    html+='<div class="ev-row glass" data-n="'+x.num+'" style="animation-delay:'+Math.min(x.num*25,500)+'ms">'
+      +'<div class="ev-av">'+x.num+'</div>'
+      +'<div class="ev-nm"><div class="n">'+nm+'</div>'+(x.r.note?'<div class="ev-note">'+esc(x.r.note)+'</div>':'')+'</div>'
+      +attPill(x.r.att)
+      +'<div class="ev-rt"><span class="k">纪律</span>'+stars(x.r.disc,"s-disc")+'</div>'
+      +'<div class="ev-rt"><span class="k">表现</span>'+stars(x.r.perf,"s-perf")+'</div>'
+      +'</div>';
+  }
+  html+='</div>';
+  box.innerHTML=html;
+  box.querySelector(".ev-back").addEventListener("click",()=>renderEval());
+  box.querySelectorAll(".ev-row").forEach(el=>el.addEventListener("click",()=>renderEvalPlayer(i,+el.dataset.n)));
+  window.scrollTo(0,0);
+}
+function renderEvalPlayer(pi,n){
+  const box=$("#eval-box"),p=PL(n);
+  const hist=EVALS.map((e,i)=>({e,i,r:(e.rec||{})[n]})).filter(x=>x.r).sort((a,b)=>a.e.d<b.e.d?1:-1);
+  const rec={};hist.forEach(x=>rec[x.e.d]=x.r);
+  const ad=evAvg(rec,"disc"),ap=evAvg(rec,"perf");
+  const pres=hist.filter(x=>x.r.att==="出").length;
+  let html='<button class="ev-back">‹ 返回本期评价</button>'
+    +'<div class="pl-detail-head glass"><div class="pl-avatar">'+n+'</div><div><div class="pl-nm">'+esc(p.name||("球员"+n+"号"))+'</div>'
+    +'<div class="pl-pz">'+pres+'/'+hist.length+' 次出勤 · 纪律均分 '+(ad?ad.toFixed(1):"—")+' · 表现均分 '+(ap?ap.toFixed(1):"—")+'</div></div></div>'
+    +'<div class="sec-title">历次记录</div><div class="ev-rows">';
+  for(const x of hist){
+    html+='<div class="ev-row glass static">'
+      +'<div class="ev-rt ev-wide"><span class="k">'+esc(x.e.d)+' '+esc(x.e.type||"")+(x.e.topic?' · '+esc(x.e.topic):"")+'</span></div>'
+      +attPill(x.r.att)
+      +'<div class="ev-rt"><span class="k">纪律</span>'+stars(x.r.disc,"s-disc")+'</div>'
+      +'<div class="ev-rt"><span class="k">表现</span>'+stars(x.r.perf,"s-perf")+'</div>'
+      +(x.r.note?'<div class="ev-note-row">'+esc(x.r.note)+'</div>':'')
+      +'</div>';
+  }
+  html+='</div>';
+  box.innerHTML=html;
+  box.querySelector(".ev-back").addEventListener("click",()=>renderEvalPeriod(pi));
+  window.scrollTo(0,0);
+}
 
 /* ---- 启动 ---- */
 document.body.classList.add("locked");
