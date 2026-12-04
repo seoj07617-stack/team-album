@@ -199,18 +199,6 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 #btn-back:active{transform:scale(.94)}
 #btn-back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sec-title{font-size:13px;font-weight:700;color:var(--sub);margin:18px 2px 10px;letter-spacing:.02em}
-/* ---- 请假记录 & 登记 ---- */
-.lv-row{display:flex;align-items:baseline;gap:10px;border-radius:var(--radius-xs);padding:11px 14px;margin-bottom:8px;animation:rise .4s var(--ease) both}
-.lv-row .lv-d{flex:none;font-size:12px;font-weight:700;color:var(--purple);font-variant-numeric:tabular-nums;background:rgba(120,110,200,.12);padding:3px 10px;border-radius:999px}
-.lv-row .lv-r{font-size:13.5px;line-height:1.6}
-.lv-form{border-radius:var(--radius);padding:16px 16px 14px;margin-top:12px}
-.lv-f-title{font-size:13px;font-weight:700;margin-bottom:12px}
-.lv-form label{display:block;font-size:11.5px;color:var(--sub);font-weight:600;margin-bottom:10px}
-.lv-form input,.lv-form textarea{display:block;width:100%;margin-top:5px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit;outline:none;resize:vertical;transition:border .2s,box-shadow .2s}
-.lv-form input:focus,.lv-form textarea:focus{border-color:#7c4ae8;box-shadow:0 0 0 3px rgba(124,74,232,.14)}
-#lv-copy{width:100%;height:42px;border:none;border-radius:11px;background:var(--grad);color:#fff;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(109,74,232,.32);transition:transform .16s var(--ease)}
-#lv-copy:active{transform:scale(.96)}
-.lv-note{font-size:11px;color:var(--sub);text-align:center;margin-top:9px;line-height:1.6}
 /* ---- 训练评价 ---- */
 .ev-card{border-radius:var(--radius);padding:14px 15px 12px;margin-bottom:10px;cursor:pointer;transition:transform .18s var(--ease);animation:rise .5s var(--ease) both}
 .ev-card:active{transform:scale(.97)}
@@ -386,36 +374,36 @@ const THEME={
 
 /* 球员档案：名单待教练提供——name姓名/birth出生年月(格式2015-06)/pos场上位置/perf表现，填好即在档案页显示；
    个人照文件名以 p<号码>_ 开头（如 p7_xxxx.jpg）会自动归到该球员名下；
-   leaves请假记录：{d:'2026-09-20',r:'原因'}，按时间倒序展示 */
+   */
 const PLAYER_ICON='<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></svg>';
 const P_RAW=[
- {num:1,name:"熊晨熙",team:"红队",class:"4年级5班",hist:"甲组"},
- {num:2,name:"梁兆麒",team:"红队",class:"3年级2班",hist:"甲组/乙组"},
- {num:3,name:"詹晨希",team:"蓝队",class:"3年级1班",hist:"乙组"},
- {num:4,name:"戚俊谦",team:"红队",class:"4年级7班",hist:"甲组"},
- {num:5,name:"侯肖恩",team:"红队",class:"4年级5班",hist:"甲组"},
- {num:6,name:"满翊杰",team:"红队",class:"4年级5班",hist:"甲组"},
- {num:7,name:"官子淇",team:"红队",class:"4年级2班",hist:"甲组"},
- {num:8,name:"王子谦",team:"红队",class:"4年级5班",hist:"甲组"},
- {num:9,name:"易安然",team:"红队",class:"4年级1班",hist:"甲组"},
- {num:10,name:"沈柏成",team:"蓝队",class:"4年级7班",hist:"甲组"},
- {num:14,name:"林炫凯",team:"红队",class:"4年级3班",hist:"甲组"},
- {num:15,name:"陈峻和",team:"红队",class:"2年级1班",hist:"乙组"},
- {num:16,name:"朱光浩",team:"红队",class:"4年级6班",hist:"甲组"},
- {num:18,name:"陈志程",alias:"陈志诚",team:"红队",class:"3年级2班",hist:"乙组"},
- {num:19,name:"钟文皓",team:"红队",class:"2年级1班",hist:"乙组"},
- {num:20,name:"郑雍霖",team:"蓝队",class:"5年级6班",hist:"甲组"},
- {num:21,name:"王嘉诚",team:"社团",class:"5年级2班",hist:"甲组"},
- {num:22,name:"易行川",team:"红队",class:"3年级2班",hist:"甲组/乙组"},
- {num:24,name:"姜力嘉",team:"红队",class:"3年级3班",hist:"乙组"},
- {num:25,name:"胡奕宸",team:"红队",class:"2年级6班",hist:"乙组"},
- {num:26,name:"林泓毅",team:"红队",class:"2年级7班",hist:"乙组"},
- {num:28,name:"贾文赫",team:"红队",class:"4年级3班",hist:"甲组"},
- {num:29,name:"刘嘉含",team:"红队",class:"3年级4班",hist:"乙组"},
- {num:33,name:"朱子文",team:"红队",class:"3年级3班",hist:"甲组/乙组"},
- {num:35,name:"李弈廷",alias:"李亦庭",team:"蓝队",class:"2年级1班",hist:"乙组"}
+ {num:1,name:"熊晨熙",team:"红队",class:"2028届5班",hist:"甲组"},
+ {num:2,name:"梁兆麒",team:"红队",class:"2029届2班",hist:"甲组/乙组"},
+ {num:3,name:"詹晨希",team:"蓝队",class:"2029届1班",hist:"乙组"},
+ {num:4,name:"戚俊谦",team:"红队",class:"2028届7班",hist:"甲组"},
+ {num:5,name:"侯肖恩",team:"红队",class:"2028届5班",hist:"甲组"},
+ {num:6,name:"满翊杰",team:"红队",class:"2028届5班",hist:"甲组"},
+ {num:7,name:"官子淇",team:"红队",class:"2028届2班",hist:"甲组"},
+ {num:8,name:"王子谦",team:"红队",class:"2028届5班",hist:"甲组"},
+ {num:9,name:"易安然",team:"红队",class:"2028届1班",hist:"甲组"},
+ {num:10,name:"沈柏成",team:"蓝队",class:"2028届7班",hist:"甲组"},
+ {num:14,name:"林炫凯",team:"红队",class:"2028届3班",hist:"甲组"},
+ {num:15,name:"陈峻和",team:"红队",class:"2030届1班",hist:"乙组"},
+ {num:16,name:"朱光浩",team:"红队",class:"2028届6班",hist:"甲组"},
+ {num:18,name:"陈志程",alias:"陈志诚",team:"红队",class:"2029届2班",hist:"乙组"},
+ {num:19,name:"钟文皓",team:"红队",class:"2030届1班",hist:"乙组"},
+ {num:20,name:"郑雍霖",team:"蓝队",class:"2027届6班",hist:"甲组"},
+ {num:21,name:"王嘉诚",team:"社团",class:"2027届2班",hist:"甲组"},
+ {num:22,name:"易行川",team:"红队",class:"2029届2班",hist:"甲组/乙组"},
+ {num:24,name:"姜力嘉",team:"红队",class:"2029届3班",hist:"乙组"},
+ {num:25,name:"胡奕宸",team:"红队",class:"2030届6班",hist:"乙组"},
+ {num:26,name:"林泓毅",team:"红队",class:"2030届7班",hist:"乙组"},
+ {num:28,name:"贾文赫",team:"红队",class:"2028届3班",hist:"甲组"},
+ {num:29,name:"刘嘉含",team:"红队",class:"2029届4班",hist:"乙组"},
+ {num:33,name:"朱子文",team:"红队",class:"2029届3班",hist:"甲组/乙组"},
+ {num:35,name:"李弈廷",alias:"李亦庭",team:"蓝队",class:"2030届1班",hist:"乙组"}
 ];
-const PLAYERS=P_RAW.map(p=>({pos:"",perf:"",birth:"",leaves:[],...p}));
+const PLAYERS=P_RAW.map(p=>({pos:"",perf:"",birth:"",...p}));
 
 const $=s=>document.querySelector(s);
 const gate=$("#gate"), app=$("#app"), albumsBox=$("#albums"), lb=$("#lb"), drawer=$("#drawer"), mask=$("#drawer-mask");
@@ -694,45 +682,13 @@ function openPlayer(i){
       return '<div class="ph" data-i="'+idx+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\')"></div>';
     }).join("")+'</div></div>';
   }
-  /* 请假记录（按时间倒序） */
-  const leaves=(p.leaves||[]).slice().sort((x,y)=>x.d<y.d?1:-1);
-  let lv='<div class="state glass" style="padding:30px 20px;font-size:13px;margin-bottom:0">暂无请假记录</div>';
-  if(leaves.length){
-    lv=leaves.map((l,k)=>'<div class="lv-row glass" style="animation-delay:'+Math.min(k*50,400)+'ms"><span class="lv-d">'+esc(l.d||"日期未填")+'</span><span class="lv-r">'+esc(l.r||"—")+'</span></div>').join("");
-  }
   box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+'</div><div class="pl-pz">'+esc([p.pos,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div></div>'
-    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">年级班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(p.pos||"—")+'</div></div></div>'
+    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(p.pos||"—")+'</div></div></div>'
     +'<div class="sec-title">表现记录</div>'
     +(p.perf?'<div class="glass" style="border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line">'+esc(p.perf)+'</div>'
             :'<div class="state glass" style="padding:30px 20px;font-size:13px;margin-bottom:0">表现记录待补充</div>')
-    +'<div class="sec-title">请假记录</div>'+lv
-    +'<div class="lv-form glass"><div class="lv-f-title">请假登记（家长）</div>'
-      +'<label>请假时间<input id="lv-date" type="date"></label>'
-      +'<label>请假原因<textarea id="lv-reason" rows="2" placeholder="如：感冒发烧 / 学校活动"></textarea></label>'
-      +'<button id="lv-copy">生成请假信息并复制</button>'
-      +'<div class="lv-note">复制后粘贴发送到家长群 @教练 即完成登记</div>'
-    +'</div>'
     +'<div class="sec-title">TA的照片</div>'+ph;
   box.querySelectorAll(".ph").forEach(el=>el.addEventListener("click",()=>openLb(+el.dataset.i)));
-  /* 请假登记：生成文本并复制（静态站无服务器，走剪贴板→微信转发） */
-  const dEl=box.querySelector("#lv-date");
-  if(dEl)dEl.value=new Date().toISOString().slice(0,10);
-  const cp=box.querySelector("#lv-copy");
-  if(cp)cp.addEventListener("click",async()=>{
-    const d=(box.querySelector("#lv-date").value||"").trim();
-    const r=(box.querySelector("#lv-reason").value||"").trim();
-    if(!d||!r){cp.textContent="请填写请假时间和原因";setTimeout(()=>cp.textContent="生成请假信息并复制",2000);return}
-    const txt="【请假登记】\n球员："+(p.name||("球员"+p.num+"号"))+"（"+p.num+"号）\n请假时间："+d+"\n原因："+r+"\n——来自球队相册";
-    let ok=false;
-    try{await navigator.clipboard.writeText(txt);ok=true}catch(e){
-      try{
-        const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
-        document.body.appendChild(ta);ta.select();ok=document.execCommand("copy");document.body.removeChild(ta);
-      }catch(e2){ok=false}
-    }
-    cp.textContent=ok?"✓ 已复制，请粘贴发给教练":"复制失败，请截图发给教练";
-    setTimeout(()=>cp.textContent="生成请假信息并复制",2600);
-  });
   setView("player");
 }
 $("#btn-back").addEventListener("click",()=>setView("players"));
