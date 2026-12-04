@@ -388,7 +388,34 @@ const THEME={
    个人照文件名以 p<号码>_ 开头（如 p7_xxxx.jpg）会自动归到该球员名下；
    leaves请假记录：{d:'2026-09-20',r:'原因'}，按时间倒序展示 */
 const PLAYER_ICON='<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></svg>';
-const PLAYERS=Array.from({length:25},(_,i)=>({num:i+1,name:"",birth:"",pos:"",perf:"",leaves:[]}));
+const P_RAW=[
+ {num:1,name:"熊晨熙",team:"红队",class:"4年级5班",hist:"甲组"},
+ {num:2,name:"梁兆麒",team:"红队",class:"3年级2班",hist:"甲组/乙组"},
+ {num:3,name:"詹晨希",team:"蓝队",class:"3年级1班",hist:"乙组"},
+ {num:4,name:"戚俊谦",team:"红队",class:"4年级7班",hist:"甲组"},
+ {num:5,name:"侯肖恩",team:"红队",class:"4年级5班",hist:"甲组"},
+ {num:6,name:"满翊杰",team:"红队",class:"4年级5班",hist:"甲组"},
+ {num:7,name:"官子淇",team:"红队",class:"4年级2班",hist:"甲组"},
+ {num:8,name:"王子谦",team:"红队",class:"4年级5班",hist:"甲组"},
+ {num:9,name:"易安然",team:"红队",class:"4年级1班",hist:"甲组"},
+ {num:10,name:"沈柏成",team:"蓝队",class:"4年级7班",hist:"甲组"},
+ {num:14,name:"林炫凯",team:"红队",class:"4年级3班",hist:"甲组"},
+ {num:15,name:"陈峻和",team:"红队",class:"2年级1班",hist:"乙组"},
+ {num:16,name:"朱光浩",team:"红队",class:"4年级6班",hist:"甲组"},
+ {num:18,name:"陈志程",alias:"陈志诚",team:"红队",class:"3年级2班",hist:"乙组"},
+ {num:19,name:"钟文皓",team:"红队",class:"2年级1班",hist:"乙组"},
+ {num:20,name:"郑雍霖",team:"蓝队",class:"5年级6班",hist:"甲组"},
+ {num:21,name:"王嘉诚",team:"社团",class:"5年级2班",hist:"甲组"},
+ {num:22,name:"易行川",team:"红队",class:"3年级2班",hist:"甲组/乙组"},
+ {num:24,name:"姜力嘉",team:"红队",class:"3年级3班",hist:"乙组"},
+ {num:25,name:"胡奕宸",team:"红队",class:"2年级6班",hist:"乙组"},
+ {num:26,name:"林泓毅",team:"红队",class:"2年级7班",hist:"乙组"},
+ {num:28,name:"贾文赫",team:"红队",class:"4年级3班",hist:"甲组"},
+ {num:29,name:"刘嘉含",team:"红队",class:"3年级4班",hist:"乙组"},
+ {num:33,name:"朱子文",team:"红队",class:"3年级3班",hist:"甲组/乙组"},
+ {num:35,name:"李弈廷",alias:"李亦庭",team:"蓝队",class:"2年级1班",hist:"乙组"}
+];
+const PLAYERS=P_RAW.map(p=>({pos:"",perf:"",birth:"",leaves:[],...p}));
 
 const $=s=>document.querySelector(s);
 const gate=$("#gate"), app=$("#app"), albumsBox=$("#albums"), lb=$("#lb"), drawer=$("#drawer"), mask=$("#drawer-mask");
@@ -637,7 +664,7 @@ document.addEventListener("keydown",e=>{
 function renderPlayers(){
   const box=$("#players-list");
   box.innerHTML='<div class="pl-grid">'+PLAYERS.map((p,i)=>
-    '<div class="pl-card glass" data-i="'+i+'" style="animation-delay:'+Math.min(i*40,500)+'ms"><div class="pl-avatar">'+p.num+'</div><div class="pl-name">'+esc(p.name||("球员"+p.num+"号"))+'</div><div class="pl-pos">'+esc(p.pos||"待录入")+'</div></div>'
+    '<div class="pl-card glass" data-i="'+i+'" style="animation-delay:'+Math.min(i*40,500)+'ms"><div class="pl-avatar">'+p.num+'</div><div class="pl-name">'+esc(p.name||("球员"+p.num+"号"))+'</div><div class="pl-pos">'+esc(p.pos||(p.team&&p.team!=="—"?p.team:"待录入"))+'</div></div>'
   ).join("")+'</div>';
   box.querySelectorAll(".pl-card").forEach(el=>el.addEventListener("click",()=>openPlayer(+el.dataset.i)));
 }
@@ -673,8 +700,8 @@ function openPlayer(i){
   if(leaves.length){
     lv=leaves.map((l,k)=>'<div class="lv-row glass" style="animation-delay:'+Math.min(k*50,400)+'ms"><span class="lv-d">'+esc(l.d||"日期未填")+'</span><span class="lv-r">'+esc(l.r||"—")+'</span></div>').join("");
   }
-  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+'</div><div class="pl-pz">'+esc(p.pos||"场上位置待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div></div>'
-    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">出生年月</div><div class="v">'+(p.birth?esc(fmtBirth(p.birth)):"—")+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(p.pos||"—")+'</div></div></div>'
+  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+'</div><div class="pl-pz">'+esc([p.pos,(p.team&&p.team!=="—")?p.team:"",p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div></div>'
+    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">现属队别</div><div class="v">'+esc(p.team||"—")+'</div></div><div class="m glass"><div class="k">年级班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(p.pos||"—")+'</div></div></div>'
     +'<div class="sec-title">表现记录</div>'
     +(p.perf?'<div class="glass" style="border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line">'+esc(p.perf)+'</div>'
             :'<div class="state glass" style="padding:30px 20px;font-size:13px;margin-bottom:0">表现记录待补充</div>')
