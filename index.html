@@ -678,7 +678,7 @@ function fmtBirth(b){
   if(a>=0&&a<100)s+="（"+a+"岁）";
   return s;
 }
-const PITCH_POS={GK:[45,112],CB:[45,87],LB:[18,84],RB:[72,84],CDM:[45,68],CM:[45,55],CAM:[45,42],LW:[14,34],RW:[76,34],ST:[45,26]};
+const PITCH_POS={GK:[45,129],CB:[45,103],LB:[17,100],RB:[73,100],CDM:[45,82],CM:[45,70],CAM:[45,58],LW:[16,44],RW:[74,44],ST:[45,24]};
 const PITCH_EN={"门将":"GK","中后卫":"CB","左后卫":"LB","右后卫":"RB","后腰":"CDM","中场":"CM","前腰":"CAM","左边锋":"LW","右边锋":"RW","中锋":"ST"};
 function pitchSVG(posStr){
   const a=posStr.split("|"),main=PITCH_EN[a[0]]||"",sub=PITCH_EN[a[1]]||"",marks=[];
@@ -689,15 +689,24 @@ function pitchSVG(posStr){
     else marks.push('<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="4" fill="rgba(255,255,255,.06)" stroke="#f59e0b" stroke-width="1.3"/>'
       +'<text x="'+pt[0]+'" y="'+(pt[1]+1.6)+'" text-anchor="middle" font-size="4.4" font-weight="700" fill="#fbbf24">'+n+'</text>');};
   draw(main,1); draw(sub,0);
-  return '<div class="pl-pitch-mini"><svg viewBox="0 0 90 126" xmlns="http://www.w3.org/2000/svg">'
+  return '<div class="pl-pitch-mini"><svg viewBox="0 0 90 140" xmlns="http://www.w3.org/2000/svg">'
     +'<g fill="none" stroke="rgba(255,255,255,.32)" stroke-width="1">'
-    +'<rect x="5" y="5" width="80" height="116" rx="7"/>'
-    +'<rect x="22" y="90" width="46" height="31"/>'
-    +'<rect x="33" y="109" width="24" height="12"/>'
-    +'<path d="M30 90 A16 16 0 0 0 60 90"/>'
-    +'<path d="M28 5 A17 17 0 0 0 62 5"/></g>'
-    +'<circle cx="45" cy="100" r="1.3" fill="rgba(255,255,255,.32)"/>'
-    +'<rect x="35" y="121" width="20" height="1.8" fill="rgba(255,255,255,.4)"/>'
+    +'<rect x="5" y="5" width="80" height="130" rx="7"/>'
+    +'<line x1="5" y1="70" x2="85" y2="70"/>'
+    +'<circle cx="45" cy="70" r="12"/>'
+    +'<rect x="22" y="5" width="46" height="25"/>'
+    +'<rect x="33" y="5" width="24" height="10"/>'
+    +'<path d="M30 30 A16 16 0 0 0 60 30"/>'
+    +'<rect x="22" y="110" width="46" height="25"/>'
+    +'<rect x="33" y="125" width="24" height="10"/>'
+    +'<path d="M30 110 A16 16 0 0 1 60 110"/>'
+    +'<path d="M5 8 A3 3 0 0 0 8 5"/><path d="M82 5 A3 3 0 0 0 85 8"/>'
+    +'<path d="M8 135 A3 3 0 0 0 5 132"/><path d="M85 132 A3 3 0 0 0 82 135"/></g>'
+    +'<circle cx="45" cy="70" r="1.3" fill="rgba(255,255,255,.32)"/>'
+    +'<circle cx="45" cy="22" r="1.2" fill="rgba(255,255,255,.32)"/>'
+    +'<circle cx="45" cy="118" r="1.2" fill="rgba(255,255,255,.32)"/>'
+    +'<rect x="40" y="3.4" width="10" height="1.6" fill="rgba(255,255,255,.4)"/>'
+    +'<rect x="40" y="135" width="10" height="1.6" fill="rgba(255,255,255,.4)"/>'
     +marks.join("")+'</svg>'
     +'<div class="pl-pitch-lg"><span class="lg-m"></span>主'+(sub?'<span class="lg-s"></span>副':'')+'</div></div>';
 }
