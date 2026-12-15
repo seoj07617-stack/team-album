@@ -195,6 +195,12 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 .pl-meta .m{border-radius:var(--radius-xs);padding:12px 14px}
 .pl-meta .k{font-size:11px;color:var(--sub);font-weight:600}
 .pl-meta .v{font-size:15px;font-weight:700;margin-top:3px}
+.pl-pitch{border-radius:var(--radius);padding:12px;margin-bottom:14px}
+.pl-pitch svg{display:block;width:100%;border-radius:8px}
+.pl-pitch-lg{display:flex;align-items:center;gap:6px;justify-content:center;font-size:11.5px;color:var(--sub);margin-top:9px;font-weight:600}
+.pl-pitch-lg span{width:10px;height:10px;border-radius:50%;display:inline-block}
+.pl-pitch-lg .lg-m{background:#4338ca}
+.pl-pitch-lg .lg-s{background:#f59e0b}
 #btn-back{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;margin-bottom:14px;transition:transform .16s var(--ease)}
 #btn-back:active{transform:scale(.94)}
 #btn-back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -372,36 +378,36 @@ const THEME={
 };
 /* ======================================== */
 
-/* 球员档案：名单待教练提供——name姓名/birth出生年月(格式2015-06)/pos场上位置/perf表现，填好即在档案页显示；
+/* 球员档案：name姓名/birth出生年月(格式2015-06)/pos场上位置(格式"主位置|副位置")/perf表现，填好即在档案页显示；
    个人照文件名以 p<号码>_ 开头（如 p7_xxxx.jpg）会自动归到该球员名下；
    */
 const PLAYER_ICON='<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></svg>';
 const P_RAW=[
- {num:1,name:"熊晨熙",team:"红队",class:"2023级5班",hist:"甲组"},
- {num:2,name:"梁兆麒",team:"红队",class:"2024级2班",hist:"甲组/乙组"},
- {num:3,name:"詹晨希",team:"蓝队",class:"2024级1班",hist:"乙组"},
- {num:4,name:"戚俊谦",team:"红队",class:"2023级7班",hist:"甲组"},
- {num:5,name:"侯肖恩",team:"红队",class:"2023级5班",hist:"甲组"},
- {num:6,name:"满翊杰",team:"红队",class:"2023级5班",hist:"甲组"},
- {num:7,name:"官子淇",team:"红队",class:"2023级2班",hist:"甲组"},
- {num:8,name:"王子谦",team:"红队",class:"2023级5班",hist:"甲组"},
- {num:9,name:"易安然",team:"红队",class:"2023级1班",hist:"甲组"},
- {num:10,name:"沈柏成",team:"蓝队",class:"2023级7班",hist:"甲组"},
- {num:14,name:"林炫凯",team:"红队",class:"2023级3班",hist:"甲组"},
- {num:15,name:"陈峻和",team:"红队",class:"2025级1班",hist:"乙组"},
- {num:16,name:"朱光浩",team:"红队",class:"2023级6班",hist:"甲组"},
- {num:18,name:"陈志程",alias:"陈志诚",team:"红队",class:"2024级2班",hist:"乙组"},
- {num:19,name:"钟文皓",team:"红队",class:"2025级1班",hist:"乙组"},
- {num:20,name:"郑雍霖",team:"蓝队",class:"2022级6班",hist:"甲组"},
- {num:21,name:"王嘉诚",team:"社团",class:"2022级2班",hist:"甲组"},
- {num:22,name:"易行川",team:"红队",class:"2024级2班",hist:"甲组/乙组"},
- {num:24,name:"姜力嘉",team:"红队",class:"2024级3班",hist:"乙组"},
- {num:25,name:"胡奕宸",team:"红队",class:"2025级6班",hist:"乙组"},
- {num:26,name:"林泓毅",team:"红队",class:"2025级7班",hist:"乙组"},
- {num:28,name:"贾文赫",team:"红队",class:"2023级3班",hist:"甲组"},
- {num:29,name:"刘嘉含",team:"红队",class:"2024级4班",hist:"乙组"},
- {num:33,name:"朱子文",team:"红队",class:"2024级3班",hist:"甲组/乙组"},
- {num:35,name:"李弈廷",alias:"李亦庭",team:"蓝队",class:"2025级1班",hist:"乙组"}
+ {num:1,name:"熊晨熙",team:"红队",class:"2023级5班",hist:"甲组",pos:"门将|中后卫"},
+ {num:2,name:"梁兆麒",team:"红队",class:"2024级2班",hist:"甲组/乙组",pos:"左边锋|中锋"},
+ {num:3,name:"詹晨希",team:"蓝队",class:"2024级1班",hist:"乙组",pos:"左后卫|右边锋"},
+ {num:4,name:"戚俊谦",team:"红队",class:"2023级7班",hist:"甲组",pos:"中场|中锋"},
+ {num:5,name:"侯肖恩",team:"红队",class:"2023级5班",hist:"甲组",pos:"中后卫|右后卫"},
+ {num:6,name:"满翊杰",team:"红队",class:"2023级5班",hist:"甲组",pos:"中后卫|右后卫"},
+ {num:7,name:"官子淇",team:"红队",class:"2023级2班",hist:"甲组",pos:"左后卫|左边锋"},
+ {num:8,name:"王子谦",team:"红队",class:"2023级5班",hist:"甲组",pos:"中锋|右边锋"},
+ {num:9,name:"易安然",team:"红队",class:"2023级1班",hist:"甲组",pos:"右后卫|右边锋"},
+ {num:10,name:"沈柏成",team:"蓝队",class:"2023级7班",hist:"甲组",pos:"中场|前腰"},
+ {num:14,name:"林炫凯",team:"红队",class:"2023级3班",hist:"甲组",pos:"中后卫|右边锋"},
+ {num:15,name:"陈峻和",team:"红队",class:"2025级1班",hist:"乙组",pos:"后腰|中后卫"},
+ {num:16,name:"朱光浩",team:"红队",class:"2023级6班",hist:"甲组",pos:"左边锋|中锋"},
+ {num:18,name:"陈志程",alias:"陈志诚",team:"红队",class:"2024级2班",hist:"乙组",pos:"左边锋|左后卫"},
+ {num:19,name:"钟文皓",team:"红队",class:"2025级1班",hist:"乙组",pos:"左边锋|右边锋"},
+ {num:20,name:"郑雍霖",team:"蓝队",class:"2022级6班",hist:"甲组",pos:"中后卫|右后卫"},
+ {num:21,name:"王嘉诚",team:"社团",class:"2022级2班",hist:"甲组",pos:"中锋|右边锋"},
+ {num:22,name:"易行川",team:"红队",class:"2024级2班",hist:"甲组/乙组",pos:"右边锋|右后卫"},
+ {num:24,name:"姜力嘉",team:"红队",class:"2024级3班",hist:"乙组",pos:"右后卫|中后卫"},
+ {num:25,name:"胡奕宸",team:"红队",class:"2025级6班",hist:"乙组",pos:"右后卫|右边锋"},
+ {num:26,name:"林泓毅",team:"红队",class:"2025级7班",hist:"乙组",pos:"左边锋|中场"},
+ {num:28,name:"贾文赫",team:"红队",class:"2023级3班",hist:"甲组",pos:"左边锋|右后卫"},
+ {num:29,name:"刘嘉含",team:"红队",class:"2024级4班",hist:"乙组",pos:"门将|右后卫"},
+ {num:33,name:"朱子文",team:"红队",class:"2024级3班",hist:"甲组/乙组",pos:"中锋|左边锋"},
+ {num:35,name:"李弈廷",alias:"李亦庭",team:"蓝队",class:"2025级1班",hist:"乙组",pos:"中锋|左边锋"}
 ];
 const PLAYERS=P_RAW.map(p=>({pos:"",perf:"",birth:"",...p}));
 
@@ -672,6 +678,26 @@ function fmtBirth(b){
   if(a>=0&&a<100)s+="（"+a+"岁）";
   return s;
 }
+const PITCH_POS={"门将":[150,402],"中后卫":[150,304],"左后卫":[52,296],"右后卫":[248,296],"后腰":[150,238],"中场":[150,192],"前腰":[150,148],"左边锋":[42,116],"右边锋":[258,116],"中锋":[150,86]};
+function pitchSVG(posStr){
+  const a=posStr.split("|"),main=a[0]||"",sub=a[1]||"",marks=[];
+  const draw=(n,c,r,fs)=>{const pt=PITCH_POS[n];if(!pt)return;
+    marks.push('<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="'+r+'" fill="'+c+'" stroke="#fff" stroke-width="2"/>'
+      +'<text x="'+pt[0]+'" y="'+(pt[1]+4)+'" text-anchor="middle" font-size="'+fs+'" font-weight="700" fill="#fff">'+n+'</text>');};
+  draw(main,"#4338ca",21,11); draw(sub,"#f59e0b",17,10);
+  return '<div class="pl-pitch glass"><svg viewBox="0 0 300 440" xmlns="http://www.w3.org/2000/svg">'
+    +'<rect x="0" y="0" width="300" height="440" rx="10" fill="#14532d"/>'
+    +'<g fill="none" stroke="rgba(255,255,255,.5)" stroke-width="1.8">'
+    +'<rect x="12" y="12" width="276" height="416"/>'
+    +'<rect x="74" y="310" width="152" height="118"/>'
+    +'<rect x="110" y="384" width="80" height="44"/>'
+    +'<path d="M102 310 A50 50 0 0 0 198 310"/>'
+    +'<path d="M94 12 A56 56 0 0 0 206 12"/></g>'
+    +'<circle cx="150" cy="356" r="2.5" fill="rgba(255,255,255,.5)"/>'
+    +'<rect x="122" y="426" width="56" height="3" fill="rgba(255,255,255,.85)"/>'
+    +marks.join("")+'</svg>'
+    +'<div class="pl-pitch-lg"><span class="lg-m"></span>主位置'+(sub?'<span class="lg-s"></span>副位置':'')+'</div></div>';
+}
 function openPlayer(i){
   const p=PLAYERS[i], box=$("#player-detail"), own=playerPhotos(p);
   const nm=esc(p.name||("球员"+p.num+"号"));
@@ -682,8 +708,9 @@ function openPlayer(i){
       return '<div class="ph" data-i="'+idx+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\')"></div>';
     }).join("")+'</div></div>';
   }
-  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+'</div><div class="pl-pz">'+esc([p.pos,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div></div>'
-    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(p.pos||"—")+'</div></div></div>'
+  const posTxt=p.pos?p.pos.split("|").join(" / "):"";
+  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+'</div><div class="pl-pz">'+esc([posTxt,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div></div>'
+    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(posTxt||"—")+'</div></div></div>'+(p.pos?pitchSVG(p.pos):'')
     +'<div class="sec-title">表现记录</div>'
     +(p.perf?'<div class="glass" style="border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line">'+esc(p.perf)+'</div>'
             :'<div class="state glass" style="padding:30px 20px;font-size:13px;margin-bottom:0">表现记录待补充</div>')
