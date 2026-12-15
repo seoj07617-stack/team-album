@@ -806,10 +806,9 @@ function renderMatches(){
     if(m.detail)det+='<div class="mt-row"><span class="k">比分细节</span><span class="v">'+esc(m.detail)+'</span></div>';
     if(m.half)det+='<div class="mt-row"><span class="k">比赛进程</span><span class="v">'+esc(m.half)+'</span></div>';
     if(m.roster)det+='<div class="mt-row"><span class="k">参与人员</span><span class="v">'+esc(m.roster)+'</span></div>';
-    if(m.note)det+='<div class="mt-row"><span class="k">备注</span><span class="v">'+esc(m.note)+'</span></div>';
     const ph=photos.filter(x=>x.a==="比赛照"&&x.d===m.d);
     if(ph.length)det+='<div class="mt-photos">'+ph.map(x=>'<div class="ph" data-i="'+photos.indexOf(x)+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\')"></div>').join("")+'</div>';
-    return '<div class="mt-card glass" data-i="'+i+'" style="animation-delay:'+Math.min(i*45,400)+'ms"><div class="mt-top"><span class="mt-d">'+dd[0]+'.'+dd[1]+'.'+dd[2]+'</span>'+badge+res+'</div><div class="mt-main"><div><div class="mt-opp">'+esc(m.opp)+'</div><div class="mt-ven">'+esc(ven)+'</div></div>'+sc+'</div>'+(m.note?'<div class="mt-note">'+esc(m.note)+'</div>':'')+'<div class="mt-detail">'+det+'</div></div>';
+    return '<div class="mt-card glass" data-i="'+i+'" style="animation-delay:'+Math.min(i*45,400)+'ms"><div class="mt-top"><span class="mt-d">'+dd[0]+'.'+dd[1]+'.'+dd[2]+'</span>'+badge+res+'</div><div class="mt-main"><div><div class="mt-opp">'+esc(m.opp)+'</div><div class="mt-ven">'+esc(ven)+'</div></div>'+sc+'</div>'++'<div class="mt-detail">'+det+'</div></div>';
   }).join("");
   html+='<div class="sec-title">队内对抗 · '+INTERNAL.length+' 场</div><div class="mt-int glass">'+INTERNAL.map(x=>'<div class="di"><span class="d">'+x.d.replace(/-/g,'.')+'</span><span>'+esc(x.note)+'</span></div>').join("")+'</div>';
   box.innerHTML=html;
