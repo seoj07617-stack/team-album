@@ -183,6 +183,44 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 .pl-pitch-lg span{width:6px;height:6px;border-radius:50%;display:inline-block}
 .pl-pitch-lg .lg-m{background:#818cf8;box-shadow:0 0 3px rgba(129,140,248,.8)}
 .pl-pitch-lg .lg-s{border:1.5px solid #f59e0b}
+/* ---- 比赛记录 ---- */
+.mt-hero{border-radius:var(--radius);padding:16px;margin-bottom:14px;animation:rise .5s var(--ease) both}
+.mt-hero-top{display:flex;align-items:baseline;justify-content:space-between}
+.mt-hero-t{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.mt-hero-n{font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.mt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.mt-stats .st{background:var(--field);border:1px solid var(--line);border-radius:var(--radius-xs);text-align:center;padding:10px 0 8px}
+.mt-stats .sv{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.mt-stats .sv.w{color:#16a34a}.mt-stats .sv.l{color:#dc2626}
+.mt-stats .sk{font-size:10.5px;color:var(--sub);margin-top:4px;font-weight:600}
+.mt-ga{font-size:11px;color:var(--sub);margin-top:10px;text-align:center}
+.mt-card{border-radius:var(--radius);padding:14px 15px;margin-bottom:10px;cursor:pointer;animation:rise .5s var(--ease) both}
+.mt-top{display:flex;align-items:center;gap:6px}
+.mt-d{font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.mt-badge{font-size:10px;font-weight:600;color:var(--purple);background:rgba(120,110,200,.1);padding:3px 8px;border-radius:999px;white-space:nowrap}
+.mt-res{margin-left:auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--field);color:var(--sub);flex:none}
+.mt-res.w{color:#fff;background:#16a34a}
+.mt-res.l{color:#fff;background:#dc2626}
+.mt-main{display:flex;align-items:center;gap:10px;margin-top:10px}
+.mt-opp{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+.mt-ven{font-size:11.5px;color:var(--sub);margin-top:4px}
+.mt-sc{margin-left:auto;flex:none;text-align:center;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink)}
+.mt-sc em{font-style:normal;font-size:16px;color:var(--sub);margin:0 2px}
+.mt-sc .w{color:#16a34a}
+.mt-sc.win{font-size:15px;color:#16a34a}
+.mt-sc.na{font-size:16px;color:var(--sub);opacity:.7}
+.mt-note{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.5}
+.mt-detail{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:none}
+.mt-card.open .mt-detail{display:block;animation:rise .4s var(--ease) both}
+.mt-row{display:flex;gap:8px;font-size:12px;line-height:1.6;margin-bottom:6px}
+.mt-row .k{color:var(--sub);flex:none;font-weight:600}
+.mt-row .v{color:var(--ink)}
+.mt-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
+.mt-photos .ph{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative}
+.mt-photos .ph img{width:100%;height:100%;object-fit:cover}
+.mt-int{border-radius:var(--radius-xs);padding:10px 14px;font-size:12px;line-height:1.7}
+.mt-int .di{display:flex;gap:10px;padding:3px 0}
+.mt-int .di .d{color:var(--sub);font-variant-numeric:tabular-nums;flex:none;font-weight:600}
 #btn-back{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;margin-bottom:14px;transition:transform .16s var(--ease)}
 #btn-back:active{transform:scale(.94)}
 #btn-back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -315,6 +353,11 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
     <div id="eval-box"></div>
     <footer>评价与考勤由教练记录更新 · 仅限球队家庭查看</footer>
   </div>
+  <!-- 视图：比赛记录 -->
+  <div id="view-matches" class="hidden">
+    <div id="matches-box"></div>
+    <footer>比赛记录由教练整理更新 · 仅限球队家庭查看</footer>
+  </div>
 </div>
 
 <!-- 底部磨砂浮窗：相册分类 -->
@@ -432,10 +475,11 @@ mask.addEventListener("click",closeDrawer);
 function theme(name){return THEME[name]||THEME["_default"]}
 
 function renderNav(){
-  const on=v=>{if(view==="album")return v==="album";if(view==="eval")return v==="eval";return v==="players"};
+  const on=v=>{if(view==="album")return v==="album";if(view==="eval")return v==="eval";if(view==="matches")return v==="matches";return v==="players"};
   const items=[
     {v:"album",label:"相册",icon:THEME["全部"].icon,cnt:photos.length},
     {v:"eval",label:"训练评价",icon:EVAL_ICON,cnt:EVALS.length},
+    {v:"matches",label:"比赛记录",icon:MATCH_ICON,cnt:MATCHES.length},
     {v:"players",label:"球员档案",icon:PLAYER_ICON,cnt:PLAYERS.length}
   ];
   $("#dr-nav").innerHTML=items.map(it=>
@@ -457,10 +501,12 @@ function setView(v){
   $("#view-players").classList.toggle("hidden",v!=="players");
   $("#view-player").classList.toggle("hidden",v!=="player");
   $("#view-eval").classList.toggle("hidden",v!=="eval");
+  $("#view-matches").classList.toggle("hidden",v!=="matches");
   $("#dock").classList.toggle("hidden",v!=="album");
   renderNav();
   if(v==="players")renderPlayers();
   if(v==="eval")renderEval();
+  if(v==="matches")renderMatches();
   window.scrollTo(0,0);
 }
 function setTab(name){
@@ -715,6 +761,62 @@ function openPlayer(i){
 $("#btn-back").addEventListener("click",()=>setView("players"));
 
 /* ---- 训练评价（独立模块：考勤/纪律/表现，不放球员档案） ---- */
+/* ---- 比赛记录（对外 14 场 + 队内对抗；数据来自教练汇总 2026-12-15） ----
+   字段：d日期/comp赛事/form形式/opp对手/venue地点/home true主 false客 null未记/time时间/
+   score:[我方,对方](无则null)/win完胜等特殊结果/res W|L|null/detail比分细节/half进程/
+   roster参与人员/note备注。人名按球员档案标准写法（曦→熙、候→侯）。 */
+const MATCH_ICON='<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a1 1 0 0 0-1 1.2C4 7.8 5.4 9 7.5 9M17 6h2.5a1 1 0 0 1 1 1.2C20 7.8 18.6 9 16.5 9"/></svg>';
+const MATCHES=[
+ {d:'2026-09-19',comp:'友谊赛',form:'三校循环',opp:'深圳中学光明 · 清湖小学',venue:'深圳中学光明城',home:false,note:'全员可进校观赛，需提前补报家长姓名、电话及车牌号'},
+ {d:'2026-09-12',comp:'校际比赛',opp:'未来小学',venue:'陶吓创意园足球场',home:false,note:'无球衣者可穿校服参加'},
+ {d:'2026-09-05',comp:'友谊赛',opp:'清湖小学',venue:'清湖小学',home:false,res:'W',win:'完胜',note:'比分未公布；满翊杰当日请假'},
+ {d:'2026-06-23',comp:'友谊赛',opp:'未来小学（三、四年级）',venue:'未来小学',home:false,note:'需交比赛安全责任书'},
+ {d:'2026-05-17',comp:'校际比赛',form:'二、三、四年级',opp:'龙华中心小学',venue:'龙华中心小学场地',home:false,note:'分三四年级与二年级两场同时进行，当天有进球记录'},
+ {d:'2026-05-10',comp:'校际比赛',form:'二、三年级',opp:'深圳中学光明',venue:'本校',home:true,roster:'戚俊谦、侯肖恩、满翊杰、王子谦、熊晨熙、官子淇、温承瑜、易安然、郑弘远'},
+ {d:'2025-12-27',comp:'友谊赛',form:'七人制',opp:'华盛学校（四、五年级）',venue:'本校',home:true,note:'王嘉诚赛前请假；每名队员限一名家长观赛'},
+ {d:'2025-11-21',comp:'区级比赛',opp:'深圳高级中学北校区',venue:'玉龙学校',home:false,score:[1,10],res:'L',time:'08:00 集合',roster:'沈柏成、王子谦、熊晨熙、满翊杰、朱光浩、戚俊谦、贾文赫、梁兆麒、王嘉诚、李坤航'},
+ {d:'2025-11-17',comp:'区级比赛',opp:'万科双语学校',venue:'玉龙学校',home:false,score:[2,4],res:'L',half:'上半场 2:1 领先',roster:'沈柏成、王子谦、熊晨熙、满翊杰、朱光浩、戚俊谦、贾文赫、梁兆麒、王嘉诚、李坤航'},
+ {d:'2025-11-16',comp:'区级比赛',form:'第二场',opp:'华南实验学校',venue:'龙华实验学校',home:false,roster:'15 人大名单',note:'官子淇发烧请假，实际可上场 14 人'},
+ {d:'2025-11-15',comp:'区级比赛',form:'第一场 · 五人制',opp:'龙华中心小学',venue:'玉龙学校',home:false,score:[2,3],res:'L',roster:'15 人大名单全员参加，每场 5 人上场'},
+ {d:'2025-11-08',comp:'友谊赛',opp:'清湖小学',venue:'本校足球场',home:true,score:[7,2],res:'W',roster:'熊晨熙、侯肖恩、朱光浩、易安然、戚俊谦、沈柏成、温承瑜、王嘉诚、王子谦、梁兆麒、官子淇、李坤航、贾文赫、满翊杰、郑雍霖',note:'15 人大名单全员参加'},
+ {d:'2025-04-26',comp:'外出交流赛',form:'队史首场外出比赛',opp:'深圳中学光明城学校小学足球队',venue:'深圳中学光明科学城学校',home:false,score:[1,12],res:'L',time:'09:50 开赛',detail:'三节比分 0:5、1:2、0:5（我方在前）',note:'双方各 5 名家长现场观赛'},
+ {d:'2024-11-13',comp:'区级比赛',form:'赛规定额 10 人大名单',opp:'对手未公布',venue:'—',home:null,roster:'熊晨熙（守门员）、侯肖恩、朱光浩、姚宗辰、易安然、戚俊谦、沈柏成、温承瑜、王梓旭、王子谦',note:'名单 11-13 公布，比赛日期未在群内公布'}
+];
+const INTERNAL=[
+ {d:'2025-11-24',note:'宣传片拍摄后的队内比赛，全体队员参加'},
+ {d:'2025-09-30',note:'队内比赛'},
+ {d:'2025-06-18',note:'队内对抗，绿队落后仍奋力追赶'},
+ {d:'2025-03-19',note:'队内对抗，红队获胜'}
+];
+function renderMatches(){
+  const box=$("#matches-box");
+  const W=MATCHES.filter(m=>m.res==="W").length,L=MATCHES.filter(m=>m.res==="L").length,D=MATCHES.filter(m=>m.res==="D").length,NR=MATCHES.length-W-L-D;
+  let gf=0,ga=0;MATCHES.forEach(m=>{if(m.score){gf+=m.score[0];ga+=m.score[1]}});
+  let html='<div class="mt-hero glass"><div class="mt-hero-top"><span class="mt-hero-t">对外比赛战绩</span><span class="mt-hero-n">2024.11 – 2026.12 · '+MATCHES.length+' 场</span></div>'
+    +'<div class="mt-stats"><div class="st"><div class="sv w">'+W+'</div><div class="sk">胜</div></div><div class="st"><div class="sv">'+D+'</div><div class="sk">平</div></div><div class="st"><div class="sv l">'+L+'</div><div class="sk">负</div></div><div class="st"><div class="sv">'+NR+'</div><div class="sk">比分未记录</div></div></div>'
+    +'<div class="mt-ga">进 '+gf+' 球 · 失 '+ga+' 球（仅计已记录比分的场次）</div></div>';
+  html+=MATCHES.map((m,i)=>{
+    const res=m.res==="W"?'<span class="mt-res w">胜</span>':m.res==="L"?'<span class="mt-res l">负</span>':'<span class="mt-res">未记录</span>';
+    const dd=m.d.split("-");
+    const badge=(m.comp?'<span class="mt-badge">'+m.comp+'</span>':'')+(m.form?'<span class="mt-badge">'+m.form+'</span>':'');
+    const sc=m.score?'<div class="mt-sc"><span class="'+(m.score[0]>m.score[1]?'w':'')+'">'+m.score[0]+'</span><em>:</em><span class="'+(m.score[1]>m.score[0]?'w':'')+'">'+m.score[1]+'</span></div>':(m.win?'<div class="mt-sc win">'+m.win+'</div>':'<div class="mt-sc na">—</div>');
+    const pre=(m.home===true&&!m.venue.includes("本校"))?'主场 · ':(m.home===false?'客场 · ':'');
+    const ven=pre+m.venue+(m.time?' · '+m.time:'');
+    let det='';
+    if(m.detail)det+='<div class="mt-row"><span class="k">比分细节</span><span class="v">'+esc(m.detail)+'</span></div>';
+    if(m.half)det+='<div class="mt-row"><span class="k">比赛进程</span><span class="v">'+esc(m.half)+'</span></div>';
+    if(m.roster)det+='<div class="mt-row"><span class="k">参与人员</span><span class="v">'+esc(m.roster)+'</span></div>';
+    if(m.note)det+='<div class="mt-row"><span class="k">备注</span><span class="v">'+esc(m.note)+'</span></div>';
+    const ph=photos.filter(x=>x.a==="比赛照"&&x.d===m.d);
+    if(ph.length)det+='<div class="mt-photos">'+ph.map(x=>'<div class="ph" data-i="'+photos.indexOf(x)+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\')"></div>').join("")+'</div>';
+    return '<div class="mt-card glass" data-i="'+i+'" style="animation-delay:'+Math.min(i*45,400)+'ms"><div class="mt-top"><span class="mt-d">'+dd[0]+'.'+dd[1]+'.'+dd[2]+'</span>'+badge+res+'</div><div class="mt-main"><div><div class="mt-opp">'+esc(m.opp)+'</div><div class="mt-ven">'+esc(ven)+'</div></div>'+sc+'</div>'+(m.note?'<div class="mt-note">'+esc(m.note)+'</div>':'')+'<div class="mt-detail">'+det+'</div></div>';
+  }).join("");
+  html+='<div class="sec-title">队内对抗 · '+INTERNAL.length+' 场</div><div class="mt-int glass">'+INTERNAL.map(x=>'<div class="di"><span class="d">'+x.d.replace(/-/g,'.')+'</span><span>'+esc(x.note)+'</span></div>').join("")+'</div>';
+  box.innerHTML=html;
+  box.querySelectorAll(".mt-card").forEach(el=>el.addEventListener("click",()=>el.classList.toggle("open")));
+  box.querySelectorAll(".mt-photos .ph").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();openLb(+el.dataset.i)}));
+}
+
 const EVAL_ICON='<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>';
 /* 评价记录：{d:'2026-09-14',type:'训练'|'比赛',topic:'传接球专项',
    rec:{ <号码>:{att:'出|迟|假|缺',disc:1-5纪律,perf:1-5表现,note:'备注'} }} */
