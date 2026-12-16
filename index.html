@@ -172,12 +172,9 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 .pl-detail-head{display:flex;align-items:center;gap:14px;border-radius:var(--radius);padding:18px 16px;margin-bottom:12px;animation:rise .5s var(--ease) both}
 .pl-detail-head .pl-avatar{width:60px;height:60px;font-size:23px;margin:0;flex:none}
 .pl-detail-head .pl-nm{font-size:18px;font-weight:800;letter-spacing:-.02em}
-.lh-badge{display:inline-flex;align-items:center;gap:5px;margin-left:9px;padding:3px 10px 3px 4px;border-radius:999px;background:linear-gradient(120deg,rgba(201,162,39,.13),rgba(99,91,255,.11),rgba(201,162,39,.13));background-size:250% 100%;border:1px solid rgba(190,155,50,.35);font-size:11px;font-weight:700;color:#8a6d1f;letter-spacing:.4px;vertical-align:3px;white-space:nowrap;animation:lhmove 6s linear infinite}
-.lh-badge em{font-style:normal}
-.lh-c{width:17px;height:17px;flex:none;border-radius:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:11.5px;line-height:1;color:#b8912e;background:radial-gradient(circle at 32% 26%,rgba(255,252,240,.95),rgba(212,175,85,.20) 52%,rgba(99,91,255,.16));box-shadow:inset 0 0 3px rgba(201,162,39,.35)}
+.lh-c{width:20px;height:20px;border-radius:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:13px;line-height:1;color:#b8912e;background:radial-gradient(circle at 32% 26%,rgba(255,252,240,.95),rgba(212,175,85,.20) 52%,rgba(99,91,255,.16));box-shadow:inset 0 0 3px rgba(201,162,39,.35);margin-left:8px;vertical-align:-4px}
 .lh-c::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,#f4dc8e,#c9a227,#9286e8,#5148d8,#9286e8,#c9a227,#f4dc8e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:lhflow 5s linear infinite}
 @keyframes lhflow{to{transform:rotate(360deg)}}
-@keyframes lhmove{to{background-position:250% 0}}
 .pl-detail-head .pl-pz{font-size:12px;color:var(--sub);margin-top:3px}
 .pl-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px}
 .pl-meta .m{border-radius:var(--radius-xs);padding:12px 14px}
@@ -763,7 +760,7 @@ function openPlayer(i){
       return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)"><span style="color:var(--sub);font-variant-numeric:tabular-nums;flex:none">'+m.d.slice(5).replace("-",".")+'</span><span style="flex:1;min-width:0">'+esc((m.form||m.comp)+" · "+m.opp)+'</span><span style="flex:none">'+r+'</span></div>';
     }).join("")+'</div>';
   }
-  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+(p.bd?'<span class="lh-badge"><span class="lh-c">C</span><em>'+esc(p.bd)+'</em></span>':'')+'</div><div class="pl-pz">'+esc([posTxt,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div>'+(p.pos?pitchSVG(p.pos):'')+'</div>'
+  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+(p.bd?'<span class="lh-c">C</span>':'')+'</div><div class="pl-pz">'+esc([posTxt,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div>'+(p.pos?pitchSVG(p.pos):'')+'</div>'
     +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(posTxt||"—")+'</div></div></div>'+(mtsHtml)
     +'<div class="sec-title">表现记录</div>'
     +(p.perf?'<div class="glass" style="border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line">'+esc(p.perf)+'</div>'
@@ -894,7 +891,7 @@ function renderEvalPlayer(pi,n){
   const ad=evAvg(rec,"disc"),ap=evAvg(rec,"perf");
   const pres=hist.filter(x=>x.r.att==="出").length;
   let html='<button class="ev-back">‹ 返回本期评价</button>'
-    +'<div class="pl-detail-head glass"><div class="pl-avatar">'+n+'</div><div><div class="pl-nm">'+esc(p.name||("球员"+n+"号"))+'</div>'
+    +'<div class="pl-detail-head glass"><div class="pl-avatar">'+n+'</div><div><div class="pl-nm">'+esc(p.name||("球员"+n+"号"))+(p.bd?'<span class="lh-c">C</span>':'')+'</div>'
     +'<div class="pl-pz">'+pres+'/'+hist.length+' 次出勤 · 纪律均分 '+(ad?ad.toFixed(1):"—")+' · 表现均分 '+(ap?ap.toFixed(1):"—")+'</div></div></div>'
     +'<div class="sec-title">历次记录</div><div class="ev-rows">';
   for(const x of hist){
