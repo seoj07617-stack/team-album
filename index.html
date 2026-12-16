@@ -172,7 +172,7 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 .pl-detail-head{display:flex;align-items:center;gap:14px;border-radius:var(--radius);padding:18px 16px;margin-bottom:12px;animation:rise .5s var(--ease) both}
 .pl-detail-head .pl-avatar{width:60px;height:60px;font-size:23px;margin:0;flex:none}
 .pl-detail-head .pl-nm{font-size:18px;font-weight:800;letter-spacing:-.02em}
-.lh-c{width:20px;height:20px;border-radius:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:13px;line-height:1;color:#9c7c26;text-shadow:0 1px 1px rgba(255,248,225,.55);margin-right:7px;vertical-align:-4px;background:linear-gradient(135deg,#f7eecd,#e2c98d 15%,#b8945a 30%,#7c6fc4 46%,#5b52a8 55%,#b8945a 70%,#e2c98d 85%,#f7eecd);background-size:400% 400%;animation:lhSand 9s ease-in-out infinite;box-shadow:inset 0 0 5px rgba(150,116,36,.5),inset 0 1px 1px rgba(255,252,240,.8),inset 0 -1px 2px rgba(90,70,20,.25),0 0 8px rgba(176,141,52,.14)}
+.lh-c{width:20px;height:20px;border-radius:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:13px;line-height:1;color:#9c7c26;text-shadow:0 1px 1px rgba(255,248,225,.55);margin-left:8px;vertical-align:-4px;background:linear-gradient(135deg,#f7eecd,#e2c98d 15%,#b8945a 30%,#7c6fc4 46%,#5b52a8 55%,#b8945a 70%,#e2c98d 85%,#f7eecd);background-size:400% 400%;animation:lhSand 9s ease-in-out infinite;box-shadow:inset 0 0 5px rgba(150,116,36,.5),inset 0 1px 1px rgba(255,252,240,.8),inset 0 -1px 2px rgba(90,70,20,.25),0 0 8px rgba(176,141,52,.14)}
 .lh-c::before{content:"";position:absolute;inset:-2px;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,transparent 0deg,rgba(244,220,142,.95) 35deg,#c9a227 70deg,#a89ae8 100deg,rgba(81,72,216,.9) 125deg,transparent 175deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:lhOrbit 6s linear infinite}
 .lh-c::after{content:"";position:absolute;inset:-2px;border-radius:50%;padding:1.5px;background:conic-gradient(from 180deg,transparent 0deg,rgba(255,241,191,.8) 22deg,rgba(201,162,39,.5) 45deg,transparent 85deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:lhOrbit 10s linear infinite reverse}
 @keyframes lhOrbit{to{transform:rotate(360deg)}}
@@ -762,7 +762,7 @@ function openPlayer(i){
       return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)"><span style="color:var(--sub);font-variant-numeric:tabular-nums;flex:none">'+m.d.slice(5).replace("-",".")+'</span><span style="flex:1;min-width:0">'+esc((m.form||m.comp)+" · "+m.opp)+'</span><span style="flex:none">'+r+'</span></div>';
     }).join("")+'</div>';
   }
-  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+(p.bd?'<span class="lh-c">C</span>':'')+nm+'</div><div class="pl-pz">'+esc([posTxt,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div>'+(p.pos?pitchSVG(p.pos):'')+'</div>'
+  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+(p.bd?'<span class="lh-c">C</span>':'')+'</div><div class="pl-pz">'+esc([posTxt,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div>'+(p.pos?pitchSVG(p.pos):'')+'</div>'
     +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(posTxt||"—")+'</div></div></div>'+(mtsHtml)
     +'<div class="sec-title">表现记录</div>'
     +(p.perf?'<div class="glass" style="border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line">'+esc(p.perf)+'</div>'
@@ -785,8 +785,8 @@ const MATCHES=[
  {d:'2026-11-03',comp:'区级比赛',form:'龙华杯 · 小组赛第2场',opp:'深中龙华',venue:'行知小学2号场',home:false,score:[4,1],res:'W',time:'09:00-09:50',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
  {d:'2026-11-02',comp:'区级比赛',form:'龙华杯 · 小组赛第1场',opp:'清湖小学',venue:'行知小学1号场',home:false,score:[5,3],res:'W',time:'10:20-11:10',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
  {d:'2026-10-30',comp:'热身赛',opp:'龙为小学（三年级）',venue:'—',home:null},
- {d:'2026-10-25',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第2场',opp:'民治中学小学部',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制，小组赛末场，赛后区赛收官；比赛服紫黑紫；比分群内未公布',roster:'梁兆麒、满翊杰、官子淇、易安然、沈柏成、易行川、李金润、朱子文、温悦明'},
- {d:'2026-10-17',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第1场',opp:'龙华中心小学',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制；比赛服上白下紫白袜；比分群内未公布',roster:'梁兆麒、满翊杰、官子淇、易安然、沈柏成、易行川、李金润、朱子文、温悦明'},
+ {d:'2026-10-25',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第2场',opp:'民治中学小学部',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制，小组赛末场，赛后区赛收官；比赛服紫黑紫；比分群内未公布',roster:'熊晨熙、梁兆麒、戚俊谦、侯肖恩、满翊杰、官子淇、王子谦、易安然、沈柏成、林炫凯、朱光浩、易行川、贾文赫、朱子文'},
+ {d:'2026-10-17',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第1场',opp:'龙华中心小学',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制；比赛服上白下紫白袜；比分群内未公布',roster:'熊晨熙、梁兆麒、戚俊谦、侯肖恩、满翊杰、官子淇、王子谦、易安然、沈柏成、林炫凯、朱光浩、易行川、贾文赫、朱子文'},
  {d:'2026-09-19'
 ,comp:'友谊赛',form:'三校循环',opp:'深圳中学光明 · 清湖小学',venue:'深圳中学光明城',home:false,note:'全员可进校观赛，需提前补报家长姓名、电话及车牌号'},
  {d:'2026-09-12',comp:'校际比赛',opp:'未来小学',venue:'陶吓创意园足球场',home:false,note:'无球衣者可穿校服参加'},
@@ -895,7 +895,7 @@ function renderEvalPlayer(pi,n){
   const ad=evAvg(rec,"disc"),ap=evAvg(rec,"perf");
   const pres=hist.filter(x=>x.r.att==="出").length;
   let html='<button class="ev-back">‹ 返回本期评价</button>'
-    +'<div class="pl-detail-head glass"><div class="pl-avatar">'+n+'</div><div><div class="pl-nm">'+(p.bd?'<span class="lh-c">C</span>':'')+esc(p.name||("球员"+n+"号"))+'</div>'
+    +'<div class="pl-detail-head glass"><div class="pl-avatar">'+n+'</div><div><div class="pl-nm">'+esc(p.name||("球员"+n+"号"))+(p.bd?'<span class="lh-c">C</span>':'')+'</div>'
     +'<div class="pl-pz">'+pres+'/'+hist.length+' 次出勤 · 纪律均分 '+(ad?ad.toFixed(1):"—")+' · 表现均分 '+(ap?ap.toFixed(1):"—")+'</div></div></div>'
     +'<div class="sec-title">历次记录</div><div class="ev-rows">';
   for(const x of hist){
