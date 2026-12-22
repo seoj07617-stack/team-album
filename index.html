@@ -4,290 +4,1015 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<title>球队相册</title>
+<meta name="description" content="华东师范大学附属深圳龙华学校校足球队专属相册、25人大名单球员档案、比赛战绩与训练评价空间">
+<title>校足球队 · 球员档案与相册</title>
 <link rel="icon" href="assets/logo-crest.png">
 <link rel="apple-touch-icon" href="assets/logo-crest.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="球队相册">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="校队空间">
 <link rel="manifest" href="site.webmanifest">
 <style>
+/* ==========================================================================
+   DESIGN SYSTEM — Royal Porcelain × Apple Liquid Glass
+   Pure White Canvas · Deep Royal Purple (#4C1D95 / #5B21B6) · Champagne Gold
+   ========================================================================== */
 :root{
   --bg:#ffffff;
-  --ink:#1b1a3a; --sub:#5d5a86;
-  --purple:#5b5bd6;
-  --grad:linear-gradient(135deg,#4f46e5 0%,#7c4ae8 55%,#a855f7 100%);
-  --grad-soft:linear-gradient(135deg,rgba(79,70,229,.14),rgba(168,85,247,.14));
-  --glass:rgba(255,255,255,.66);
-  --glass-strong:rgba(255,255,255,.78);
-  --glass-border:rgba(255,255,255,.75);
-  --glass-blur:saturate(170%) blur(22px);
-  --line:rgba(98,88,190,.14);
-  --field:rgba(255,255,255,.55);
-  --glow:0 10px 34px rgba(31,26,88,.12);
-  --press:transform .16s cubic-bezier(.32,.72,0,1);
-  --ease:cubic-bezier(.32,.72,0,1);
-  --radius:18px; --radius-xs:12px;
+  --bg-soft:#f7f5fc;
+  --ink:#141029;
+  --ink-2:#38315c;
+  --sub:#6c668c;
+  --muted:#9590b0;
+
+  --royal-950:#1e0a45;
+  --royal-900:#2e1065;
+  --royal-800:#4c1d95;
+  --royal-700:#5b21b6;
+  --royal-600:#6d28d9;
+  --royal-500:#7c3aed;
+  --royal-200:#ddd6fe;
+  --royal-100:#f3eeff;
+  --royal-050:#faf8ff;
+
+  --gold-700:#946f1c;
+  --gold-500:#c9a227;
+  --gold-100:#fbf5e4;
+  --gold-line:rgba(201,162,39,.28);
+
+  --slate-bg:#f2f1f7;
+  --slate-ink:#5c5875;
+
+  --grad-royal:linear-gradient(135deg,#3b157a 0%,#5b21b6 54%,#7c3aed 100%);
+  --grad-hero:linear-gradient(140deg,#250d54 0%,#46198f 48%,#6928cf 100%);
+  --grad-soft:linear-gradient(135deg,rgba(76,29,149,.09),rgba(124,58,237,.05));
+
+  --glass:rgba(255,255,255,.74);
+  --glass-strong:rgba(255,255,255,.88);
+  --glass-field:rgba(255,255,255,.68);
+  --glass-border:rgba(255,255,255,.92);
+  --glass-ring:rgba(76,29,149,.09);
+  --glass-blur:saturate(180%) blur(24px);
+
+  --line:rgba(76,29,149,.10);
+  --line-soft:rgba(76,29,149,.06);
+
+  --shadow-card:0 12px 32px -10px rgba(46,16,101,.10), 0 2px 6px rgba(46,16,101,.04), inset 0 1px 0 rgba(255,255,255,.95);
+  --shadow-float:0 16px 40px -10px rgba(46,16,101,.16), 0 4px 12px rgba(46,16,101,.06), inset 0 1px 0 rgba(255,255,255,.96);
+  --shadow-royal:0 12px 28px -6px rgba(91,33,182,.38), inset 0 1px 0 rgba(255,255,255,.26);
+
+  --ease:cubic-bezier(.22,1,.36,1);
+  --ease-press:cubic-bezier(.32,.72,0,1);
+  --r-xl:24px;
+  --r-lg:20px;
+  --r-md:16px;
+  --r-sm:12px;
 }
 
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue','PingFang SC',sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
-button{font-family:inherit}
-/* ---- 极光背景（玻璃模糊的内容源） ---- */
-#aurora{position:fixed;inset:0;z-index:0;pointer-events:none;
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button,input{font-family:inherit}
+
+/* ---- Atmospheric Porcelain-Lavender Backdrop ---- */
+#aurora{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
   background:
-    radial-gradient(640px 460px at 12% 6%, rgba(139,124,255,.09), transparent 62%),
-    radial-gradient(760px 560px at 92% 16%, rgba(196,141,255,.08), transparent 62%),
-    radial-gradient(900px 640px at 50% 104%, rgba(124,158,255,.07), transparent 66%),
-    var(--bg);
+    radial-gradient(680px 440px at 8% -4%, rgba(109,40,217,.085), transparent 64%),
+    radial-gradient(620px 480px at 96% 12%, rgba(139,92,246,.075), transparent 62%),
+    radial-gradient(760px 520px at 50% 106%, rgba(76,29,149,.055), transparent 66%),
+    linear-gradient(180deg,#ffffff 0%,#fcfbfe 55%,#f8f6fd 100%);
 }
 
-.glass{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-border);box-shadow:var(--glow)}
-
-/* ---- 顶栏：流动渐变玻璃 ---- */
-#topbar{position:fixed;top:12px;left:12px;right:12px;z-index:40;height:52px;border-radius:16px;padding:0 6px 0 10px;
-  display:flex;align-items:center;gap:9px;
-  background:linear-gradient(120deg,rgba(24,21,74,.94),rgba(58,26,120,.9),rgba(96,44,170,.88),rgba(58,26,120,.9),rgba(24,21,74,.94));
-  background-size:280% 280%;
-  animation:topFlow 14s ease-in-out infinite;
-  backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);
-  border:1px solid rgba(255,255,255,.16);
-  box-shadow:0 10px 28px rgba(24,18,72,.4), inset 0 1px 0 rgba(255,255,255,.12)}
-@keyframes topFlow{
-  0%{background-position:0% 50%}
-  50%{background-position:100% 50%}
-  100%{background-position:0% 50%}
+/* ---- Reusable Liquid Glass Surface ---- */
+.glass{
+  background:var(--glass);
+  backdrop-filter:var(--glass-blur);
+  -webkit-backdrop-filter:var(--glass-blur);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow-card), 0 0 0 1px var(--glass-ring);
 }
-#btn-menu{width:38px;height:38px;border:none;background:transparent;border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;flex:none;transition:background .2s var(--ease),transform .16s var(--ease)}
-#btn-menu:active{background:rgba(255,255,255,.2);transform:scale(.9)}
-#btn-menu svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-#topbar .crest{position:absolute;left:50%;transform:translateX(-50%);width:34px;height:34px;display:block;border-radius:10px;filter:drop-shadow(0 1px 4px rgba(15,20,25,.35))}
-#topbar .d{margin-left:auto;font-size:12px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:5px 11px;border-radius:999px;margin-right:4px}
+.glass-solid{
+  background:var(--glass-strong);
+  backdrop-filter:saturate(190%) blur(28px);
+  -webkit-backdrop-filter:saturate(190%) blur(28px);
+  border:1px solid var(--glass-border);
+  box-shadow:var(--shadow-float), 0 0 0 1px var(--glass-ring);
+}
 
-/* ---- 抽屉（玻璃面板） ---- */
-#drawer-mask{position:fixed;inset:0;background:rgba(18,14,44,.42);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);z-index:45;opacity:0;pointer-events:none;transition:opacity .38s var(--ease)}
+/* ---- Minimalist XJ · 11 Brand Mark ---- */
+.xj-mark{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;font-weight:700;letter-spacing:.14em;
+  color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.xj-diamond{
+  width:7px;height:7px;display:inline-block;
+  background:var(--grad-royal);
+  transform:rotate(45deg);border-radius:1.5px;
+  box-shadow:0 1px 4px rgba(91,33,182,.32);
+}
+
+/* ==========================================================================
+   TOP BAR — Frosted White Apple Liquid Glass
+   ========================================================================== */
+#topbar{
+  position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:14px;right:14px;
+  max-width:740px;margin:0 auto;z-index:40;
+  height:54px;border-radius:999px;padding:0 8px 0 8px;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:saturate(190%) blur(26px);
+  -webkit-backdrop-filter:saturate(190%) blur(26px);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 10px 30px -8px rgba(46,16,101,.13), 0 0 0 1px rgba(76,29,149,.09), inset 0 1px 0 rgba(255,255,255,.98);
+}
+#btn-menu{
+  width:38px;height:38px;border:none;background:var(--royal-050);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--royal-800);flex:none;
+  border:1px solid rgba(76,29,149,.08);
+  transition:transform .16s var(--ease-press),background .2s,color .2s;
+}
+#btn-menu:active{transform:scale(.9);background:var(--royal-100)}
+#btn-menu svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tb-brand{
+  position:absolute;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:8px;pointer-events:none;
+}
+.tb-crest{
+  width:30px;height:30px;object-fit:contain;display:block;
+  filter:drop-shadow(0 2px 5px rgba(46,16,101,.18));
+}
+.tb-title{
+  font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+  white-space:nowrap;
+}
+#topbar .d{
+  margin-left:auto;font-size:11.5px;font-weight:700;color:var(--royal-700);
+  font-variant-numeric:tabular-nums;
+  background:var(--royal-100);border:1px solid rgba(91,33,182,.12);
+  padding:5px 11px;border-radius:999px;white-space:nowrap;
+}
+#topbar .d:empty{display:none}
+
+/* ==========================================================================
+   NAVIGATION DRAWER
+   ========================================================================== */
+#drawer-mask{
+  position:fixed;inset:0;background:rgba(20,16,41,.36);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  z-index:45;opacity:0;pointer-events:none;transition:opacity .34s var(--ease);
+}
 #drawer-mask.open{opacity:1;pointer-events:auto}
-#drawer{position:fixed;top:0;bottom:0;left:0;width:288px;max-width:84vw;z-index:46;border-radius:0 22px 22px 0;overflow:hidden;
-  background:var(--glass-strong);backdrop-filter:saturate(180%) blur(28px);-webkit-backdrop-filter:saturate(180%) blur(28px);
-  border-right:1px solid var(--glass-border);box-shadow:14px 0 44px rgba(24,18,64,.22);
-  transform:translateX(-104%);transition:transform .42s var(--ease),visibility 0s linear .42s;will-change:transform;display:flex;flex-direction:column;visibility:hidden}
-#drawer.open{transform:none;visibility:visible;transition:transform .5s var(--ease),visibility 0s}
-#drawer.open .dr-head{animation:drIn .5s var(--ease) .08s both}
-@keyframes drIn{from{transform:translateY(-14px)}to{transform:none}}
-.dr-head{background-color:#2b2150;background-image:linear-gradient(180deg,rgba(26,18,52,0) 38%,rgba(26,18,52,.62) 100%),url("assets/drawer-bg.jpg?v=1");background-size:cover,cover;background-position:center top;padding:calc(env(safe-area-inset-top,0px) + 34px) 20px 26px;color:#fff;position:relative;overflow:hidden;flex:none}
-.dr-head .crest{width:76px;height:76px;display:block;margin:0 auto;position:relative;z-index:1;filter:drop-shadow(0 3px 10px rgba(15,20,25,.35))}
-.dr-nav{flex:1;overflow-y:auto;padding:12px 10px}
-.dr-item{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:var(--radius-xs);cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);transition:background .2s var(--ease),color .2s var(--ease),transform .16s var(--ease)}
-.dr-item:active{background:rgba(120,110,200,.14);transform:scale(.97)}
-.dr-item.on{background:var(--grad);color:#fff;box-shadow:0 6px 18px rgba(109,74,232,.35)}
-.dr-item .chip{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex:none;transition:background .2s}
-.dr-item .chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dr-item.on .chip{background:rgba(255,255,255,.2)}
-.dr-item .n{margin-left:auto;font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;transition:color .2s}
+#drawer{
+  position:fixed;top:10px;bottom:10px;left:10px;width:292px;max-width:calc(86vw - 10px);
+  z-index:46;border-radius:26px;overflow:hidden;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(190%) blur(30px);-webkit-backdrop-filter:saturate(190%) blur(30px);
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:0 24px 60px rgba(30,10,69,.22), 0 0 0 1px rgba(76,29,149,.09);
+  transform:translateX(-112%);transition:transform .42s var(--ease),visibility 0s linear .42s;
+  will-change:transform;display:flex;flex-direction:column;visibility:hidden;
+}
+#drawer.open{transform:none;visibility:visible;transition:transform .46s var(--ease),visibility 0s}
+.dr-head{
+  background-color:#2c125c;
+  background-image:linear-gradient(165deg,rgba(30,10,69,.35) 0%,rgba(46,16,101,.82) 100%),url("assets/drawer-bg.jpg?v=1");
+  background-size:cover;background-position:center;
+  padding:calc(env(safe-area-inset-top,0px) + 28px) 20px 22px;
+  color:#fff;position:relative;text-align:center;flex:none;
+}
+.dr-crest-wrap{
+  width:72px;height:72px;margin:0 auto 12px;border-radius:20px;
+  background:rgba(255,255,255,.96);padding:8px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 26px rgba(15,5,40,.35);
+}
+.dr-crest-wrap img{width:100%;height:100%;object-fit:contain;display:block}
+.dr-club{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.dr-sub{font-size:11.5px;color:rgba(255,255,255,.76);margin-top:3px;letter-spacing:.02em}
+.dr-nav{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.dr-item{
+  display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:15px;
+  cursor:pointer;font-size:14px;font-weight:700;color:var(--ink);
+  transition:background .2s var(--ease),color .2s,transform .16s var(--ease-press);
+}
+.dr-item:active{transform:scale(.97);background:var(--royal-050)}
+.dr-item.on{background:var(--grad-royal);color:#fff;box-shadow:var(--shadow-royal)}
+.dr-item .chip{
+  width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  flex:none;background:var(--royal-100);color:var(--royal-700);transition:background .2s,color .2s;
+}
+.dr-item .chip svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dr-item.on .chip{background:rgba(255,255,255,.2);color:#fff}
+.dr-item .n{margin-left:auto;font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
 .dr-item.on .n{color:rgba(255,255,255,.9)}
-.dr-foot{padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));font-size:11px;color:var(--sub);border-top:1px solid var(--line);line-height:1.6;flex:none}
+.dr-foot{
+  padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));
+  font-size:11px;color:var(--sub);border-top:1px solid var(--line);
+  line-height:1.6;flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
 
-/* ---- 密码门（极光上的玻璃卡） ---- */
-#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:transparent}
-.gate-card{width:100%;max-width:344px;border-radius:24px;padding:34px 26px 28px;text-align:center;
-  background:var(--glass-strong);backdrop-filter:saturate(180%) blur(30px);-webkit-backdrop-filter:saturate(180%) blur(30px);
-  border:1px solid var(--glass-border);box-shadow:0 24px 60px rgba(28,20,80,.22);
-  animation:cardIn .6s var(--ease) both}
-@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:none}}
-.gate-ico{width:58px;height:58px;margin:0 auto 14px;border-radius:17px;background:var(--grad);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 26px rgba(109,74,232,.4)}
-.gate-card h1{font-size:19px;font-weight:800;letter-spacing:-0.02em;margin-bottom:4px}
-.gate-card p{font-size:13px;color:var(--sub);margin-bottom:20px}
-#pwd{width:100%;height:47px;border:1.5px solid var(--line);border-radius:13px;padding:0 14px;font-size:16px;outline:none;text-align:center;letter-spacing:2px;background:var(--field);color:var(--ink);transition:border .25s,box-shadow .25s,background .25s}
-#pwd:focus{border-color:#7c4ae8;box-shadow:0 0 0 4px rgba(124,74,232,.18)}
-#btn-enter{width:100%;height:47px;border:none;border-radius:13px;background:var(--grad);color:#fff;font-size:15px;font-weight:700;margin-top:14px;cursor:pointer;box-shadow:0 10px 26px rgba(109,74,232,.4);transition:transform .16s var(--ease),box-shadow .25s}
-#btn-enter:active{transform:scale(.96);box-shadow:0 5px 14px rgba(109,74,232,.35)}
-#gate-err{font-size:12px;color:#e5484d;margin-top:12px;min-height:16px}
+/* ==========================================================================
+   PASSWORD GATE — Club Crest Frosted Vault
+   ========================================================================== */
+#gate{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  padding:24px;background:transparent;
+}
+.gate-card{
+  width:100%;max-width:360px;border-radius:28px;padding:34px 26px 26px;text-align:center;
+  animation:cardIn .58s var(--ease) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.gate-crest{
+  width:76px;height:76px;margin:0 auto 16px;border-radius:22px;padding:10px;
+  background:#fff;border:1px solid rgba(76,29,149,.1);
+  box-shadow:0 14px 32px -8px rgba(76,29,149,.22), inset 0 1px 0 #fff;
+  display:flex;align-items:center;justify-content:center;
+}
+.gate-crest img{width:100%;height:100%;object-fit:contain;display:block}
+.gate-card h1{font-size:21px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.gate-card .gate-sub{font-size:12.5px;color:var(--sub);margin:6px 0 22px;line-height:1.5}
+#pwd{
+  width:100%;height:48px;border:1.5px solid var(--line);border-radius:14px;
+  padding:0 16px;font-size:16px;outline:none;text-align:center;letter-spacing:3px;
+  background:rgba(255,255,255,.82);color:var(--ink);
+  transition:border-color .22s,box-shadow .22s,background .22s;
+}
+#pwd:focus{border-color:var(--royal-600);background:#fff;box-shadow:0 0 0 4px rgba(109,40,217,.14)}
+#pwd.shake{animation:shake .36s var(--ease)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#btn-enter{
+  width:100%;height:48px;border:none;border-radius:14px;
+  background:var(--grad-royal);color:#fff;font-size:15px;font-weight:700;
+  margin-top:14px;cursor:pointer;box-shadow:var(--shadow-royal);
+  transition:transform .16s var(--ease-press),box-shadow .22s;
+}
+#btn-enter:active{transform:scale(.97)}
+#gate-err{font-size:12px;font-weight:600;color:var(--royal-700);margin-top:12px;min-height:18px}
+.gate-foot{margin-top:12px;padding-top:14px;border-top:1px solid var(--line-soft);display:flex;justify-content:center}
 
-/* ---- 主体 ---- */
-#app{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 78px) 16px calc(120px + env(safe-area-inset-bottom,0px))}
-@media(min-width:600px){#app{padding-left:32px;padding-right:32px}}
+/* ==========================================================================
+   MAIN CONTAINER & COMMON UTILITIES
+   ========================================================================== */
+#app{
+  position:relative;z-index:1;max-width:740px;margin:0 auto;
+  padding:calc(env(safe-area-inset-top,0px) + 78px) 16px calc(112px + env(safe-area-inset-bottom,0px));
+}
+@media(min-width:600px){#app{padding-left:28px;padding-right:28px}}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
 
-/* 概览卡（玻璃砖） */
-.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
-.ov-card{border-radius:var(--radius);padding:13px 11px;text-align:left;cursor:pointer;position:relative;overflow:hidden;
-  transition:transform .18s var(--ease),box-shadow .25s;
-  animation:rise .55s var(--ease) both}
-@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-.ov-card:active{transform:scale(.95)}
-.ov-card::after{content:"";position:absolute;inset:0;background:var(--grad-soft);opacity:0;transition:opacity .3s;pointer-events:none}
-.ov-card:active::after{opacity:1}
-.ov-icon{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:9px;transition:transform .2s var(--ease)}
-.ov-card:active .ov-icon{transform:scale(1.12)}
-.ov-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ov-label{font-size:11px;color:var(--sub);font-weight:600}
-.ov-value{font-size:23px;font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  margin:22px 4px 10px;
+}
+.sec-title{
+  font-size:13px;font-weight:800;color:var(--ink-2);letter-spacing:.02em;
+  display:flex;align-items:center;gap:7px;
+}
+.sec-title::before{
+  content:"";width:4px;height:13px;border-radius:99px;background:var(--grad-royal);display:inline-block;
+}
+.sec-sub{font-size:11.5px;font-weight:600;color:var(--sub);font-variant-numeric:tabular-nums}
 
-/* 相册分区（玻璃卡） */
-.album-card{border-radius:var(--radius);margin-bottom:12px;overflow:hidden;animation:rise .55s var(--ease) both}
-.album-head{display:flex;align-items:center;gap:10px;padding:14px 15px 9px}
-.album-head .chip{width:31px;height:31px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}
-.album-head .chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.album-head .name{font-size:15px;font-weight:700;letter-spacing:-0.01em}
-.album-head .cnt{font-size:12px;color:var(--sub);margin-left:auto;font-variant-numeric:tabular-nums;background:rgba(120,110,200,.1);padding:4px 10px;border-radius:999px}
-.date-head{display:flex;align-items:baseline;gap:8px;margin:16px 6px 10px;padding-left:2px}
-.date-head .dt{font-size:14px;font-weight:700;letter-spacing:-0.01em;color:var(--ink)}
-.date-head .dn{font-size:11px;color:var(--sub);font-variant-numeric:tabular-nums}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px 9px 11px}
-@media(min-width:520px){.grid{grid-template-columns:repeat(4,1fr)}}
-.ph{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:9px;background:rgba(120,110,200,.12);cursor:pointer;animation:rise .5s var(--ease) both}
-.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.06);transition:opacity .5s,transform .55s var(--ease)}
-.ph img.ok{opacity:1;transform:none}
-.ph:active img.ok{transform:scale(.94)}
-
-/* ---- 状态卡 ---- */
-.state{padding:56px 20px;text-align:center;color:var(--sub);font-size:14px;border-radius:var(--radius);margin-bottom:12px;animation:rise .5s var(--ease) both}
-.state .ico{width:52px;height:52px;margin:0 auto 12px;color:rgba(120,110,200,.4);display:block}
-.state .es-s{font-size:12px;color:var(--sub);margin-top:4px;opacity:.8}
-#btn-retry{margin-top:14px;height:38px;padding:0 24px;border:none;color:#fff;background:var(--grad);border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(109,74,232,.32);transition:transform .16s var(--ease)}
-#btn-retry:active{transform:scale(.94)}
-footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opacity:.75}
-.spinner{width:32px;height:32px;margin:0 auto 12px;border:3px solid rgba(120,110,200,.18);border-top-color:#7c4ae8;border-radius:50%;animation:spin .8s linear infinite}
+footer{
+  text-align:center;font-size:11px;color:var(--muted);
+  padding:28px 16px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.state{
+  padding:46px 20px;text-align:center;color:var(--sub);font-size:13.5px;
+  border-radius:var(--r-lg);margin-bottom:12px;animation:rise .45s var(--ease) both;
+}
+.state .ico{width:46px;height:46px;margin:0 auto 12px;color:rgba(91,33,182,.35);display:block}
+.state .es-t{font-weight:700;color:var(--ink-2)}
+.state .es-s{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5}
+#btn-retry{
+  margin-top:14px;height:38px;padding:0 24px;border:none;color:#fff;
+  background:var(--grad-royal);border-radius:999px;font-size:13px;font-weight:700;
+  cursor:pointer;box-shadow:var(--shadow-royal);transition:transform .16s var(--ease-press);
+}
+#btn-retry:active{transform:scale(.95)}
+.spinner{
+  width:30px;height:30px;margin:0 auto 12px;
+  border:2.5px solid rgba(91,33,182,.14);border-top-color:var(--royal-600);
+  border-radius:50%;animation:spin .75s linear infinite;
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ---- 底部磨砂浮窗（相册分类，iOS玻璃质感） ---- */
-#dock{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 24px);z-index:44;display:flex;align-items:center;gap:2px;padding:6px;border-radius:26px;
-  background:rgba(255,255,255,.58);
-  backdrop-filter:saturate(180%) blur(26px);-webkit-backdrop-filter:saturate(180%) blur(26px);
-  border:1px solid rgba(255,255,255,.72);
-  box-shadow:0 12px 36px rgba(28,20,80,.22), inset 0 1px 0 rgba(255,255,255,.65);
-  animation:rise .55s var(--ease) both}
+/* ==========================================================================
+   FLOATING BOTTOM LIQUID GLASS DOCK (Always-accessible Primary Navigation)
+   ========================================================================== */
+#dock{
+  position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  left:0;right:0;margin:0 auto;width:max-content;max-width:calc(100vw - 24px);
+  z-index:44;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;
+  background:rgba(255,255,255,.76);
+  backdrop-filter:saturate(200%) blur(28px);-webkit-backdrop-filter:saturate(200%) blur(28px);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 16px 40px -8px rgba(46,16,101,.20), 0 0 0 1px rgba(76,29,149,.09), inset 0 1px 0 rgba(255,255,255,.98);
+}
+.dk{
+  border:none;background:transparent;display:flex;align-items:center;gap:6px;
+  padding:9px 15px;border-radius:999px;cursor:pointer;color:var(--sub);
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  transition:transform .16s var(--ease-press),background .24s var(--ease),color .22s,box-shadow .24s;
+}
+.dk svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.dk:active{transform:scale(.93)}
+.dk.on{color:#fff;background:var(--grad-royal);box-shadow:0 8px 20px -4px rgba(91,33,182,.45)}
+@media(max-width:380px){
+  .dk{padding:8px 11px;font-size:12px;gap:5px}
+  .dk svg{width:16px;height:16px}
+}
 
-.dk{border:none;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:56px;padding:8px 10px 7px;border-radius:19px;cursor:pointer;color:var(--sub);font-size:10.5px;font-weight:600;letter-spacing:.02em;transition:transform .16s var(--ease),background .2s,color .2s}
-.dk svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.dk:active{transform:scale(.9)}
-.dk.on{color:#fff;background:var(--grad);box-shadow:0 6px 16px rgba(109,74,232,.4)}
-
-/* ---- 球员档案 ---- */
-.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-@media(min-width:520px){.pl-grid{grid-template-columns:repeat(4,1fr)}}
-.pl-card{border-radius:var(--radius);padding:14px 8px 12px;text-align:center;cursor:pointer;transition:transform .18s var(--ease);animation:rise .5s var(--ease) both}
-.pl-card:active{transform:scale(.95)}
-.pl-avatar{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800;background:var(--grad);box-shadow:0 6px 16px rgba(109,74,232,.35);font-variant-numeric:tabular-nums}
-.pl-name{font-size:13px;font-weight:700;letter-spacing:-.01em}
-.pl-pos{font-size:11px;color:var(--sub);margin-top:2px}
-.pl-detail-head{display:flex;align-items:center;gap:14px;border-radius:var(--radius);padding:18px 16px;margin-bottom:12px;animation:rise .5s var(--ease) both}
-.pl-detail-head .pl-avatar{width:60px;height:60px;font-size:23px;margin:0;flex:none}
-.pl-detail-head .pl-nm{font-size:18px;font-weight:800;letter-spacing:-.02em}
-.lh-c{width:20px;height:20px;border-radius:50%;position:relative;display:inline-flex;align-items:center;justify-content:center;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:13px;line-height:1;color:#9c7c26;text-shadow:0 1px 1px rgba(255,248,225,.55);margin-left:8px;vertical-align:-4px;background:linear-gradient(135deg,#f7eecd,#e2c98d 15%,#b8945a 30%,#7c6fc4 46%,#5b52a8 55%,#b8945a 70%,#e2c98d 85%,#f7eecd);background-size:400% 400%;animation:lhSand 9s ease-in-out infinite;box-shadow:inset 0 0 5px rgba(150,116,36,.5),inset 0 1px 1px rgba(255,252,240,.8),inset 0 -1px 2px rgba(90,70,20,.25),0 0 8px rgba(176,141,52,.14)}
-.lh-c::before{content:"";position:absolute;inset:-2px;border-radius:50%;padding:1.5px;background:conic-gradient(from 0deg,transparent 0deg,rgba(244,220,142,.95) 35deg,#c9a227 70deg,#a89ae8 100deg,rgba(81,72,216,.9) 125deg,transparent 175deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:lhOrbit 6s linear infinite}
-.lh-c::after{content:"";position:absolute;inset:-2px;border-radius:50%;padding:1.5px;background:conic-gradient(from 180deg,transparent 0deg,rgba(255,241,191,.8) 22deg,rgba(201,162,39,.5) 45deg,transparent 85deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:lhOrbit 10s linear infinite reverse}
+/* ==========================================================================
+   ICONIC ANIMATED "C" BADGE (Longhua Cup 4-Match Honor — Quicksand Gold/Purple)
+   ========================================================================== */
+.lh-c{
+  width:20px;height:20px;border-radius:50%;position:relative;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:12.5px;line-height:1;
+  color:#8f6d1b;text-shadow:0 1px 1px rgba(255,248,225,.65);
+  margin-left:6px;vertical-align:middle;flex:none;
+  background:linear-gradient(135deg,#faf3d7,#e5cd92 16%,#ba9555 32%,#7c6fc4 48%,#5b4aa8 56%,#ba9555 72%,#e5cd92 86%,#faf3d7);
+  background-size:400% 400%;animation:lhSand 9s ease-in-out infinite;
+  box-shadow:inset 0 0 5px rgba(150,116,36,.45), inset 0 1px 1px rgba(255,252,240,.85), 0 2px 8px rgba(176,141,52,.22);
+}
+.lh-c::before{
+  content:"";position:absolute;inset:-2px;border-radius:50%;padding:1.5px;
+  background:conic-gradient(from 0deg,transparent 0deg,rgba(244,220,142,.95) 35deg,#c9a227 70deg,#a89ae8 100deg,rgba(81,72,216,.9) 125deg,transparent 175deg,transparent 360deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:lhOrbit 6s linear infinite;
+}
+.lh-c::after{
+  content:"";position:absolute;inset:-2px;border-radius:50%;padding:1.5px;
+  background:conic-gradient(from 180deg,transparent 0deg,rgba(255,241,191,.85) 22deg,rgba(201,162,39,.5) 45deg,transparent 85deg);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;
+  animation:lhOrbit 10s linear infinite reverse;
+}
+.lh-c.lg{width:23px;height:23px;font-size:14px;margin-left:8px}
 @keyframes lhOrbit{to{transform:rotate(360deg)}}
 @keyframes lhSand{0%,100%{background-position:0% 0%}50%{background-position:100% 100%}}
-.pl-detail-head .pl-pz{font-size:12px;color:var(--sub);margin-top:3px}
-.pl-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:4px}
-.pl-meta .m{border-radius:var(--radius-xs);padding:12px 14px}
-.pl-meta .k{font-size:11px;color:var(--sub);font-weight:600}
-.pl-meta .v{font-size:15px;font-weight:700;margin-top:3px}
-.pl-pitch-mini{margin-left:auto;flex:none;width:62px;border:1px solid var(--line);border-radius:10px;padding:5px 5px 3px;background:var(--field);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(31,26,88,.10)}
-.pl-pitch-mini svg{display:block;width:100%}
-.pl-pitch-lg{display:flex;align-items:center;justify-content:center;gap:3px;font-size:8.5px;color:var(--sub);margin-top:2px;font-weight:600;letter-spacing:.05em}
-.pl-pitch-lg span{width:6px;height:6px;border-radius:50%;display:inline-block}
-.pl-pitch-lg .lg-m{background:#818cf8;box-shadow:0 0 3px rgba(129,140,248,.8)}
-.pl-pitch-lg .lg-s{border:1.5px solid #f59e0b}
-/* ---- 比赛记录 ---- */
-.mt-hero{border-radius:var(--radius);padding:16px;margin-bottom:14px;animation:rise .5s var(--ease) both}
-.mt-hero-top{display:flex;align-items:baseline;justify-content:space-between}
-.mt-hero-t{font-size:15px;font-weight:800;letter-spacing:-.01em}
-.mt-hero-n{font-size:11.5px;color:var(--sub);font-variant-numeric:tabular-nums}
-.mt-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.mt-stats .st{background:var(--field);border:1px solid var(--line);border-radius:var(--radius-xs);text-align:center;padding:10px 0 8px}
-.mt-stats .sv{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.mt-stats .sv.w{color:#16a34a}.mt-stats .sv.l{color:#dc2626}
-.mt-stats .sk{font-size:10.5px;color:var(--sub);margin-top:4px;font-weight:600}
-.mt-ga{font-size:11px;color:var(--sub);margin-top:10px;text-align:center}
-.mt-card{border-radius:var(--radius);padding:14px 15px;margin-bottom:10px;cursor:pointer;animation:rise .5s var(--ease) both}
-.mt-top{display:flex;align-items:center;gap:6px}
-.mt-d{font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
-.mt-badge{font-size:10px;font-weight:600;color:var(--purple);background:rgba(120,110,200,.1);padding:3px 8px;border-radius:999px;white-space:nowrap}
-.mt-res{margin-left:auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--field);color:var(--sub);flex:none}
-.mt-res.w{color:#fff;background:#16a34a}
-.mt-res.l{color:#fff;background:#dc2626}
-.mt-main{display:flex;align-items:center;gap:10px;margin-top:10px}
-.mt-opp{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
-.mt-ven{font-size:11.5px;color:var(--sub);margin-top:4px}
-.mt-sc{margin-left:auto;flex:none;text-align:center;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink)}
-.mt-sc em{font-style:normal;font-size:16px;color:var(--sub);margin:0 2px}
-.mt-sc .w{color:#16a34a}
-.mt-sc.win{font-size:15px;color:#16a34a}
-.mt-sc.na{font-size:16px;color:var(--sub);opacity:.7}
-.mt-note{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.5}
+
+/* ==========================================================================
+   PLAYER ROSTER (#view-players) — Flagship Club Squad Directory
+   ========================================================================== */
+.sq-hero{
+  border-radius:var(--r-xl);padding:18px 18px 16px;margin-bottom:12px;
+  position:relative;overflow:hidden;animation:rise .48s var(--ease) both;
+}
+.sq-hero::before{
+  content:"";position:absolute;top:-50px;right:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(109,40,217,.12) 0%,transparent 70%);pointer-events:none;
+}
+.sq-hero-top{display:flex;align-items:center;gap:13px}
+.sq-crest{
+  width:46px;height:46px;border-radius:14px;background:#fff;padding:5px;flex:none;
+  border:1px solid rgba(76,29,149,.1);box-shadow:0 6px 16px -4px rgba(46,16,101,.14);
+}
+.sq-crest img{width:100%;height:100%;object-fit:contain;display:block}
+.sq-h-txt{min-width:0;flex:1}
+.sq-title{font-size:18px;font-weight:800;letter-spacing:-.025em;color:var(--ink)}
+.sq-sub{font-size:11.5px;color:var(--sub);margin-top:2px;font-weight:600}
+.sq-mode{
+  display:flex;background:var(--royal-050);border:1px solid var(--line);
+  border-radius:999px;padding:3px;flex:none;
+}
+.sq-mode button{
+  border:none;background:transparent;padding:5px 10px;border-radius:999px;
+  font-size:11px;font-weight:700;color:var(--sub);cursor:pointer;
+  transition:background .2s,color .2s;
+}
+.sq-mode button.on{background:var(--grad-royal);color:#fff;box-shadow:0 4px 10px rgba(91,33,182,.3)}
+
+.sq-lines{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;
+}
+.sq-line-btn{
+  border:1px solid var(--line-soft);background:rgba(255,255,255,.72);
+  border-radius:14px;padding:9px 6px;text-align:center;cursor:pointer;
+  transition:transform .16s var(--ease-press),border-color .2s,background .2s,box-shadow .2s;
+}
+.sq-line-btn:active{transform:scale(.95)}
+.sq-line-btn.on{
+  background:var(--royal-100);border-color:rgba(91,33,182,.32);
+  box-shadow:0 6px 16px -6px rgba(91,33,182,.25);
+}
+.sq-line-btn .n{font-size:18px;font-weight:800;color:var(--royal-800);line-height:1.1;font-variant-numeric:tabular-nums}
+.sq-line-btn .k{font-size:10.5px;font-weight:700;color:var(--sub);margin-top:2px}
+
+/* Search + Filter Bar */
+.sq-controls{
+  display:flex;flex-direction:column;gap:10px;margin-bottom:14px;
+  animation:rise .5s var(--ease) .05s both;
+}
+.sq-search-wrap{
+  position:relative;display:flex;align-items:center;
+}
+.sq-search-wrap svg{
+  position:absolute;left:14px;width:16px;height:16px;color:var(--muted);
+  fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;pointer-events:none;
+}
+#pl-search{
+  width:100%;height:42px;border-radius:14px;padding:0 38px 0 40px;
+  border:1px solid var(--glass-border);
+  background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:var(--shadow-card), 0 0 0 1px var(--glass-ring);
+  font-size:13.5px;color:var(--ink);outline:none;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+#pl-search::placeholder{color:var(--muted)}
+#pl-search:focus{background:#fff;border-color:rgba(91,33,182,.35);box-shadow:0 0 0 4px rgba(109,40,217,.10)}
+#pl-clear{
+  position:absolute;right:10px;width:24px;height:24px;border-radius:50%;border:none;
+  background:var(--royal-100);color:var(--royal-700);cursor:pointer;
+  display:none;align-items:center;justify-content:center;font-size:13px;font-weight:700;
+}
+#pl-clear.show{display:flex}
+
+.pill-rail{
+  display:flex;gap:7px;overflow-x:auto;padding:2px 2px 4px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.pill-rail::-webkit-scrollbar{display:none}
+.pill-btn{
+  border:1px solid var(--line);background:rgba(255,255,255,.78);
+  color:var(--ink-2);font-size:12px;font-weight:700;
+  padding:7px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;flex:none;
+  display:inline-flex;align-items:center;gap:5px;
+  transition:transform .16s var(--ease-press),background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.pill-btn:active{transform:scale(.94)}
+.pill-btn.on{
+  background:var(--grad-royal);color:#fff;border-color:transparent;
+  box-shadow:0 6px 16px -4px rgba(91,33,182,.42);
+}
+.pill-btn .cnt{font-size:10.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.pill-btn.gold.on{
+  background:linear-gradient(135deg,#8d6919 0%,#c9a227 100%);
+  box-shadow:0 6px 16px -4px rgba(168,125,24,.45);
+}
+
+/* Editorial Player Collector Cards */
+.pl-group-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:18px 4px 10px;
+}
+.pl-group-hd:first-child{margin-top:4px}
+.pl-group-t{
+  font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;
+}
+.pl-group-en{
+  font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--royal-600);
+  background:var(--royal-100);padding:2px 7px;border-radius:6px;
+}
+.pl-group-c{font-size:11.5px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+
+.pl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:560px){.pl-grid{grid-template-columns:repeat(3,1fr);gap:13px}}
+
+.pl-card{
+  border-radius:22px;padding:14px 14px 12px;cursor:pointer;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:10px;
+  transition:transform .22s var(--ease),box-shadow .26s var(--ease),border-color .22s;
+  animation:rise .45s var(--ease) both;
+}
+.pl-card:hover{
+  transform:translateY(-2px);
+  box-shadow:var(--shadow-float), 0 0 0 1px rgba(91,33,182,.16);
+}
+.pl-card:active{transform:scale(.965)}
+.pl-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,rgba(76,29,149,.65),rgba(124,58,237,.35),transparent);
+  opacity:.55;
+}
+.pl-card.has-c::before{
+  background:linear-gradient(90deg,#c9a227 0%,#6d28d9 62%,transparent 100%);
+  opacity:.9;
+}
+.pl-wm{
+  position:absolute;top:-6px;right:8px;
+  font-size:58px;font-weight:900;letter-spacing:-.06em;line-height:1;
+  color:rgba(76,29,149,.055);pointer-events:none;user-select:none;
+  font-variant-numeric:tabular-nums;
+}
+.pl-card-top{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.pl-jersey{
+  width:42px;height:42px;border-radius:14px;
+  background:var(--grad-royal);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums;
+  box-shadow:0 8px 18px -5px rgba(76,29,149,.44), inset 0 1px 0 rgba(255,255,255,.32);
+  position:relative;
+}
+.pl-jersey::after{
+  content:"";position:absolute;inset:3px;border-radius:11px;
+  border:1px solid rgba(255,255,255,.16);pointer-events:none;
+}
+.pl-code{
+  font-size:10.5px;font-weight:800;letter-spacing:.08em;
+  color:var(--royal-700);background:var(--royal-100);
+  border:1px solid rgba(91,33,182,.12);
+  padding:4px 8px;border-radius:8px;
+}
+.pl-card-mid{position:relative;z-index:1}
+.pl-name-row{display:flex;align-items:center;min-height:24px}
+.pl-name{font-size:16px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.pl-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.pl-tag-main{
+  font-size:11px;font-weight:700;color:var(--royal-800);
+  background:rgba(91,33,182,.09);padding:3px 8px;border-radius:7px;
+}
+.pl-tag-sub{
+  font-size:11px;font-weight:600;color:var(--sub);
+  background:var(--slate-bg);padding:3px 8px;border-radius:7px;
+}
+.pl-card-foot{
+  margin-top:auto;padding-top:9px;border-top:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:11px;font-weight:600;color:var(--sub);position:relative;z-index:1;
+}
+.pl-foot-l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-foot-r{
+  flex:none;font-variant-numeric:tabular-nums;font-weight:700;
+  color:var(--royal-700);background:var(--royal-050);
+  padding:2px 7px;border-radius:999px;font-size:10.5px;
+}
+
+/* ==========================================================================
+   PLAYER DETAIL DOSSIER (#view-player) — The Crown Jewel
+   ========================================================================== */
+.pl-nav-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:14px;animation:rise .36s var(--ease) both;
+}
+.btn-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  border:1px solid var(--glass-border);background:var(--glass);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:var(--shadow-card), 0 0 0 1px var(--glass-ring);
+  color:var(--ink);font-size:12.5px;font-weight:700;
+  padding:8px 14px;border-radius:999px;cursor:pointer;
+  transition:transform .16s var(--ease-press),background .2s;
+}
+.btn-pill:active{transform:scale(.94);background:#fff}
+.btn-pill svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+.pl-stepper{
+  display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;
+}
+.pl-stepper button{
+  width:30px;height:30px;border-radius:50%;border:none;background:transparent;
+  color:var(--royal-800);display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .18s,transform .14s;
+}
+.pl-stepper button:active{background:var(--royal-100);transform:scale(.9)}
+.pl-stepper button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pl-stepper .idx{
+  font-size:11px;font-weight:800;color:var(--sub);padding:0 6px;font-variant-numeric:tabular-nums;
+}
+
+/* Hero Dossier Card */
+.pd-hero{
+  border-radius:26px;overflow:hidden;margin-bottom:14px;
+  animation:rise .48s var(--ease) both;
+}
+.pd-banner{
+  background:var(--grad-hero);color:#fff;padding:22px 20px 20px;position:relative;overflow:hidden;
+}
+.pd-banner::before{
+  content:"";position:absolute;top:-70px;right:-50px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(196,181,253,.24) 0%,transparent 68%);pointer-events:none;
+}
+.pd-banner::after{
+  content:"";position:absolute;bottom:-90px;left:-40px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.38) 0%,transparent 68%);pointer-events:none;
+}
+.pd-wm{
+  position:absolute;right:14px;bottom:-18px;
+  font-size:118px;font-weight:900;letter-spacing:-.06em;line-height:1;
+  color:rgba(255,255,255,.085);pointer-events:none;user-select:none;
+  font-variant-numeric:tabular-nums;
+}
+.pd-crest-wm{
+  position:absolute;right:18px;top:16px;width:44px;height:44px;border-radius:13px;
+  background:rgba(255,255,255,.94);padding:5px;
+  box-shadow:0 8px 20px rgba(15,5,40,.28);z-index:1;
+}
+.pd-crest-wm img{width:100%;height:100%;object-fit:contain;display:block}
+.pd-top-badges{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;position:relative;z-index:1;
+  padding-right:56px;
+}
+.pd-no-badge{
+  font-size:11px;font-weight:800;letter-spacing:.1em;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.26);
+  padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.pd-chip-lite{
+  font-size:11px;font-weight:700;color:rgba(255,255,255,.9);
+  background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.16);
+  padding:4px 10px;border-radius:999px;
+}
+.pd-name-block{margin-top:16px;position:relative;z-index:1}
+.pd-name{
+  font-size:28px;font-weight:900;letter-spacing:-.03em;line-height:1.15;
+  display:flex;align-items:center;flex-wrap:wrap;
+}
+.pd-subline{
+  font-size:13px;color:rgba(255,255,255,.8);margin-top:7px;font-weight:500;line-height:1.5;
+}
+.pd-honor{
+  display:inline-flex;align-items:center;gap:6px;margin-top:12px;
+  padding:5px 12px;border-radius:999px;font-size:11.5px;font-weight:700;
+  color:#fef3c7;background:rgba(201,162,39,.20);border:1px solid rgba(244,220,142,.38);
+  position:relative;z-index:1;
+}
+
+/* Integrated 3-Metric Stats Strip */
+.pd-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:rgba(255,255,255,.88);
+  border-top:1px solid rgba(255,255,255,.95);
+}
+.pd-stat{
+  padding:14px 10px;text-align:center;position:relative;
+}
+.pd-stat + .pd-stat::before{
+  content:"";position:absolute;left:0;top:16px;bottom:16px;width:1px;background:var(--line);
+}
+.pd-stat .v{
+  font-size:22px;font-weight:900;letter-spacing:-.03em;color:var(--ink);
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.pd-stat .v.royal{color:var(--royal-700)}
+.pd-stat .k{font-size:11px;font-weight:700;color:var(--sub);margin-top:4px}
+
+/* Tactical Pitch & Role Intelligence Card */
+.pd-tactic{
+  border-radius:var(--r-xl);padding:18px;margin-bottom:14px;
+  animation:rise .5s var(--ease) .06s both;
+}
+.pd-tactic-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;
+}
+.pd-tactic-t{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.pd-legend{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;color:var(--sub)}
+.pd-legend span{display:inline-flex;align-items:center;gap:5px}
+.pd-dot-m{width:8px;height:8px;border-radius:50%;background:var(--royal-600);box-shadow:0 0 0 3px rgba(109,40,217,.18)}
+.pd-dot-s{width:8px;height:8px;border-radius:50%;border:2px solid var(--gold-500);background:var(--gold-100)}
+
+.pd-tactic-body{
+  display:grid;grid-template-columns:136px minmax(0,1fr);gap:16px;align-items:center;
+}
+@media(max-width:390px){
+  .pd-tactic-body{grid-template-columns:116px minmax(0,1fr);gap:12px}
+}
+.pd-pitch-box{
+  border-radius:16px;padding:8px;
+  background:linear-gradient(180deg,#ffffff 0%,#f5f1ff 100%);
+  border:1px solid rgba(91,33,182,.13);
+  box-shadow:inset 0 1px 0 #fff, 0 8px 20px -8px rgba(46,16,101,.14);
+}
+.pd-pitch-box svg{width:100%;height:auto;display:block}
+.pd-roles{display:flex;flex-direction:column;gap:10px;min-width:0}
+.pd-role-item{
+  padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.78);
+  border:1px solid var(--line-soft);
+}
+.pd-role-item.primary{
+  background:linear-gradient(135deg,rgba(91,33,182,.08),rgba(255,255,255,.88));
+  border-color:rgba(91,33,182,.16);
+}
+.pd-role-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pd-role-lbl{font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--sub)}
+.pd-role-code{
+  font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:6px;
+  background:var(--royal-700);color:#fff;
+}
+.pd-role-code.sub{background:var(--gold-100);color:var(--gold-700);border:1px solid var(--gold-line)}
+.pd-role-name{font-size:16px;font-weight:800;color:var(--ink);margin-top:4px;letter-spacing:-.01em}
+.pd-role-desc{font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.45}
+
+.pd-facts{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px;
+  padding-top:14px;border-top:1px solid var(--line-soft);
+}
+.pd-fact{
+  background:rgba(255,255,255,.65);border:1px solid var(--line-soft);
+  border-radius:12px;padding:10px 12px;
+}
+.pd-fact .k{font-size:10.5px;font-weight:700;color:var(--muted)}
+.pd-fact .v{font-size:13.5px;font-weight:800;color:var(--ink);margin-top:2px}
+
+/* Player Match History Timeline */
+.pd-matches{border-radius:var(--r-xl);overflow:hidden;animation:rise .5s var(--ease) .1s both}
+.pm-item{
+  padding:13px 16px;cursor:pointer;transition:background .18s;
+  border-bottom:1px solid var(--line-soft);
+}
+.pm-item:last-child{border-bottom:none}
+.pm-item:active{background:var(--royal-050)}
+.pm-row{display:flex;align-items:center;gap:10px}
+.pm-date{
+  width:46px;flex:none;text-align:center;
+  background:var(--royal-050);border:1px solid var(--line-soft);
+  border-radius:10px;padding:5px 4px;font-variant-numeric:tabular-nums;
+}
+.pm-date .y{font-size:9px;font-weight:700;color:var(--muted);line-height:1}
+.pm-date .md{font-size:12px;font-weight:800;color:var(--royal-800);margin-top:2px;line-height:1}
+.pm-info{flex:1;min-width:0}
+.pm-opp{font-size:14px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-meta{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-right{flex:none;display:flex;align-items:center;gap:8px}
+.pm-score{font-size:15px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--ink)}
+.pm-exp{
+  display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);
+  font-size:12px;color:var(--ink-2);line-height:1.6;
+}
+.pm-item.open .pm-exp{display:block;animation:rise .28s var(--ease) both}
+
+/* Coach Note Card */
+.pd-note{
+  border-radius:var(--r-xl);padding:16px 18px;font-size:13.5px;line-height:1.75;
+  color:var(--ink-2);white-space:pre-line;position:relative;overflow:hidden;
+}
+.pd-note::before{
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3.5px;
+  border-radius:0 4px 4px 0;background:var(--grad-royal);
+}
+
+/* Result Pills (Royal Purple = Win · Slate = Loss · Champagne = Warmup/Draw — ZERO Red/Green) */
+.res-pill{
+  font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;flex:none;
+  letter-spacing:.02em;
+}
+.res-pill.w{background:var(--grad-royal);color:#fff;box-shadow:0 4px 12px -3px rgba(91,33,182,.42)}
+.res-pill.l{background:var(--slate-bg);color:var(--slate-ink);border:1px solid rgba(92,88,117,.14)}
+.res-pill.d{background:var(--gold-100);color:var(--gold-700);border:1px solid var(--gold-line)}
+.res-pill.n{background:var(--royal-050);color:var(--sub);border:1px solid var(--line-soft)}
+
+/* ==========================================================================
+   ALBUMS VIEW (#view-album)
+   ========================================================================== */
+.ov-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:12px}
+@media(max-width:400px){.ov-grid{grid-template-columns:repeat(2,1fr)}}
+.ov-card{
+  border-radius:var(--r-lg);padding:13px 13px 12px;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .18s var(--ease-press),box-shadow .24s,border-color .2s;
+  animation:rise .48s var(--ease) both;
+}
+.ov-card:active{transform:scale(.96)}
+.ov-card.on{border-color:rgba(91,33,182,.35);background:linear-gradient(135deg,rgba(91,33,182,.08),rgba(255,255,255,.88))}
+.ov-icon{
+  width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:9px;background:var(--royal-100);color:var(--royal-700);
+}
+.ov-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ov-label{font-size:11.5px;color:var(--sub);font-weight:700}
+.ov-value{font-size:23px;font-weight:900;letter-spacing:-.03em;line-height:1.1;margin-top:2px;color:var(--ink);font-variant-numeric:tabular-nums}
+
+#album-tabs{margin-bottom:14px}
+
+.album-card{border-radius:var(--r-xl);margin-bottom:14px;overflow:hidden;animation:rise .5s var(--ease) both}
+.album-head{display:flex;align-items:center;gap:10px;padding:15px 16px 10px}
+.album-head .chip{
+  width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  flex:none;background:var(--royal-100);color:var(--royal-700);
+}
+.album-head .chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.album-head .name{font-size:15.5px;font-weight:800;letter-spacing:-.015em;color:var(--ink)}
+.album-head .cnt{
+  font-size:11.5px;font-weight:700;color:var(--royal-700);margin-left:auto;
+  font-variant-numeric:tabular-nums;background:var(--royal-100);padding:4px 10px;border-radius:999px;
+}
+.date-head{display:flex;align-items:baseline;justify-content:space-between;padding:10px 16px 8px}
+.date-head .dt{font-size:13px;font-weight:800;letter-spacing:-.01em;color:var(--ink-2)}
+.date-head .dn{font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:4px 12px 14px}
+@media(min-width:540px){.grid{grid-template-columns:repeat(4,1fr);gap:6px}}
+.grid.g1{grid-template-columns:1fr}
+.grid.g1 .ph{aspect-ratio:16/10;border-radius:14px}
+.grid.g2{grid-template-columns:repeat(2,1fr)}
+.grid.g2 .ph{aspect-ratio:4/3;border-radius:13px}
+.ph{
+  position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:12px;
+  background:linear-gradient(110deg,#f3effb 30%,#faf8ff 50%,#f3effb 70%);
+  background-size:200% 100%;animation:shimmer 1.6s linear infinite;
+  cursor:pointer;
+}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.ph.loaded{animation:none;background:var(--royal-050)}
+.ph img{
+  width:100%;height:100%;object-fit:cover;display:block;
+  opacity:0;transform:scale(1.04);transition:opacity .42s var(--ease),transform .45s var(--ease);
+}
+.ph img.ok{opacity:1;transform:none}
+.ph:hover img.ok{transform:scale(1.04)}
+.ph:active img.ok{transform:scale(.95)}
+
+/* ==========================================================================
+   MATCHES VIEW (#view-matches)
+   ========================================================================== */
+.mt-hero{border-radius:var(--r-xl);overflow:hidden;margin-bottom:14px;animation:rise .48s var(--ease) both}
+.mt-hero-banner{
+  background:var(--grad-hero);color:#fff;padding:18px 18px 16px;position:relative;overflow:hidden;
+}
+.mt-hero-banner::after{
+  content:"";position:absolute;top:-50px;right:-40px;width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(196,181,253,.22),transparent 70%);pointer-events:none;
+}
+.mt-hero-top{display:flex;align-items:baseline;justify-content:space-between;position:relative;z-index:1}
+.mt-hero-t{font-size:17px;font-weight:800;letter-spacing:-.02em}
+.mt-hero-n{font-size:11.5px;color:rgba(255,255,255,.78);font-variant-numeric:tabular-nums;font-weight:600}
+.mt-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:14px 14px 12px;
+  background:rgba(255,255,255,.88);
+}
+.mt-stats .st{
+  background:var(--royal-050);border:1px solid var(--line-soft);
+  border-radius:14px;text-align:center;padding:10px 4px 8px;
+}
+.mt-stats .sv{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1;color:var(--ink)}
+.mt-stats .sv.w{color:var(--royal-700)}
+.mt-stats .sv.l{color:var(--slate-ink)}
+.mt-stats .sk{font-size:10.5px;color:var(--sub);margin-top:5px;font-weight:700}
+.mt-ga-wrap{
+  padding:0 16px 14px;background:rgba(255,255,255,.88);
+}
+.mt-ga-bar{
+  height:6px;border-radius:99px;background:var(--slate-bg);overflow:hidden;display:flex;
+}
+.mt-ga-bar .gf{background:var(--grad-royal);height:100%}
+.mt-ga{
+  font-size:11.5px;color:var(--sub);margin-top:8px;
+  display:flex;align-items:center;justify-content:space-between;font-weight:600;
+}
+
+.mt-card{
+  border-radius:var(--r-xl);padding:15px 16px;margin-bottom:10px;cursor:pointer;
+  transition:transform .18s var(--ease-press),box-shadow .22s;
+  animation:rise .46s var(--ease) both;
+}
+.mt-card:active{transform:scale(.985)}
+.mt-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mt-d{font-size:12px;font-weight:800;color:var(--royal-800);font-variant-numeric:tabular-nums}
+.mt-badge{
+  font-size:10.5px;font-weight:700;color:var(--sub);
+  background:var(--royal-050);border:1px solid var(--line-soft);
+  padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.mt-top .res-pill{margin-left:auto}
+.mt-main{display:flex;align-items:center;gap:12px;margin-top:11px}
+.mt-opp{font-size:16px;font-weight:800;letter-spacing:-.015em;line-height:1.3;color:var(--ink)}
+.mt-ven{font-size:11.5px;color:var(--sub);margin-top:4px;font-weight:500}
+.mt-sc{
+  margin-left:auto;flex:none;text-align:center;font-size:25px;font-weight:900;
+  font-variant-numeric:tabular-nums;line-height:1;color:var(--ink);
+  background:var(--royal-050);border:1px solid var(--line-soft);
+  padding:8px 12px;border-radius:14px;min-width:66px;
+}
+.mt-sc em{font-style:normal;font-size:15px;color:var(--muted);margin:0 3px}
+.mt-sc .w{color:var(--royal-700)}
+.mt-sc.win{font-size:14px;color:var(--royal-700);padding:9px 12px}
+.mt-sc.na{font-size:15px;color:var(--muted)}
+.mt-toggle-hint{
+  font-size:11px;color:var(--muted);margin-top:10px;display:flex;align-items:center;gap:4px;font-weight:600;
+}
+.mt-card.open .mt-toggle-hint{display:none}
 .mt-detail{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);display:none}
-.mt-card.open .mt-detail{display:block;animation:rise .4s var(--ease) both}
-.mt-row{display:flex;gap:8px;font-size:12px;line-height:1.6;margin-bottom:6px}
-.mt-row .k{color:var(--sub);flex:none;font-weight:600}
-.mt-row .v{color:var(--ink)}
-.mt-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:10px}
-.mt-photos .ph{aspect-ratio:1;border-radius:8px;overflow:hidden;position:relative}
-.mt-photos .ph img{width:100%;height:100%;object-fit:cover}
-.mt-int{border-radius:var(--radius-xs);padding:10px 14px;font-size:12px;line-height:1.7}
-.mt-int .di{display:flex;gap:10px;padding:3px 0}
-.mt-int .di .d{color:var(--sub);font-variant-numeric:tabular-nums;flex:none;font-weight:600}
-#btn-back{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;margin-bottom:14px;transition:transform .16s var(--ease)}
-#btn-back:active{transform:scale(.94)}
-#btn-back svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.sec-title{font-size:13px;font-weight:700;color:var(--sub);margin:18px 2px 10px;letter-spacing:.02em}
-/* ---- 训练评价 ---- */
-.ev-card{border-radius:var(--radius);padding:14px 15px 12px;margin-bottom:10px;cursor:pointer;transition:transform .18s var(--ease);animation:rise .5s var(--ease) both}
-.ev-card:active{transform:scale(.97)}
-.ev-head{border-radius:var(--radius);padding:14px 15px 12px;margin-bottom:12px;animation:rise .5s var(--ease) both}
+.mt-card.open .mt-detail{display:block;animation:rise .32s var(--ease) both}
+.mt-row{display:flex;gap:10px;font-size:12.5px;line-height:1.6;margin-bottom:8px}
+.mt-row .k{color:var(--muted);flex:none;font-weight:700;width:54px}
+.mt-row .v{color:var(--ink-2);flex:1;min-width:0}
+.roster-chips{display:flex;flex-wrap:wrap;gap:5px}
+.r-chip{
+  font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+  border:1px solid rgba(91,33,182,.16);background:var(--royal-050);color:var(--royal-800);
+  cursor:pointer;transition:background .16s,transform .14s;
+}
+.r-chip:active{transform:scale(.93);background:var(--royal-100)}
+.r-chip.ghost{
+  background:var(--slate-bg);color:var(--sub);border-color:transparent;cursor:default;
+}
+.mt-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.mt-photos .ph{border-radius:10px}
+.mt-int{border-radius:var(--r-xl);padding:12px 16px;font-size:12.5px;line-height:1.7}
+.mt-int .di{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid var(--line-soft)}
+.mt-int .di:last-child{border-bottom:none}
+.mt-int .di .d{color:var(--royal-700);font-variant-numeric:tabular-nums;flex:none;font-weight:800}
+
+/* ==========================================================================
+   EVALUATION VIEW (#view-eval)
+   ========================================================================== */
+.ev-card{
+  border-radius:var(--r-xl);padding:15px 16px;margin-bottom:10px;cursor:pointer;
+  transition:transform .18s var(--ease-press);animation:rise .46s var(--ease) both;
+}
+.ev-card:active{transform:scale(.975)}
+.ev-head{border-radius:var(--r-xl);padding:16px;margin-bottom:12px;animation:rise .46s var(--ease) both}
 .ev-h{display:flex;align-items:center;gap:8px}
-.ev-type{font-size:11px;font-weight:700;color:#fff;background:var(--grad);padding:3px 10px;border-radius:999px;flex:none}
-.ev-d{font-size:13.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-.ev-topic{font-size:12px;color:var(--sub);margin-top:6px}
+.ev-type{font-size:11px;font-weight:800;color:#fff;background:var(--grad-royal);padding:4px 10px;border-radius:999px;flex:none}
+.ev-d{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ev-topic{font-size:12.5px;color:var(--sub);margin-top:6px;font-weight:600}
 .ev-stats{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.ev-stats span{font-size:11px;font-weight:600;color:var(--sub);background:rgba(120,110,200,.09);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums}
-.ev-go{font-size:11.5px;font-weight:600;color:var(--purple);margin-top:10px}
-.ev-legend{font-size:11px;color:var(--sub);margin:0 4px 10px;line-height:1.7}
-.lc-disc{color:#d97706}.lc-perf{color:#059669}
-.ev-back{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:999px;cursor:pointer;margin-bottom:14px;transition:transform .16s var(--ease)}
-.ev-back:active{transform:scale(.94)}
-.ev-rows{display:flex;flex-direction:column}
-.ev-row{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto auto;gap:9px;align-items:center;border-radius:var(--radius-xs);padding:10px 12px;margin-bottom:8px;cursor:pointer;animation:rise .4s var(--ease) both}
+.ev-stats span{
+  font-size:11px;font-weight:700;color:var(--ink-2);background:var(--royal-050);
+  border:1px solid var(--line-soft);padding:4px 10px;border-radius:999px;font-variant-numeric:tabular-nums;
+}
+.ev-go{font-size:12px;font-weight:700;color:var(--royal-700);margin-top:10px}
+.ev-legend{font-size:11.5px;color:var(--sub);margin:0 4px 10px;line-height:1.7}
+.lc-disc{color:var(--gold-700)}.lc-perf{color:var(--royal-700)}
+.ev-rows{display:flex;flex-direction:column;gap:8px}
+.ev-row{
+  display:grid;grid-template-columns:34px minmax(0,1fr) auto auto auto;gap:9px;
+  align-items:center;border-radius:var(--r-md);padding:11px 13px;cursor:pointer;
+  animation:rise .38s var(--ease) both;
+}
 .ev-row:active{transform:scale(.985)}
 .ev-row.static{cursor:default}
-.ev-av{width:30px;height:30px;border-radius:50%;background:var(--grad);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.ev-av{
+  width:34px;height:34px;border-radius:11px;background:var(--grad-royal);color:#fff;
+  font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;
+}
 .ev-nm{min-width:0}
-.ev-nm .n{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev-note{font-size:10.5px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ev-note-row{grid-column:1/-1;font-size:11px;color:var(--sub);line-height:1.5}
+.ev-nm .n{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-note{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev-note-row{grid-column:1/-1;font-size:11.5px;color:var(--sub);line-height:1.5;padding-top:4px;border-top:1px dashed var(--line-soft)}
 .ev-rt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:none}
-.ev-rt .k{font-size:9.5px;font-weight:700;color:var(--sub)}
-.ev-wide .k{font-size:11px}
-.att{font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:999px;flex:none;font-variant-numeric:tabular-nums}
-.a-ok{color:#059669;background:rgba(5,150,105,.12)}
-.a-late{color:#d97706;background:rgba(217,119,6,.12)}
-.a-lv{color:#2563eb;background:rgba(37,99,235,.12)}
-.a-abs{color:#86868b;background:rgba(134,134,139,.12)}
+.ev-rt .k{font-size:9.5px;font-weight:700;color:var(--muted)}
+.ev-wide .k{font-size:11.5px;color:var(--ink-2)}
+.att{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;flex:none}
+.a-ok{color:var(--royal-700);background:var(--royal-100)}
+.a-late{color:var(--gold-700);background:var(--gold-100)}
+.a-lv{color:var(--ink-2);background:#eceaf7}
+.a-abs{color:var(--muted);background:var(--slate-bg)}
 .st{font-size:12px;letter-spacing:1.5px;line-height:1}
-.st.s-disc{color:#d97706}.st.s-perf{color:#059669}
-.st-off{color:rgba(120,110,200,.28)}
-.st-none{font-size:12px;color:var(--sub);opacity:.5}
+.st.s-disc{color:var(--gold-500)}.st.s-perf{color:var(--royal-600)}
+.st-off{color:rgba(76,29,149,.18)}
+.st-none{font-size:12px;color:var(--muted)}
 
-/* ---- 大图（毛玻璃暗场） ---- */
-#lb{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
-  background:rgba(12,10,26,.86);backdrop-filter:blur(26px) saturate(140%);-webkit-backdrop-filter:blur(26px) saturate(140%);
-  opacity:0;transition:opacity .3s var(--ease)}
+/* ==========================================================================
+   CINEMATIC LIGHTBOX (#lb)
+   ========================================================================== */
+#lb{
+  position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;
+  background:rgba(16,10,34,.90);
+  backdrop-filter:blur(28px) saturate(140%);-webkit-backdrop-filter:blur(28px) saturate(140%);
+  opacity:0;transition:opacity .28s var(--ease);
+}
 #lb.in{opacity:1}
-#lb-img{transition:transform .34s var(--ease)}
+#lb-img{transition:transform .32s var(--ease)}
 #lb.in #lb-img{transform:scale(1)}
-.lb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px 10px;color:#fff}
-.lb-cnt{font-size:13px;color:rgba(255,255,255,.8);font-variant-numeric:tabular-nums;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:7px 13px;border-radius:999px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-#lb-close{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .16s var(--ease),background .2s}
+.lb-top{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;color:#fff;
+}
+.lb-cnt{
+  font-size:12.5px;font-weight:600;color:rgba(255,255,255,.88);font-variant-numeric:tabular-nums;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);
+  padding:7px 14px;border-radius:999px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+}
+#lb-close{
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;
+  width:38px;height:38px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:transform .16s var(--ease-press),background .2s;
+}
 #lb-close:active{transform:scale(.9);background:rgba(255,255,255,.28)}
-.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
-#lb-img{max-width:100%;max-height:100%;object-fit:contain}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border:none;border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .16s var(--ease),background .2s}
-.lb-nav:active{transform:translateY(-50%) scale(.9);background:rgba(255,255,255,.26)}
-#lb-prev{left:10px}
-#lb-next{right:10px}
-.lb-hint{text-align:center;color:rgba(255,255,255,.5);font-size:11px;padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px)}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;padding:8px}
+#lb-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}
+.lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;
+  border-radius:50%;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:transform .16s var(--ease-press),background .2s;
+}
+.lb-nav:active{transform:translateY(-50%) scale(.9);background:rgba(255,255,255,.28)}
+#lb-prev{left:12px}
+#lb-next{right:12px}
+.lb-hint{
+  text-align:center;color:rgba(255,255,255,.55);font-size:11px;font-weight:500;
+  padding:10px 0 calc(env(safe-area-inset-bottom,0px) + 14px);
+}
+
 .hidden{display:none!important}
 .locked{overflow:hidden}
-
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
@@ -296,83 +1021,121 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 <body>
 <div id="aurora"></div>
 
-<!-- 顶栏：左上角抽屉入口 + 队徽（紫色渐变玻璃） -->
-<div id="topbar" class="hidden">
-  <button id="btn-menu" aria-label="打开菜单">
-    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+<!-- Floating Liquid Glass Top Bar -->
+<header id="topbar" class="hidden">
+  <button id="btn-menu" aria-label="打开导航菜单">
+    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h11"/></svg>
   </button>
-  <img class="crest" src="assets/logo-crest.png?v=2" alt="队徽">
+  <div class="tb-brand">
+    <img class="tb-crest" src="assets/logo-crest.png?v=2" alt="队徽">
+    <span class="tb-title" id="tb-title">球队相册</span>
+  </div>
   <div class="d" id="total-cnt"></div>
-</div>
+</header>
 
-<!-- 抽屉 -->
+<!-- Navigation Drawer -->
 <div id="drawer-mask"></div>
 <aside id="drawer">
   <div class="dr-head">
-    <img class="crest" src="assets/logo-crest.png?v=2" alt="队徽">
+    <div class="dr-crest-wrap">
+      <img src="assets/logo-crest.png?v=2" alt="校足球队队徽">
+    </div>
+    <div class="dr-club">华师龙华 · 校足球队</div>
+    <div class="dr-sub">Team Archive &amp; Squad Portal</div>
   </div>
   <nav class="dr-nav" id="dr-nav"></nav>
-  <div class="dr-foot">仅限球队家庭访问<br>请勿将链接与密码外传</div>
+  <div class="dr-foot">
+    <span>仅限球队家庭访问<br>请勿将链接与密码外传</span>
+    <span class="xj-mark"><i class="xj-diamond"></i>XJ · 11</span>
+  </div>
 </aside>
 
-<!-- 访问密码门 -->
+<!-- Password Gate -->
 <div id="gate">
-  <div class="gate-card">
-    <div class="gate-ico">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+  <div class="gate-card glass-solid">
+    <div class="gate-crest">
+      <img src="assets/logo-crest.png?v=2" alt="校队队徽">
     </div>
-    <h1>球队相册</h1>
-    <p>仅限球队家庭访问，请输入访问密码</p>
-    <input id="pwd" type="password" placeholder="访问密码" autocomplete="off">
-    <button id="btn-enter">进入相册</button>
+    <h1>校足球队空间</h1>
+    <p class="gate-sub">仅限球队家庭访问，请输入访问密码</p>
+    <input id="pwd" type="password" placeholder="输入访问密码" autocomplete="off">
+    <button id="btn-enter">进入球队空间</button>
     <div id="gate-err"></div>
+    <div class="gate-foot"><span class="xj-mark"><i class="xj-diamond"></i>XJ · 11</span></div>
   </div>
 </div>
 
-<!-- 相册主体 -->
-<div id="app" class="hidden">
-  <!-- 视图：相册 -->
-  <div id="view-album">
+<!-- Main Workspace -->
+<main id="app" class="hidden">
+  <!-- View: Albums -->
+  <section id="view-album">
     <div class="ov-grid" id="ov"></div>
+    <div class="pill-rail" id="album-tabs"></div>
     <div id="albums"></div>
     <div id="empty-state" class="state glass hidden">
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg>
       <div class="es-t"></div>
       <div class="es-s">照片上传后即可在这里查看</div>
     </div>
-    <footer>照片由教练统一整理上传 · 请勿将链接与密码外传</footer>
-  </div>
-  <!-- 视图：球员列表 -->
-  <div id="view-players" class="hidden">
+    <footer>
+      <span>照片由教练统一整理上传 · 请勿将链接与密码外传</span>
+      <span class="xj-mark"><i class="xj-diamond"></i>XJ · 11</span>
+    </footer>
+  </section>
+
+  <!-- View: Player Roster -->
+  <section id="view-players" class="hidden">
     <div id="players-list"></div>
-    <footer>仅限球队家庭查看 · 请勿将链接与密码外传</footer>
-  </div>
-  <!-- 视图：球员详情 -->
-  <div id="view-player" class="hidden">
-    <button id="btn-back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>返回球员列表</button>
+    <footer>
+      <span>25 人大名单与位置档案 · 仅限球队家庭查看</span>
+      <span class="xj-mark"><i class="xj-diamond"></i>XJ · 11</span>
+    </footer>
+  </section>
+
+  <!-- View: Player Detail Dossier -->
+  <section id="view-player" class="hidden">
+    <div class="pl-nav-bar">
+      <button id="btn-back" class="btn-pill"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>返回大名单</button>
+      <div class="pl-stepper glass" id="pl-stepper">
+        <button id="pl-prev" aria-label="上一位球员"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <span class="idx" id="pl-idx">1 / 25</span>
+        <button id="pl-next" aria-label="下一位球员"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
     <div id="player-detail"></div>
-    <footer>仅限球队家庭查看 · 请勿将链接与密码外传</footer>
-  </div>
-  <!-- 视图：训练评价（独立模块：考勤/纪律/表现） -->
-  <div id="view-eval" class="hidden">
+    <footer>
+      <span>球员档案由教练维护 · 仅限球队家庭查看</span>
+      <span class="xj-mark"><i class="xj-diamond"></i>XJ · 11</span>
+    </footer>
+  </section>
+
+  <!-- View: Training Evaluation -->
+  <section id="view-eval" class="hidden">
     <div id="eval-box"></div>
-    <footer>评价与考勤由教练记录更新 · 仅限球队家庭查看</footer>
-  </div>
-  <!-- 视图：比赛记录 -->
-  <div id="view-matches" class="hidden">
+    <footer>
+      <span>评价与考勤由教练记录更新 · 仅限球队家庭查看</span>
+      <span class="xj-mark"><i class="xj-diamond"></i>XJ · 11</span>
+    </footer>
+  </section>
+
+  <!-- View: Match Records -->
+  <section id="view-matches" class="hidden">
     <div id="matches-box"></div>
-    <footer>比赛记录由教练整理更新 · 仅限球队家庭查看</footer>
-  </div>
-</div>
+    <footer>
+      <span>比赛记录由教练整理更新 · 仅限球队家庭查看</span>
+      <span class="xj-mark"><i class="xj-diamond"></i>XJ · 11</span>
+    </footer>
+  </section>
+</main>
 
-<!-- 底部磨砂浮窗：相册分类 -->
-<nav id="dock" class="hidden"></nav>
+<!-- Persistent Floating Liquid Glass Dock -->
+<nav id="dock" class="hidden" aria-label="主导航"></nav>
 
-<!-- 大图浏览 -->
-<div id="lb" class="hidden">
+<!-- Cinematic Lightbox -->
+<div id="lb" class="hidden" role="dialog" aria-modal="true">
   <div class="lb-top">
     <div class="lb-cnt" id="lb-cnt"></div>
-    <button id="lb-close" aria-label="关闭">
+    <button id="lb-close" aria-label="关闭大图">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
   </div>
@@ -390,28 +1153,39 @@ footer{text-align:center;font-size:11px;color:var(--sub);padding:24px 20px 0;opa
 
 <script>
 "use strict";
-/* ================= 配置 ================= */
+/* ==========================================================================
+   1. CONFIGURATION & ICONS
+   ========================================================================== */
 const OWNER="seoj07617-stack", REPO="team-album";
 const SITE="https://seoj07617-stack.github.io/team-album/";
-const R2="https://pub-643548d22cc64d8689e8094f9e5a82bd.r2.dev/"; /* R2对象存储公开源 */
-const PASS_SHA256="6d587176a3b3269a28b18ec5bc06577bd2d19bea89a68aed34c926c7c098ebc8"; // 访问密码的SHA-256，改密码请替换此值
+const R2="https://pub-643548d22cc64d8689e8094f9e5a82bd.r2.dev/";
+const PASS_SHA256="6d587176a3b3269a28b18ec5bc06577bd2d19bea89a68aed34c926c7c098ebc8";
 const PASS_DAYS=30;
 const IMG_RE=/\.(jpe?g|png|gif|webp|bmp)$/i;
-/* 相册图标与配色（新增相册名不在表内时用默认样式） */
-const THEME={
-  "全部":{c:"#5b5bd6",bg:"rgba(91,91,214,0.12)",icon:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>'},
-  "集体照":{c:"#5b5bd6",bg:"rgba(91,91,214,0.12)",icon:'<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="3.5"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/><path d="M15.5 3.6a3.5 3.5 0 0 1 0 6.8"/></svg>'},
-  "训练照":{c:"#059669",bg:"rgba(5,150,105,0.12)",icon:'<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg>'},
-  "比赛照":{c:"#d97706",bg:"rgba(217,119,6,0.12)",icon:'<svg viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M6 3h12v6a6 6 0 0 1-12 0V3z"/><path d="M6 5H3v2a4 4 0 0 0 3 3.87"/><path d="M18 5h3v2a4 4 0 0 1-3 3.87"/></svg>'},
-  "个人照":{c:"#2563eb",bg:"rgba(37,99,235,0.12)",icon:'<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.5"/></svg>'},
-  "_default":{c:"#536471",bg:"rgba(83,100,113,0.12)",icon:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>'}
-};
-/* ======================================== */
 
-/* 球员档案：name姓名/birth出生年月(格式2015-06)/pos场上位置(格式"主位置|副位置")/perf表现，填好即在档案页显示；
-   个人照文件名以 p<号码>_ 开头（如 p7_xxxx.jpg）会自动归到该球员名下；
-   */
-const PLAYER_ICON='<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></svg>';
+const ICONS={
+  album:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="M21 15l-5-5L5 21"/></svg>',
+  players:'<svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 20.5c.6-4 3.6-6 7.5-6s6.9 2 7.5 6"/></svg>',
+  matches:'<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a1 1 0 0 0-1 1.2C4 7.8 5.4 9 7.5 9M17 6h2.5a1 1 0 0 1 1 1.2C20 7.8 18.6 9 16.5 9"/></svg>',
+  eval:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>',
+  group:'<svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="3.5"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/><path d="M15.5 3.6a3.5 3.5 0 0 1 0 6.8"/></svg>',
+  train:'<svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 8-6-16-3 8H2"/></svg>',
+  solo:'<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="3.5"/></svg>',
+  search:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>'
+};
+
+const THEME={
+  "全部":{icon:ICONS.album},
+  "集体照":{icon:ICONS.group},
+  "训练照":{icon:ICONS.train},
+  "比赛照":{icon:ICONS.matches},
+  "个人照":{icon:ICONS.solo},
+  "_default":{icon:ICONS.album}
+};
+
+/* ==========================================================================
+   2. DATA — 25-Player Roster, Match History, Internal Scrimmages & Evaluations
+   ========================================================================== */
 const P_RAW=[
  {num:1,name:"熊晨熙",team:"红队",class:"2023级5班",hist:"甲组",pos:"门将|中后卫"},
  {num:2,name:"梁兆麒",bd:"龙华杯4场",team:"红队",class:"2024级2班",hist:"甲组/乙组",pos:"左边锋|中锋"},
@@ -439,66 +1213,220 @@ const P_RAW=[
  {num:33,name:"朱子文",bd:"龙华杯4场",team:"红队",class:"2024级3班",hist:"甲组/乙组",pos:"中锋|左边锋"},
  {num:35,name:"李弈廷",alias:"李亦庭",team:"蓝队",class:"2025级1班",hist:"乙组",pos:"中锋|左边锋"}
 ];
-const PLAYERS=P_RAW.map(p=>({pos:"",perf:"",birth:"",bd:"",...p}));
+const PLAYERS=P_RAW.map(p=>({pos:"",perf:"",birth:"",bd:"",alias:"",...p}));
 
+const MATCHES=[
+ {d:'2026-11-09',comp:'区级比赛',form:'龙华杯 · 淘汰赛',opp:'观湖实验学校',venue:'行知小学',home:false,score:[1,4],res:'L',time:'08:20-09:10',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
+ {d:'2026-11-04',comp:'区级比赛',form:'龙华杯 · 小组赛第3场',opp:'丹堤实验学校',venue:'行知小学',home:false,score:[2,2],res:'W',time:'10:00-10:50',detail:'常规时间 2:2，点球 3:2 胜',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
+ {d:'2026-11-03',comp:'区级比赛',form:'龙华杯 · 小组赛第2场',opp:'深中龙华',venue:'行知小学2号场',home:false,score:[4,1],res:'W',time:'09:00-09:50',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
+ {d:'2026-11-02',comp:'区级比赛',form:'龙华杯 · 小组赛第1场',opp:'清湖小学',venue:'行知小学1号场',home:false,score:[5,3],res:'W',time:'10:20-11:10',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
+ {d:'2026-10-30',comp:'热身赛',opp:'龙为小学（三年级）',venue:'—',home:null},
+ {d:'2026-10-25',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第2场',opp:'民治中学小学部',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制，小组赛末场，赛后区赛收官；比赛服紫黑紫；比分群内未公布',roster:'熊晨熙、梁兆麒、戚俊谦、侯肖恩、满翊杰、官子淇、王子谦、易安然、沈柏成、林炫凯、朱光浩、易行川、贾文赫、朱子文'},
+ {d:'2026-10-17',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第1场',opp:'龙华中心小学',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制；比赛服上白下紫白袜；比分群内未公布',roster:'熊晨熙、梁兆麒、戚俊谦、侯肖恩、满翊杰、官子淇、王子谦、易安然、沈柏成、林炫凯、朱光浩、易行川、贾文赫、朱子文'},
+ {d:'2026-09-19',comp:'友谊赛',form:'三校循环',opp:'深圳中学光明 · 清湖小学',venue:'深圳中学光明城',home:false,note:'全员可进校观赛，需提前补报家长姓名、电话及车牌号'},
+ {d:'2026-09-12',comp:'校际比赛',opp:'未来小学',venue:'陶吓创意园足球场',home:false,note:'无球衣者可穿校服参加'},
+ {d:'2026-09-05',comp:'友谊赛',opp:'清湖小学',venue:'清湖小学',home:false,res:'W',win:'完胜',note:'比分未公布；满翊杰当日请假'},
+ {d:'2026-06-23',comp:'友谊赛',opp:'未来小学（三、四年级）',venue:'未来小学',home:false,note:'需交比赛安全责任书'},
+ {d:'2026-05-17',comp:'校际比赛',form:'二、三、四年级',opp:'龙华中心小学',venue:'龙华中心小学场地',home:false,note:'分三四年级与二年级两场同时进行，当天有进球记录'},
+ {d:'2026-05-10',comp:'校际比赛',form:'二、三年级',opp:'深圳中学光明',venue:'本校',home:true,roster:'戚俊谦、侯肖恩、满翊杰、王子谦、熊晨熙、官子淇、温承瑜、易安然、郑弘远'},
+ {d:'2025-12-27',comp:'友谊赛',form:'七人制',opp:'华盛学校（四、五年级）',venue:'本校',home:true,note:'王嘉诚赛前请假；每名队员限一名家长观赛'},
+ {d:'2025-11-21',comp:'区级比赛',opp:'深圳高级中学北校区',venue:'玉龙学校',home:false,score:[1,10],res:'L',time:'08:00 集合',roster:'沈柏成、王子谦、熊晨熙、满翊杰、朱光浩、戚俊谦、贾文赫、梁兆麒、王嘉诚、李坤航'},
+ {d:'2025-11-17',comp:'区级比赛',opp:'万科双语学校',venue:'玉龙学校',home:false,score:[2,4],res:'L',half:'上半场 2:1 领先',roster:'沈柏成、王子谦、熊晨熙、满翊杰、朱光浩、戚俊谦、贾文赫、梁兆麒、王嘉诚、李坤航'},
+ {d:'2025-11-16',comp:'区级比赛',form:'第二场',opp:'华南实验学校',venue:'龙华实验学校',home:false,roster:'15 人大名单',note:'官子淇发烧请假，实际可上场 14 人'},
+ {d:'2025-11-15',comp:'区级比赛',form:'第一场 · 五人制',opp:'龙华中心小学',venue:'玉龙学校',home:false,score:[2,3],res:'L',roster:'15 人大名单全员参加，每场 5 人上场'},
+ {d:'2025-11-08',comp:'友谊赛',opp:'清湖小学',venue:'本校足球场',home:true,score:[7,2],res:'W',roster:'熊晨熙、侯肖恩、朱光浩、易安然、戚俊谦、沈柏成、温承瑜、王嘉诚、王子谦、梁兆麒、官子淇、李坤航、贾文赫、满翊杰、郑雍霖',note:'15 人大名单全员参加'},
+ {d:'2025-04-26',comp:'外出交流赛',form:'队史首场外出比赛',opp:'深圳中学光明城学校小学足球队',venue:'深圳中学光明科学城学校',home:false,score:[1,12],res:'L',time:'09:50 开赛',detail:'三节比分 0:5、1:2、0:5（我方在前）',note:'双方各 5 名家长现场观赛'},
+ {d:'2024-11-13',comp:'区级比赛',form:'赛规定额 10 人大名单',opp:'对手未公布',venue:'—',home:null,roster:'熊晨熙（守门员）、侯肖恩、朱光浩、姚宗辰、易安然、戚俊谦、沈柏成、温承瑜、王梓旭、王子谦',note:'名单 11-13 公布，比赛日期未在群内公布'}
+];
+
+const INTERNAL=[
+ {d:'2025-11-24',note:'宣传片拍摄后的队内比赛，全体队员参加'},
+ {d:'2025-09-30',note:'队内比赛'},
+ {d:'2025-06-18',note:'队内对抗，绿队落后仍奋力追赶'},
+ {d:'2025-03-19',note:'队内对抗，红队获胜'}
+];
+
+const EVALS=[];
+
+/* Tactical Position Metadata */
+const PITCH_POS={
+  GK:[50,152], CB:[50,122], LB:[19,117], RB:[81,117],
+  CDM:[50,96], CM:[50,82], CAM:[50,66],
+  LW:[18,48], RW:[82,48], ST:[50,27]
+};
+const PITCH_EN={"门将":"GK","中后卫":"CB","左后卫":"LB","右后卫":"RB","后腰":"CDM","中场":"CM","前腰":"CAM","左边锋":"LW","右边锋":"RW","中锋":"ST"};
+const POS_LINE={"门将":"门将","中后卫":"后卫","左后卫":"后卫","右后卫":"后卫","后腰":"中场","中场":"中场","前腰":"中场","左边锋":"前锋","右边锋":"前锋","中锋":"前锋"};
+const LINE_META=[
+  {key:"门将",en:"GK",label:"门将"},
+  {key:"后卫",en:"DEF",label:"后防线"},
+  {key:"中场",en:"MID",label:"中场线"},
+  {key:"前锋",en:"FWD",label:"锋线"}
+];
+const POS_DESC={
+  "门将":"门线守护 · 后场发球指挥",
+  "中后卫":"防线中坚 · 正面拦截解围",
+  "左后卫":"左边路防守 · 肋部保护与套边",
+  "右后卫":"右边路防守 · 边线推进支援",
+  "后腰":"防线前屏障 · 攻防转换枢纽",
+  "中场":"中路串联 · 控球与节奏调度",
+  "前腰":"前场核心 · 穿插策应与威胁传球",
+  "左边锋":"左路突破 · 速度牵制与内切终结",
+  "右边锋":"右路突击 · 边路传中与拉开宽度",
+  "中锋":"禁区支点 · 抢点跑位与门前终结"
+};
+
+/* ==========================================================================
+   3. STATE & HELPERS
+   ========================================================================== */
 const $=s=>document.querySelector(s);
 const gate=$("#gate"), app=$("#app"), albumsBox=$("#albums"), lb=$("#lb"), drawer=$("#drawer"), mask=$("#drawer-mask");
-let photos=[], counts={}, curTab="全部", albumsCache=[], view="album";
 
-/* ---- 访问密码 ---- */
+let photos=[], counts={}, curTab="全部", albumsCache=[], view="album";
+let plFilter="全部", plQuery="", plMode="grid", curPlayerIdx=0;
+let mtFilter="全部";
+
+function esc(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function pad2(n){return n<10?"0"+n:String(n)}
+function fmtDate(d){
+  if(!d)return"日期未知";
+  const m=d.split("-");
+  return (+m[0])+"年"+(+m[1])+"月"+(+m[2])+"日";
+}
+function fmtBirth(b){
+  if(!b)return"—";
+  const m=/^(\d{4})(?:-(\d{1,2}))?$/.exec(String(b).trim());
+  if(!m)return String(b);
+  let s=+m[1]+"年"+(m[2]?(+m[2])+"月":"");
+  const n=new Date();
+  let a=n.getFullYear()-(+m[1]);
+  if(m[2])a-=((n.getMonth()+1)<(+m[2]))?1:0;
+  if(a>=0&&a<100)s+="（"+a+"岁）";
+  return s;
+}
+function parsePos(p){
+  const parts=(p.pos||"").split("|").map(s=>s.trim()).filter(Boolean);
+  const main=parts[0]||"", sub=parts[1]||"";
+  return {main,sub,mainCode:PITCH_EN[main]||"—",subCode:PITCH_EN[sub]||"",line:POS_LINE[main]||"其他"};
+}
+function rosterNames(rosterStr){
+  if(!rosterStr)return [];
+  return rosterStr.split("、").map(s=>s.trim()).filter(Boolean);
+}
+function cleanRosterName(raw){
+  return raw.replace(/[（(][^）)]*[）)]/g,"").trim();
+}
+function playerMatches(p){
+  return MATCHES.filter(m=>{
+    if(!m.roster)return false;
+    const names=rosterNames(m.roster).map(cleanRosterName);
+    return names.includes(p.name)||(p.alias&&names.includes(p.alias));
+  });
+}
+function findPlayerIndexByName(raw){
+  const nm=cleanRosterName(raw);
+  return PLAYERS.findIndex(p=>p.name===nm||(p.alias&&p.alias===nm));
+}
+function playerPhotos(p){
+  const re=new RegExp("^p0*"+p.num+"[_-]","i");
+  return photos.filter(x=>x.a==="个人照"&&re.test(x.u.split("/").pop()));
+}
+function cBadgeHtml(p,lg){
+  return p.bd?'<span class="lh-c'+(lg?' lg':'')+'" title="'+esc(p.bd)+'">C</span>':'';
+}
+function theme(name){return THEME[name]||THEME["_default"]}
+
+/* ==========================================================================
+   4. PASSWORD GATE
+   ========================================================================== */
 async function sha256hex(s){
   const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
   return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
 }
 function passOk(){
-  try{const o=JSON.parse(localStorage.getItem("album_pass_v1"));return o&&o.k===PASS_SHA256.slice(0,8)&&Date.now()-o.t<PASS_DAYS*864e5}
-  catch(e){return false}
+  try{
+    const o=JSON.parse(localStorage.getItem("album_pass_v1"));
+    return o&&o.k===PASS_SHA256.slice(0,8)&&Date.now()-o.t<PASS_DAYS*864e5;
+  }catch(e){return false}
 }
 async function enter(){
-  const v=$("#pwd").value.trim();
-  if(!v){$("#gate-err").textContent="请输入密码";return}
+  const input=$("#pwd"), v=input.value.trim();
+  if(!v){$("#gate-err").textContent="请输入访问密码";input.classList.remove("shake");void input.offsetWidth;input.classList.add("shake");return}
   $("#btn-enter").textContent="验证中…";
   const ok=await sha256hex(v)===PASS_SHA256;
-  $("#btn-enter").textContent="进入相册";
-  if(ok){localStorage.setItem("album_pass_v1",JSON.stringify({t:Date.now(),k:PASS_SHA256.slice(0,8)}));unlock()}
-  else{$("#gate-err").textContent="密码不正确，请重试";$("#pwd").value=""}
+  $("#btn-enter").textContent="进入球队空间";
+  if(ok){
+    localStorage.setItem("album_pass_v1",JSON.stringify({t:Date.now(),k:PASS_SHA256.slice(0,8)}));
+    unlock();
+  }else{
+    $("#gate-err").textContent="密码不正确，请重试";
+    input.value="";
+    input.classList.remove("shake");void input.offsetWidth;input.classList.add("shake");
+  }
 }
 function unlock(){
-  gate.classList.add("hidden");document.body.classList.remove("locked");
-  app.classList.remove("hidden");$("#topbar").classList.remove("hidden");
-  renderDock();setView("album");
+  gate.classList.add("hidden");
+  document.body.classList.remove("locked");
+  app.classList.remove("hidden");
+  $("#topbar").classList.remove("hidden");
+  $("#dock").classList.remove("hidden");
+  renderDock();
+  setView("album");
   load();
 }
 $("#btn-enter").addEventListener("click",enter);
 $("#pwd").addEventListener("keydown",e=>{if(e.key==="Enter")enter()});
 
-/* ---- 抽屉 ---- */
+/* ==========================================================================
+   5. NAVIGATION (Topbar · Drawer · Persistent Floating Dock)
+   ========================================================================== */
 function openDrawer(){drawer.classList.add("open");mask.classList.add("open")}
 function closeDrawer(){drawer.classList.remove("open");mask.classList.remove("open")}
 $("#btn-menu").addEventListener("click",openDrawer);
 mask.addEventListener("click",closeDrawer);
-function theme(name){return THEME[name]||THEME["_default"]}
 
+function navActiveKey(){
+  return view==="player"?"players":view;
+}
+function updateTopbarMeta(){
+  const k=navActiveKey();
+  const titleMap={album:"球队相册",players:"球员档案",matches:"比赛记录",eval:"训练评价"};
+  $("#tb-title").textContent=view==="player"?(PLAYERS[curPlayerIdx]?.name||"球员档案"):titleMap[k];
+  const cntEl=$("#total-cnt");
+  if(k==="album") cntEl.textContent=photos.length?("共 "+photos.length+" 张"):"";
+  else if(k==="players") cntEl.textContent=PLAYERS.length+" 人";
+  else if(k==="matches") cntEl.textContent=MATCHES.length+" 场";
+  else cntEl.textContent=EVALS.length?EVALS.length+" 期":"评价";
+}
 function renderNav(){
-  const on=v=>{if(view==="album")return v==="album";if(view==="eval")return v==="eval";if(view==="matches")return v==="matches";return v==="players"};
+  const ak=navActiveKey();
   const items=[
-    {v:"album",label:"相册",icon:THEME["全部"].icon,cnt:photos.length},
-    {v:"eval",label:"训练评价",icon:EVAL_ICON,cnt:EVALS.length},
-    {v:"matches",label:"比赛记录",icon:MATCH_ICON,cnt:MATCHES.length},
-    {v:"players",label:"球员档案",icon:PLAYER_ICON,cnt:PLAYERS.length}
+    {v:"players",label:"球员档案",icon:ICONS.players,cnt:PLAYERS.length+" 人"},
+    {v:"album",label:"球队相册",icon:ICONS.album,cnt:photos.length?(photos.length+" 张"):"—"},
+    {v:"matches",label:"比赛记录",icon:ICONS.matches,cnt:MATCHES.length+" 场"},
+    {v:"eval",label:"训练评价",icon:ICONS.eval,cnt:EVALS.length+" 期"}
   ];
   $("#dr-nav").innerHTML=items.map(it=>
-    '<div class="dr-item'+(on(it.v)?' on':'')+'" data-v="'+it.v+'"><div class="chip" style="color:var(--sub);background:rgba(120,110,200,.09)">'+it.icon+'</div><span>'+it.label+'</span><span class="n">'+it.cnt+'</span></div>'
+    '<div class="dr-item'+(ak===it.v?' on':'')+'" data-v="'+it.v+'">'
+    +'<div class="chip">'+it.icon+'</div>'
+    +'<span>'+it.label+'</span>'
+    +'<span class="n">'+it.cnt+'</span></div>'
   ).join("");
   $("#dr-nav").querySelectorAll(".dr-item").forEach(el=>el.addEventListener("click",()=>setView(el.dataset.v)));
 }
-
 function renderDock(){
-  $("#dock").innerHTML=["全部","集体照","训练照","比赛照","个人照"].map(n=>{
-    const th=theme(n);
-    return '<button class="dk'+(n===curTab?' on':'')+'" data-n="'+n+'">'+th.icon+'<span>'+n.replace("照","")+'</span></button>';
-  }).join("");
-  $("#dock").querySelectorAll(".dk").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.n)));
+  const ak=navActiveKey();
+  const items=[
+    {v:"album",label:"相册",icon:ICONS.album},
+    {v:"players",label:"球员",icon:ICONS.players},
+    {v:"matches",label:"比赛",icon:ICONS.matches},
+    {v:"eval",label:"评价",icon:ICONS.eval}
+  ];
+  $("#dock").innerHTML=items.map(it=>
+    '<button class="dk'+(ak===it.v?' on':'')+'" data-v="'+it.v+'">'+it.icon+'<span>'+it.label+'</span></button>'
+  ).join("");
+  $("#dock").querySelectorAll(".dk").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
 }
 function setView(v){
   view=v;closeDrawer();
@@ -507,34 +1435,18 @@ function setView(v){
   $("#view-player").classList.toggle("hidden",v!=="player");
   $("#view-eval").classList.toggle("hidden",v!=="eval");
   $("#view-matches").classList.toggle("hidden",v!=="matches");
-  $("#dock").classList.toggle("hidden",v!=="album");
   renderNav();
+  renderDock();
+  updateTopbarMeta();
   if(v==="players")renderPlayers();
   if(v==="eval")renderEval();
   if(v==="matches")renderMatches();
   window.scrollTo(0,0);
 }
-function setTab(name){
-  curTab=name;
-  $("#dock").querySelectorAll(".dk").forEach(b=>b.classList.toggle("on",b.dataset.n===name));
-  const ov=$("#ov");
-  if(name==="全部"){
-    ov.style.display="";
-    albumsBox.querySelectorAll(".album-card").forEach(s=>s.style.display="");
-  }else{
-    ov.style.display="none";
-    albumsBox.querySelectorAll(".album-card").forEach(s=>s.style.display=(s.dataset.a===name)?"":"none");
-  }
-  const visible=[...albumsBox.querySelectorAll(".album-card")].some(s=>s.style.display!=="none");
-  const es=$("#empty-state");
-  if(name!=="全部"&&!visible&&albumsCache.length>0){
-    es.querySelector(".es-t").textContent="「"+name+"」还在整理中";
-    es.classList.remove("hidden");
-  }else es.classList.add("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
 
-/* ---- 相册加载：R2清单优先 → 本地缓存兜底 → GitHub API自动发现兜底 ---- */
+/* ==========================================================================
+   6. ALBUMS — R2 Manifest + Cache + GitHub API Fallback
+   ========================================================================== */
 function getJSON(url,timeout){
   return new Promise((res,rej)=>{
     const c=("AbortController"in window)?new AbortController():null;
@@ -553,7 +1465,7 @@ async function fromTrees(){
     const p=e.path||"";
     if(p.indexOf("uploads/")!==0||!IMG_RE.test(p))continue;
     const rest=p.slice(8),si=rest.indexOf("/");
-    if(si<0||rest.indexOf("/",si+1)>=0)continue; /* 只认 uploads/相册/照片 一层结构 */
+    if(si<0||rest.indexOf("/",si+1)>=0)continue;
     (map[rest.slice(0,si)]=map[rest.slice(0,si)]||[]).push({name:rest.slice(si+1)});
   }
   return Object.keys(map).map(n=>({name:n,files:map[n]}));
@@ -573,7 +1485,7 @@ async function fromManifest(){
   return (m.albums||[]).map(a=>({name:a.name,files:(a.files||[]).filter(n=>IMG_RE.test(n)).map(n=>({name:n}))})).filter(a=>a.files.length);
 }
 async function load(){
-  albumsBox.innerHTML='<div class="state glass"><div class="spinner"></div>正在加载相册…</div>';
+  albumsBox.innerHTML='<div class="state glass"><div class="spinner"></div>正在加载球队相册…</div>';
   $("#ov").innerHTML="";$("#empty-state").classList.add("hidden");
   let albums=null;
   try{albums=await fromManifest();if(albums!==null)saveCache(albums)}catch(e){}
@@ -582,45 +1494,66 @@ async function load(){
   if(albums===null){
     albumsBox.innerHTML='<div class="state glass">'
       +'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v5"/><circle cx="12" cy="16.5" r=".6" fill="currentColor"/></svg>'
-      +'相册加载失败，请检查网络后重试<button id="btn-retry">重新加载</button></div>';
+      +'<div class="es-t">相册加载失败</div><div class="es-s">请检查网络连接后重试</div>'
+      +'<button id="btn-retry">重新加载</button></div>';
     $("#btn-retry").addEventListener("click",load);
     return;
   }
   let dates=null;
   try{const dm=await getJSON(R2+"dates.json?t="+Date.now());if(dm&&dm.dates)dates=dm.dates}catch(e){}
-  render(albums,dates);
+  renderAlbums(albums,dates);
 }
-function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function fmtDate(d){
-  if(!d)return"日期未知";
-  const m=d.split("-");
-  return (+m[0])+"年"+(+m[1])+"月"+(+m[2])+"日";
+function renderAlbumTabs(){
+  const tabs=["全部","集体照","训练照","比赛照","个人照"];
+  $("#album-tabs").innerHTML=tabs.map(n=>{
+    const c=n==="全部"?photos.length:(counts[n]||0);
+    return '<button class="pill-btn'+(curTab===n?' on':'')+'" data-n="'+n+'">'+n+' <span class="cnt">'+c+'</span></button>';
+  }).join("");
+  $("#album-tabs").querySelectorAll(".pill-btn").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.n)));
 }
-function render(albums,dates){
+function setTab(name){
+  curTab=name;
+  renderAlbumTabs();
+  $("#ov").querySelectorAll(".ov-card").forEach(el=>el.classList.toggle("on",el.dataset.n===name));
+  if(name==="全部"){
+    albumsBox.querySelectorAll(".album-card").forEach(s=>s.style.display="");
+  }else{
+    albumsBox.querySelectorAll(".album-card").forEach(s=>s.style.display=(s.dataset.a===name)?"":"none");
+  }
+  const visible=[...albumsBox.querySelectorAll(".album-card")].some(s=>s.style.display!=="none");
+  const es=$("#empty-state");
+  if(name!=="全部"&&!visible&&albumsCache.length>0){
+    es.querySelector(".es-t").textContent="「"+name+"」还在整理中";
+    es.classList.remove("hidden");
+  }else es.classList.add("hidden");
+}
+function renderAlbums(albums,dates){
   photos=[];counts={};albumsCache=albums;
   $("#ov").innerHTML="";$("#empty-state").classList.add("hidden");
   if(!albums.length){
     albumsBox.innerHTML='<div class="state glass">'
       +'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg>'
-      +'照片整理中，敬请期待</div>';
-    $("#total-cnt").textContent="";
-    renderNav();
+      +'<div class="es-t">照片整理中，敬请期待</div></div>';
+    renderAlbumTabs();updateTopbarMeta();renderNav();
     return;
   }
-  /* 概览卡（交错入场） */
   let ov="";
   for(let i=0;i<albums.length;i++){
     const a=albums[i], th=theme(a.name);
     counts[a.name]=a.files.length;
-    ov+='<div class="ov-card glass" data-n="'+esc(a.name)+'" style="animation-delay:'+(i*70)+'ms"><div class="ov-icon" style="color:'+th.c+';background:'+th.bg+'">'+th.icon+'</div><div class="ov-label">'+esc(a.name)+'</div><div class="ov-value">'+a.files.length+'</div></div>';
+    ov+='<div class="ov-card glass'+(curTab===a.name?' on':'')+'" data-n="'+esc(a.name)+'" style="animation-delay:'+(i*55)+'ms">'
+      +'<div class="ov-icon">'+th.icon+'</div>'
+      +'<div class="ov-label">'+esc(a.name)+'</div>'
+      +'<div class="ov-value">'+a.files.length+'</div></div>';
   }
   $("#ov").innerHTML=ov;
-  $("#ov").querySelectorAll(".ov-card").forEach(el=>el.addEventListener("click",()=>setTab(el.dataset.n)));
-  /* 相册分区（交错入场） */
+  $("#ov").querySelectorAll(".ov-card").forEach(el=>el.addEventListener("click",()=>setTab(curTab===el.dataset.n?"全部":el.dataset.n)));
+
   let html="";
   for(let i=0;i<albums.length;i++){
     const a=albums[i], th=theme(a.name);
-    html+='<section class="album-card glass" data-a="'+esc(a.name)+'" style="animation-delay:'+(140+i*90)+'ms"><div class="album-head"><div class="chip" style="color:'+th.c+';background:'+th.bg+'">'+th.icon+'</div><span class="name">'+esc(a.name)+'</span><span class="cnt">'+a.files.length+' 张</span></div>';
+    html+='<section class="album-card glass" data-a="'+esc(a.name)+'" style="animation-delay:'+(80+i*65)+'ms">'
+      +'<div class="album-head"><div class="chip">'+th.icon+'</div><span class="name">'+esc(a.name)+'</span><span class="cnt">'+a.files.length+' 张</span></div>';
     const dm=(dates&&dates[a.name])?dates[a.name]:{};
     const groups=[],gidx={};
     for(const f of a.files){
@@ -632,11 +1565,12 @@ function render(albums,dates){
     for(const g of groups){
       const soloUnknown=(groups.length===1&&g.d===null);
       if(!soloUnknown)html+='<div class="date-head"><span class="dt">'+fmtDate(g.d)+'</span><span class="dn">'+g.fs.length+' 张</span></div>';
-      html+='<div class="grid">';
+      const gCls=g.fs.length===1?" g1":(g.fs.length===2?" g2":"");
+      html+='<div class="grid'+gCls+'">';
       for(const f of g.fs){
         const url=R2+"uploads/"+encodeURIComponent(a.name)+"/"+encodeURIComponent(f.name);
         const idx=photos.push({a:a.name,u:url,d:g.d})-1;
-        html+='<div class="ph" data-i="'+idx+'" style="animation-delay:'+Math.min(idx*35,600)+'ms"><img loading="lazy" src="'+url+'" alt="" onload="this.classList.add(\'ok\')"></div>';
+        html+='<div class="ph" data-i="'+idx+'"><img loading="lazy" src="'+url+'" alt="" onload="this.classList.add(\'ok\');this.parentNode.classList.add(\'loaded\')"></div>';
       }
       html+="</div>";
     }
@@ -644,203 +1578,493 @@ function render(albums,dates){
   }
   albumsBox.innerHTML=html;
   albumsBox.querySelectorAll(".ph").forEach(el=>el.addEventListener("click",()=>openLb(+el.dataset.i)));
-  $("#total-cnt").textContent="共 "+photos.length+" 张";
+  renderAlbumTabs();
+  setTab(curTab);
+  updateTopbarMeta();
   renderNav();
+  if(view==="player")openPlayer(curPlayerIdx,true);
 }
 
-/* ---- 大图浏览（毛玻璃过渡） ---- */
-let cur=0;
+/* ==========================================================================
+   7. CINEMATIC LIGHTBOX
+   ========================================================================== */
+let curLb=0;
 function openLb(i){
-  closeDrawer();cur=i;
+  if(!photos[i])return;
+  closeDrawer();curLb=i;
   lb.classList.remove("hidden");
   $("#lb-img").style.transform="scale(.94)";
   requestAnimationFrame(()=>{lb.classList.add("in");$("#lb-img").style.transform="scale(1)"});
-  document.body.classList.add("locked");show();
+  document.body.classList.add("locked");showLb();
 }
-function show(){
-  const p=photos[cur];
+function showLb(){
+  const p=photos[curLb];
   $("#lb-img").src=p.u;
-  $("#lb-cnt").textContent=p.a+" · "+(p.d?fmtDate(p.d)+" · ":"")+(cur+1)+" / "+photos.length;
-  [(cur+1)%photos.length,(cur-1+photos.length)%photos.length].forEach(k=>{new Image().src=photos[k].u});
+  $("#lb-cnt").textContent=p.a+" · "+(p.d?fmtDate(p.d)+" · ":"")+(curLb+1)+" / "+photos.length;
+  [(curLb+1)%photos.length,(curLb-1+photos.length)%photos.length].forEach(k=>{if(photos[k])new Image().src=photos[k].u});
 }
 function closeLb(){
   lb.classList.remove("in");
-  setTimeout(()=>{lb.classList.add("hidden");$("#lb-img").src=""},280);
+  setTimeout(()=>{lb.classList.add("hidden");$("#lb-img").src=""},260);
   document.body.classList.remove("locked");
 }
-function step(d){cur=(cur+d+photos.length)%photos.length;show()}
+function stepLb(d){curLb=(curLb+d+photos.length)%photos.length;showLb()}
 $("#lb-close").addEventListener("click",closeLb);
-$("#lb-prev").addEventListener("click",()=>step(-1));
-$("#lb-next").addEventListener("click",()=>step(1));
+$("#lb-prev").addEventListener("click",()=>stepLb(-1));
+$("#lb-next").addEventListener("click",()=>stepLb(1));
 lb.addEventListener("click",e=>{if(e.target.classList.contains("lb-stage"))closeLb()});
 let tx=0,ty=0;
 lb.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 lb.addEventListener("touchend",e=>{
   const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))step(dx<0?1:-1);
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))stepLb(dx<0?1:-1);
   else if(dy>90&&Math.abs(dy)>Math.abs(dx))closeLb();
 },{passive:true});
 document.addEventListener("keydown",e=>{
   if(lb.classList.contains("hidden"))return;
   if(e.key==="Escape"){closeLb();closeDrawer()}
-  else if(e.key==="ArrowLeft")step(-1);
-  else if(e.key==="ArrowRight")step(1);
+  else if(e.key==="ArrowLeft")stepLb(-1);
+  else if(e.key==="ArrowRight")stepLb(1);
 });
 
-/* ---- 球员档案 ---- */
+/* ==========================================================================
+   8. PLAYER PROFILES — Flagship Squad Directory & Editorial Player Dossier
+   ========================================================================== */
+function filterPlayersList(){
+  const q=plQuery.trim().toLowerCase();
+  return PLAYERS.map((p,i)=>({p,i,posInfo:parsePos(p),mCount:playerMatches(p).length}))
+    .filter(({p,posInfo})=>{
+      if(plFilter==="龙华杯 C"&&!p.bd)return false;
+      else if(plFilter==="甲组"&&!(p.hist&&p.hist.includes("甲组")))return false;
+      else if(plFilter==="乙组"&&!(p.hist&&p.hist.includes("乙组")))return false;
+      else if(["门将","后卫","中场","前锋"].includes(plFilter)&&posInfo.line!==plFilter)return false;
+      if(q){
+        const hay=(p.num+" "+p.name+" "+(p.alias||"")+" "+(p.class||"")+" "+(p.pos||"")+" "+(p.hist||"")).toLowerCase();
+        if(!hay.includes(q))return false;
+      }
+      return true;
+    });
+}
+function playerCardHtml({p,i,posInfo,mCount},delayIdx){
+  const nm=esc(p.name||("球员"+p.num+"号"));
+  const shortHist=(p.hist||"").replace("甲组/乙组","甲/乙组");
+  const footLeft=[p.class,shortHist].filter(Boolean).join(" · ");
+  return '<article class="pl-card glass'+(p.bd?' has-c':'')+'" data-i="'+i+'" style="animation-delay:'+Math.min(delayIdx*28,360)+'ms">'
+    +'<div class="pl-wm" aria-hidden="true">'+pad2(p.num)+'</div>'
+    +'<div class="pl-card-top">'
+      +'<div class="pl-jersey">'+p.num+'</div>'
+      +'<span class="pl-code">'+esc(posInfo.mainCode)+'</span>'
+    +'</div>'
+    +'<div class="pl-card-mid">'
+      +'<div class="pl-name-row"><span class="pl-name">'+nm+'</span>'+cBadgeHtml(p,false)+'</div>'
+      +'<div class="pl-tags">'
+        +(posInfo.main?'<span class="pl-tag-main">'+esc(posInfo.main)+'</span>':'<span class="pl-tag-sub">位置待录入</span>')
+        +(posInfo.sub?'<span class="pl-tag-sub">'+esc(posInfo.sub)+'</span>':'')
+      +'</div>'
+    +'</div>'
+    +'<div class="pl-card-foot">'
+      +'<span class="pl-foot-l">'+esc(footLeft||"—")+'</span>'
+      +(mCount?'<span class="pl-foot-r">'+mCount+'场</span>':'')
+    +'</div>'
+  +'</article>';
+}
 function renderPlayers(){
   const box=$("#players-list");
-  box.innerHTML='<div class="pl-grid">'+PLAYERS.map((p,i)=>
-    '<div class="pl-card glass" data-i="'+i+'" style="animation-delay:'+Math.min(i*40,500)+'ms"><div class="pl-avatar">'+p.num+'</div><div class="pl-name">'+esc(p.name||("球员"+p.num+"号"))+'</div><div class="pl-pos">'+esc(p.pos||p.class||"待录入")+'</div></div>'
-  ).join("")+'</div>';
-  box.querySelectorAll(".pl-card").forEach(el=>el.addEventListener("click",()=>openPlayer(+el.dataset.i)));
+  const lineCounts={};
+  LINE_META.forEach(l=>lineCounts[l.key]=0);
+  let cCount=0, jiaCount=0, yiCount=0;
+  PLAYERS.forEach(p=>{
+    const l=parsePos(p).line;
+    if(l in lineCounts)lineCounts[l]++;
+    if(p.bd)cCount++;
+    if(p.hist&&p.hist.includes("甲组"))jiaCount++;
+    if(p.hist&&p.hist.includes("乙组"))yiCount++;
+  });
+
+  const filters=[
+    {k:"全部",n:PLAYERS.length},
+    {k:"龙华杯 C",n:cCount,gold:true},
+    {k:"甲组",n:jiaCount},
+    {k:"乙组",n:yiCount},
+    {k:"门将",n:lineCounts["门将"]},
+    {k:"后卫",n:lineCounts["后卫"]},
+    {k:"中场",n:lineCounts["中场"]},
+    {k:"前锋",n:lineCounts["前锋"]}
+  ];
+
+  const filtered=filterPlayersList();
+
+  let listHtml="";
+  if(!filtered.length){
+    listHtml='<div class="state glass"><div class="es-t">未找到匹配的球员</div><div class="es-s">试试更换关键词或清除筛选条件</div></div>';
+  }else if(plMode==="line"&&!["门将","后卫","中场","前锋"].includes(plFilter)){
+    let d=0;
+    LINE_META.forEach(lm=>{
+      const sub=filtered.filter(x=>x.posInfo.line===lm.key);
+      if(!sub.length)return;
+      listHtml+='<div class="pl-group-hd"><div class="pl-group-t"><span>'+lm.label+'</span><span class="pl-group-en">'+lm.en+'</span></div><span class="pl-group-c">'+sub.length+' 人</span></div>'
+        +'<div class="pl-grid">'+sub.map(x=>playerCardHtml(x,d++)).join("")+'</div>';
+    });
+  }else{
+    listHtml='<div class="pl-grid">'+filtered.map((x,idx)=>playerCardHtml(x,idx)).join("")+'</div>';
+  }
+
+  box.innerHTML=
+    '<div class="sq-hero glass">'
+      +'<div class="sq-hero-top">'
+        +'<div class="sq-crest"><img src="assets/logo-crest.png?v=2" alt="队徽"></div>'
+        +'<div class="sq-h-txt"><div class="sq-title">一线队大名单</div><div class="sq-sub">华师龙华 · '+PLAYERS.length+' 人注册名单</div></div>'
+        +'<div class="sq-mode">'
+          +'<button class="'+(plMode==="grid"?"on":"")+'" data-m="grid">号码</button>'
+          +'<button class="'+(plMode==="line"?"on":"")+'" data-m="line">位置</button>'
+        +'</div>'
+      +'</div>'
+      +'<div class="sq-lines">'
+        +LINE_META.map(lm=>'<button class="sq-line-btn'+(plFilter===lm.key?' on':'')+'" data-l="'+lm.key+'"><div class="n">'+lineCounts[lm.key]+'</div><div class="k">'+lm.label+'</div></button>').join("")
+      +'</div>'
+    +'</div>'
+    +'<div class="sq-controls">'
+      +'<div class="sq-search-wrap">'
+        +ICONS.search
+        +'<input id="pl-search" type="search" value="'+esc(plQuery)+'" placeholder="搜索球员姓名、球衣号或班级…">'
+        +'<button id="pl-clear" class="'+(plQuery?'show':'')+'" aria-label="清除搜索">×</button>'
+      +'</div>'
+      +'<div class="pill-rail">'
+        +filters.map(f=>'<button class="pill-btn'+(f.gold?' gold':'')+(plFilter===f.k?' on':'')+'" data-f="'+f.k+'">'+f.k+' <span class="cnt">'+f.n+'</span></button>').join("")
+      +'</div>'
+    +'</div>'
+    +'<div id="pl-results">'+listHtml+'</div>';
+
+  bindPlayerListEvents();
 }
-function playerPhotos(p){
-  const re=new RegExp("^p0*"+p.num+"[_-]","i");
-  return photos.filter(x=>x.a==="个人照"&&re.test(x.u.split("/").pop()));
+function updatePlayerResultsOnly(){
+  const filtered=filterPlayersList();
+  const resEl=$("#pl-results");
+  if(!resEl)return;
+  if(!filtered.length){
+    resEl.innerHTML='<div class="state glass"><div class="es-t">未找到匹配的球员</div><div class="es-s">试试更换关键词或清除筛选条件</div></div>';
+  }else if(plMode==="line"&&!["门将","后卫","中场","前锋"].includes(plFilter)){
+    let d=0, html="";
+    LINE_META.forEach(lm=>{
+      const sub=filtered.filter(x=>x.posInfo.line===lm.key);
+      if(!sub.length)return;
+      html+='<div class="pl-group-hd"><div class="pl-group-t"><span>'+lm.label+'</span><span class="pl-group-en">'+lm.en+'</span></div><span class="pl-group-c">'+sub.length+' 人</span></div>'
+        +'<div class="pl-grid">'+sub.map(x=>playerCardHtml(x,d++)).join("")+'</div>';
+    });
+    resEl.innerHTML=html;
+  }else{
+    resEl.innerHTML='<div class="pl-grid">'+filtered.map((x,idx)=>playerCardHtml(x,idx)).join("")+'</div>';
+  }
+  resEl.querySelectorAll(".pl-card").forEach(el=>el.addEventListener("click",()=>openPlayer(+el.dataset.i)));
 }
-/* 出生年月：'2015-06' → '2015年6月（11岁）' */
-function fmtBirth(b){
-  if(!b)return"—";
-  const m=/^(\d{4})(?:-(\d{1,2}))?$/.exec(String(b).trim());
-  if(!m)return String(b);
-  let s=+m[1]+"年"+(m[2]?(+m[2])+"月":"");
-  const n=new Date();
-  let a=n.getFullYear()-(+m[1]);
-  if(m[2])a-=((n.getMonth()+1)<(+m[2]))?1:0;
-  if(a>=0&&a<100)s+="（"+a+"岁）";
-  return s;
+function bindPlayerListEvents(){
+  $("#players-list").querySelectorAll(".pl-card").forEach(el=>el.addEventListener("click",()=>openPlayer(+el.dataset.i)));
+  $("#players-list").querySelectorAll(".sq-mode button").forEach(b=>b.addEventListener("click",()=>{
+    plMode=b.dataset.m;renderPlayers();
+  }));
+  $("#players-list").querySelectorAll(".sq-line-btn").forEach(b=>b.addEventListener("click",()=>{
+    plFilter=plFilter===b.dataset.l?"全部":b.dataset.l;renderPlayers();
+  }));
+  $("#players-list").querySelectorAll(".pill-btn").forEach(b=>b.addEventListener("click",()=>{
+    plFilter=b.dataset.f;renderPlayers();
+  }));
+  const inp=$("#pl-search"), clr=$("#pl-clear");
+  if(inp){
+    inp.addEventListener("input",()=>{
+      plQuery=inp.value;
+      clr.classList.toggle("show",!!plQuery);
+      updatePlayerResultsOnly();
+    });
+  }
+  if(clr){
+    clr.addEventListener("click",()=>{
+      plQuery="";inp.value="";clr.classList.remove("show");updatePlayerResultsOnly();inp.focus();
+    });
+  }
 }
-const PITCH_POS={GK:[45,129],CB:[45,103],LB:[17,100],RB:[73,100],CDM:[45,82],CM:[45,70],CAM:[45,58],LW:[16,44],RW:[74,44],ST:[45,24]};
-const PITCH_EN={"门将":"GK","中后卫":"CB","左后卫":"LB","右后卫":"RB","后腰":"CDM","中场":"CM","前腰":"CAM","左边锋":"LW","右边锋":"RW","中锋":"ST"};
+
+/* Precision Architectural Tactical Pitch SVG */
 function pitchSVG(posStr){
-  const a=posStr.split("|"),main=PITCH_EN[a[0]]||"",sub=PITCH_EN[a[1]]||"",marks=[];
-  const draw=(n,m)=>{const pt=PITCH_POS[n];if(!pt)return;
-    if(m) marks.push('<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="6.8" fill="rgba(129,140,248,.3)"/>'
-      +'<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="4.6" fill="#818cf8" stroke="rgba(255,255,255,.9)" stroke-width="1"/>'
-      +'<text x="'+pt[0]+'" y="'+(pt[1]+1.8)+'" text-anchor="middle" font-size="4.8" font-weight="700" fill="#fff">'+n+'</text>');
-    else marks.push('<circle cx="'+pt[0]+'" cy="'+pt[1]+'" r="4" fill="rgba(245,158,11,.14)" stroke="#f59e0b" stroke-width="1.3"/>'
-      +'<text x="'+pt[0]+'" y="'+(pt[1]+1.6)+'" text-anchor="middle" font-size="4.4" font-weight="700" fill="#fbbf24">'+n+'</text>');};
-  draw(main,1); draw(sub,0);
-  return '<div class="pl-pitch-mini"><svg viewBox="0 0 90 140" xmlns="http://www.w3.org/2000/svg">'
-    +'<g fill="none" stroke="rgba(27,26,58,.3)" stroke-width="1">'
-    +'<rect x="5" y="5" width="80" height="130" rx="7"/>'
-    +'<line x1="5" y1="70" x2="85" y2="70"/>'
-    +'<circle cx="45" cy="70" r="12"/>'
-    +'<rect x="22" y="5" width="46" height="25"/>'
-    +'<rect x="33" y="5" width="24" height="10"/>'
-    +'<path d="M30 30 A16 16 0 0 0 60 30"/>'
-    +'<rect x="22" y="110" width="46" height="25"/>'
-    +'<rect x="33" y="125" width="24" height="10"/>'
-    +'<path d="M30 110 A16 16 0 0 1 60 110"/>'
-    +'<path d="M5 8 A3 3 0 0 0 8 5"/><path d="M82 5 A3 3 0 0 0 85 8"/>'
-    +'<path d="M8 135 A3 3 0 0 0 5 132"/><path d="M85 132 A3 3 0 0 0 82 135"/></g>'
-    +'<circle cx="45" cy="70" r="1.3" fill="rgba(27,26,58,.3)"/>'
-    +'<circle cx="45" cy="22" r="1.2" fill="rgba(27,26,58,.3)"/>'
-    +'<circle cx="45" cy="118" r="1.2" fill="rgba(27,26,58,.3)"/>'
-    +'<rect x="40" y="3.4" width="10" height="1.6" fill="rgba(27,26,58,.4)"/>'
-    +'<rect x="40" y="135" width="10" height="1.6" fill="rgba(27,26,58,.4)"/>'
-    +marks.join("")+'</svg>'
-    +'<div class="pl-pitch-lg"><span class="lg-m"></span>主'+(sub?'<span class="lg-s"></span>副':'')+'</div></div>';
+  const parts=(posStr||"").split("|").map(s=>s.trim());
+  const main=PITCH_EN[parts[0]]||"", sub=PITCH_EN[parts[1]]||"";
+  const mp=PITCH_POS[main], sp=PITCH_POS[sub];
+  let link="", marks="";
+  if(mp&&sp){
+    const mx=(mp[0]+sp[0])/2+(mp[0]===sp[0]?10:0);
+    const my=(mp[1]+sp[1])/2;
+    link='<path d="M'+mp[0]+' '+mp[1]+' Q'+mx+' '+my+' '+sp[0]+' '+sp[1]+'" fill="none" stroke="rgba(109,40,217,.36)" stroke-width="1.3" stroke-dasharray="3 2.5" stroke-linecap="round"/>';
+  }
+  if(sp){
+    marks+='<circle cx="'+sp[0]+'" cy="'+sp[1]+'" r="10.5" fill="rgba(201,162,39,.14)"/>'
+      +'<circle cx="'+sp[0]+'" cy="'+sp[1]+'" r="7" fill="#fffdf5" stroke="#c9a227" stroke-width="1.6"/>'
+      +'<text x="'+sp[0]+'" y="'+(sp[1]+2.2)+'" text-anchor="middle" font-size="5.6" font-weight="800" fill="#8f6d1b">'+sub+'</text>';
+  }
+  if(mp){
+    marks+='<circle cx="'+mp[0]+'" cy="'+mp[1]+'" r="15" fill="rgba(109,40,217,.12)"/>'
+      +'<circle cx="'+mp[0]+'" cy="'+mp[1]+'" r="10.5" fill="rgba(109,40,217,.22)"/>'
+      +'<circle cx="'+mp[0]+'" cy="'+mp[1]+'" r="7.8" fill="url(#pBeacon)" stroke="#ffffff" stroke-width="1.5"/>'
+      +'<text x="'+mp[0]+'" y="'+(mp[1]+2.3)+'" text-anchor="middle" font-size="5.8" font-weight="800" fill="#ffffff">'+main+'</text>';
+  }
+  return '<svg viewBox="0 0 100 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="球场站位热区图">'
+    +'<defs>'
+      +'<linearGradient id="pBeacon" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>'
+      +'<clipPath id="pClip"><rect x="6" y="6" width="88" height="160" rx="8"/></clipPath>'
+    +'</defs>'
+    /* Subtle mowed porcelain-lavender pitch stripes */
+    +'<g clip-path="url(#pClip)">'
+      +'<rect x="6" y="6" width="88" height="160" fill="#ffffff"/>'
+      +'<rect x="6" y="6" width="88" height="20" fill="#f6f3fe"/>'
+      +'<rect x="6" y="46" width="88" height="20" fill="#f6f3fe"/>'
+      +'<rect x="6" y="86" width="88" height="20" fill="#f6f3fe"/>'
+      +'<rect x="6" y="126" width="88" height="20" fill="#f6f3fe"/>'
+    +'</g>'
+    /* Architectural pitch markings */
+    +'<g fill="none" stroke="rgba(76,29,149,.26)" stroke-width="1.05">'
+      +'<rect x="6" y="6" width="88" height="160" rx="8"/>'
+      +'<line x1="6" y1="86" x2="94" y2="86"/>'
+      +'<circle cx="50" cy="86" r="13.5"/>'
+      +'<rect x="24" y="6" width="52" height="28"/>'
+      +'<rect x="36" y="6" width="28" height="11"/>'
+      +'<path d="M35 34 A17 17 0 0 0 65 34"/>'
+      +'<rect x="24" y="138" width="52" height="28"/>'
+      +'<rect x="36" y="155" width="28" height="11"/>'
+      +'<path d="M35 138 A17 17 0 0 1 65 138"/>'
+      +'<path d="M6 10 A4 4 0 0 0 10 6"/><path d="M90 6 A4 4 0 0 0 94 10"/>'
+      +'<path d="M10 166 A4 4 0 0 0 6 162"/><path d="M94 162 A4 4 0 0 0 90 166"/>'
+    +'</g>'
+    +'<circle cx="50" cy="86" r="1.5" fill="rgba(76,29,149,.32)"/>'
+    +'<circle cx="50" cy="24" r="1.3" fill="rgba(76,29,149,.32)"/>'
+    +'<circle cx="50" cy="148" r="1.3" fill="rgba(76,29,149,.32)"/>'
+    +'<rect x="42" y="3.8" width="16" height="2.2" rx="1" fill="rgba(76,29,149,.42)"/>'
+    +'<rect x="42" y="166" width="16" height="2.2" rx="1" fill="rgba(76,29,149,.42)"/>'
+    +link+marks
+  +'</svg>';
 }
-function openPlayer(i){
-  const p=PLAYERS[i], box=$("#player-detail"), own=playerPhotos(p);
+
+function openPlayer(i,silent){
+  if(i<0||i>=PLAYERS.length)return;
+  curPlayerIdx=i;
+  const p=PLAYERS[i], box=$("#player-detail");
+  const posInfo=parsePos(p), mts=playerMatches(p), own=playerPhotos(p);
+  const wins=mts.filter(m=>m.res==="W").length;
   const nm=esc(p.name||("球员"+p.num+"号"));
-  let ph='<div class="state glass" style="padding:34px 20px;font-size:13px">TA的个人照整理中，敬请期待</div>';
-  if(own.length){
-    ph='<div class="album-card glass" style="margin-bottom:0"><div class="grid">'+own.map(x=>{
-      const idx=photos.indexOf(x);
-      return '<div class="ph" data-i="'+idx+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\')"></div>';
-    }).join("")+'</div></div>';
-  }
-  const posTxt=p.pos?p.pos.split("|").join(" / "):"";
-  const mts=MATCHES.filter(m=>m.roster&&m.roster.split("、").indexOf(p.name)>=0);
-  let mtsHtml='';
+
+  $("#pl-idx").textContent=(i+1)+" / "+PLAYERS.length;
+
+  /* Hero Dossier */
+  const subParts=[
+    p.class,
+    posInfo.main?("主打 "+posInfo.main+(posInfo.mainCode!=="—"?" ("+posInfo.mainCode+")":"")):"",
+    posInfo.sub?("兼任 "+posInfo.sub):"",
+    p.birth?fmtBirth(p.birth):""
+  ].filter(Boolean);
+
+  let html=
+    '<div class="pd-hero glass">'
+      +'<div class="pd-banner">'
+        +'<div class="pd-wm" aria-hidden="true">'+pad2(p.num)+'</div>'
+        +'<div class="pd-crest-wm"><img src="assets/logo-crest.png?v=2" alt="队徽"></div>'
+        +'<div class="pd-top-badges">'
+          +'<span class="pd-no-badge">NO. '+pad2(p.num)+'</span>'
+          +(p.hist?'<span class="pd-chip-lite">'+esc(p.hist)+'</span>':'')
+          +(p.team?'<span class="pd-chip-lite">'+esc(p.team)+'</span>':'')
+        +'</div>'
+        +'<div class="pd-name-block">'
+          +'<div class="pd-name"><span>'+nm+'</span>'+cBadgeHtml(p,true)+'</div>'
+          +'<div class="pd-subline">'+esc(subParts.join(" · ")||"信息待录入")+'</div>'
+          +(p.bd?'<div class="pd-honor"><span>✦</span><span>'+esc(p.bd)+' · 荣誉徽章</span></div>':'')
+        +'</div>'
+      +'</div>'
+      +'<div class="pd-stats">'
+        +'<div class="pd-stat"><div class="v royal">'+mts.length+'</div><div class="k">已记录出场</div></div>'
+        +'<div class="pd-stat"><div class="v">'+wins+'</div><div class="k">出战胜场</div></div>'
+        +'<div class="pd-stat"><div class="v">'+own.length+'</div><div class="k">个人影像</div></div>'
+      +'</div>'
+    +'</div>';
+
+  /* Tactical Pitch & Role Intelligence Card */
+  html+='<div class="pd-tactic glass">'
+    +'<div class="pd-tactic-hd">'
+      +'<div class="pd-tactic-t">场上定位与战术热区</div>'
+      +'<div class="pd-legend"><span><i class="pd-dot-m"></i>主位置</span>'+(posInfo.sub?'<span><i class="pd-dot-s"></i>副位置</span>':'')+'</div>'
+    +'</div>'
+    +'<div class="pd-tactic-body">'
+      +'<div class="pd-pitch-box">'+pitchSVG(p.pos)+'</div>'
+      +'<div class="pd-roles">'
+        +'<div class="pd-role-item primary">'
+          +'<div class="pd-role-top"><span class="pd-role-lbl">主位置 · MAIN</span><span class="pd-role-code">'+esc(posInfo.mainCode)+'</span></div>'
+          +'<div class="pd-role-name">'+esc(posInfo.main||"待录入")+'</div>'
+          +(POS_DESC[posInfo.main]?'<div class="pd-role-desc">'+esc(POS_DESC[posInfo.main])+'</div>':'')
+        +'</div>'
+        +(posInfo.sub?(
+          '<div class="pd-role-item">'
+            +'<div class="pd-role-top"><span class="pd-role-lbl">副位置 · SUB</span><span class="pd-role-code sub">'+esc(posInfo.subCode)+'</span></div>'
+            +'<div class="pd-role-name">'+esc(posInfo.sub)+'</div>'
+            +(POS_DESC[posInfo.sub]?'<div class="pd-role-desc">'+esc(POS_DESC[posInfo.sub])+'</div>':'')
+          +'</div>'
+        ):'')
+      +'</div>'
+    +'</div>'
+    +'<div class="pd-facts">'
+      +'<div class="pd-fact"><div class="k">所在班级</div><div class="v">'+esc(p.class||"—")+'</div></div>'
+      +'<div class="pd-fact"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div>'
+      +'<div class="pd-fact"><div class="k">队内分组</div><div class="v">'+esc(p.team||"—")+'</div></div>'
+      +'<div class="pd-fact"><div class="k">'+(p.birth?"出生年月":"球衣号码")+'</div><div class="v">'+esc(p.birth?fmtBirth(p.birth):("第 "+p.num+" 号"))+'</div></div>'
+    +'</div>'
+  +'</div>';
+
+  /* Match History Timeline */
+  html+='<div class="sec-head"><span class="sec-title">比赛经历</span><span class="sec-sub">'+(mts.length?("共 "+mts.length+" 场 · 点击展开详情"):"暂无记录")+'</span></div>';
   if(mts.length){
-    mtsHtml='<div class="sec-title">比赛经历 · '+mts.length+' 场</div><div class="glass" style="border-radius:var(--radius);padding:4px 16px;font-size:13px;line-height:1.7">'+mts.map(m=>{
-      const r=m.res==="W"?'<span style="color:#16a34a;font-weight:600">胜</span>':m.res==="L"?'<span style="color:#dc2626;font-weight:600">负</span>':'<span style="color:var(--sub)">'+(m.comp==="热身赛"?"热身":"—")+'</span>';
-      return '<div style="display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)"><span style="color:var(--sub);font-variant-numeric:tabular-nums;flex:none">'+m.d.slice(5).replace("-",".")+'</span><span style="flex:1;min-width:0">'+esc((m.form||m.comp)+" · "+m.opp)+'</span><span style="flex:none">'+r+'</span></div>';
+    html+='<div class="pd-matches glass">'+mts.map(m=>{
+      const y=m.d.slice(0,4), md=m.d.slice(5).replace("-",".");
+      const isPen=m.detail&&m.detail.includes("点球");
+      const pill=m.res==="W"?'<span class="res-pill w">'+(isPen?'点球胜':'胜')+'</span>':m.res==="L"?'<span class="res-pill l">负</span>':(m.comp==="热身赛"?'<span class="res-pill d">热身</span>':'<span class="res-pill n">未录</span>');
+      const sc=m.score?'<span class="pm-score">'+m.score[0]+':'+m.score[1]+'</span>':(m.win?'<span class="pm-score" style="font-size:12.5px;color:var(--royal-700)">'+esc(m.win)+'</span>':'');
+      const mPhotos=photos.filter(x=>x.a==="比赛照"&&x.d===m.d);
+      const expParts=[];
+      if(m.venue&&m.venue!=="—")expParts.push('<div><strong>地点：</strong>'+esc(m.venue)+(m.time?' · '+esc(m.time):'')+'</div>');
+      if(m.detail)expParts.push('<div><strong>赛况：</strong>'+esc(m.detail)+'</div>');
+      if(m.half)expParts.push('<div><strong>进程：</strong>'+esc(m.half)+'</div>');
+      if(m.note)expParts.push('<div><strong>备注：</strong>'+esc(m.note)+'</div>');
+      if(mPhotos.length){
+        expParts.push('<div class="mt-photos">'+mPhotos.slice(0,6).map(x=>'<div class="ph" data-i="'+photos.indexOf(x)+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\');this.parentNode.classList.add(\'loaded\')"></div>').join("")+'</div>');
+      }
+      if(!expParts.length)expParts.push('<div style="color:var(--muted)">本场暂无更多赛况备注</div>');
+      return '<div class="pm-item">'
+        +'<div class="pm-row">'
+          +'<div class="pm-date"><div class="y">'+y+'</div><div class="md">'+md+'</div></div>'
+          +'<div class="pm-info"><div class="pm-opp">'+esc(m.opp)+'</div><div class="pm-meta">'+esc(m.form||m.comp)+'</div></div>'
+          +'<div class="pm-right">'+sc+pill+'</div>'
+        +'</div>'
+        +'<div class="pm-exp">'+expParts.join("")+'</div>'
+      +'</div>';
     }).join("")+'</div>';
+  }else{
+    html+='<div class="state glass" style="padding:28px 18px"><div class="es-s" style="margin-top:0">暂无关联对外比赛记录</div></div>';
   }
-  box.innerHTML='<div class="pl-detail-head glass"><div class="pl-avatar">'+p.num+'</div><div><div class="pl-nm">'+nm+(p.bd?'<span class="lh-c">C</span>':'')+'</div><div class="pl-pz">'+esc([posTxt,p.class].filter(Boolean).join(" · ")||"信息待录入")+(p.birth?(" · "+esc(fmtBirth(p.birth))):"")+'</div></div>'+(p.pos?pitchSVG(p.pos):'')+'</div>'
-    +'<div class="pl-meta"><div class="m glass"><div class="k">姓名</div><div class="v">'+nm+'</div></div><div class="m glass"><div class="k">球衣号码</div><div class="v">'+p.num+' 号</div></div><div class="m glass"><div class="k">班级</div><div class="v">'+esc(p.class||"—")+'</div></div><div class="m glass"><div class="k">历史组别</div><div class="v">'+esc(p.hist||"—")+'</div></div><div class="m glass"><div class="k">场上位置</div><div class="v">'+esc(posTxt||"—")+'</div></div></div>'+(mtsHtml)
-    +'<div class="sec-title">表现记录</div>'
-    +(p.perf?'<div class="glass" style="border-radius:var(--radius);padding:14px 16px;font-size:13.5px;line-height:1.7;white-space:pre-line">'+esc(p.perf)+'</div>'
-            :'<div class="state glass" style="padding:30px 20px;font-size:13px;margin-bottom:0">表现记录待补充</div>')
-    +'<div class="sec-title">TA的照片</div>'+ph;
-  box.querySelectorAll(".ph").forEach(el=>el.addEventListener("click",()=>openLb(+el.dataset.i)));
-  setView("player");
+
+  /* Performance Notes */
+  html+='<div class="sec-head"><span class="sec-title">表现记录</span><span class="sec-sub">教练评语</span></div>';
+  html+=p.perf
+    ?'<div class="pd-note glass">'+esc(p.perf)+'</div>'
+    :'<div class="state glass" style="padding:28px 18px"><div class="es-s" style="margin-top:0">表现记录待教练补充</div></div>';
+
+  /* Personal Photo Gallery */
+  html+='<div class="sec-head"><span class="sec-title">个人影像</span><span class="sec-sub">'+(own.length?(own.length+" 张"):"整理中")+'</span></div>';
+  if(own.length){
+    html+='<div class="album-card glass" style="margin-bottom:0"><div class="grid" style="padding-top:12px">'+own.map(x=>{
+      const idx=photos.indexOf(x);
+      return '<div class="ph" data-i="'+idx+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\');this.parentNode.classList.add(\'loaded\')"></div>';
+    }).join("")+'</div></div>';
+  }else{
+    html+='<div class="state glass" style="padding:32px 18px">'
+      +'<svg class="ico" style="width:36px;height:36px;margin-bottom:8px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.8"/><path d="M21 15l-5-5L5 21"/></svg>'
+      +'<div class="es-t" style="font-size:13px">个人影像整理中</div><div class="es-s">照片按 p'+p.num+'_ 归档后将自动展示于此</div></div>';
+  }
+
+  box.innerHTML=html;
+  box.querySelectorAll(".pm-item").forEach(el=>el.addEventListener("click",()=>el.classList.toggle("open")));
+  box.querySelectorAll(".ph").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();openLb(+el.dataset.i)}));
+
+  if(!silent)setView("player");
+  else updateTopbarMeta();
 }
 $("#btn-back").addEventListener("click",()=>setView("players"));
+$("#pl-prev").addEventListener("click",()=>openPlayer((curPlayerIdx-1+PLAYERS.length)%PLAYERS.length));
+$("#pl-next").addEventListener("click",()=>openPlayer((curPlayerIdx+1)%PLAYERS.length));
 
-/* ---- 训练评价（独立模块：考勤/纪律/表现，不放球员档案） ---- */
-/* ---- 比赛记录（对外 14 场 + 队内对抗；数据来自教练汇总 2026-12-15） ----
-   字段：d日期/comp赛事/form形式/opp对手/venue地点/home true主 false客 null未记/time时间/
-   score:[我方,对方](无则null)/win完胜等特殊结果/res W|L|null/detail比分细节/half进程/
-   roster参与人员/note备注。人名按球员档案标准写法（曦→熙、候→侯）。 */
-const MATCH_ICON='<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M7 6H4.5a1 1 0 0 0-1 1.2C4 7.8 5.4 9 7.5 9M17 6h2.5a1 1 0 0 1 1 1.2C20 7.8 18.6 9 16.5 9"/></svg>';
-const MATCHES=[
- {d:'2026-11-09',comp:'区级比赛',form:'龙华杯 · 淘汰赛',opp:'观湖实验学校',venue:'行知小学',home:false,score:[1,4],res:'L',time:'08:20-09:10',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
- {d:'2026-11-04',comp:'区级比赛',form:'龙华杯 · 小组赛第3场',opp:'丹堤实验学校',venue:'行知小学',home:false,score:[2,2],res:'W',time:'10:00-10:50',detail:'常规时间 2:2，点球 3:2 胜',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
- {d:'2026-11-03',comp:'区级比赛',form:'龙华杯 · 小组赛第2场',opp:'深中龙华',venue:'行知小学2号场',home:false,score:[4,1],res:'W',time:'09:00-09:50',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
- {d:'2026-11-02',comp:'区级比赛',form:'龙华杯 · 小组赛第1场',opp:'清湖小学',venue:'行知小学1号场',home:false,score:[5,3],res:'W',time:'10:20-11:10',roster:'梁兆麒、詹晨希、陈峻和、陈志程、钟文皓、易行川、姜力嘉、胡奕宸、林泓毅、刘嘉含、朱子文、李弈廷'},
- {d:'2026-10-30',comp:'热身赛',opp:'龙为小学（三年级）',venue:'—',home:null},
- {d:'2026-10-25',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第2场',opp:'民治中学小学部',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制，小组赛末场，赛后区赛收官；比赛服紫黑紫；比分群内未公布',roster:'熊晨熙、梁兆麒、戚俊谦、侯肖恩、满翊杰、官子淇、王子谦、易安然、沈柏成、林炫凯、朱光浩、易行川、贾文赫、朱子文'},
- {d:'2026-10-17',comp:'区级比赛',form:'龙华杯 · 甲组小组赛第1场',opp:'龙华中心小学',venue:'美中学校',home:false,time:'16:40-17:50',detail:'甲组（4-6年级）八人制；比赛服上白下紫白袜；比分群内未公布',roster:'熊晨熙、梁兆麒、戚俊谦、侯肖恩、满翊杰、官子淇、王子谦、易安然、沈柏成、林炫凯、朱光浩、易行川、贾文赫、朱子文'},
- {d:'2026-09-19'
-,comp:'友谊赛',form:'三校循环',opp:'深圳中学光明 · 清湖小学',venue:'深圳中学光明城',home:false,note:'全员可进校观赛，需提前补报家长姓名、电话及车牌号'},
- {d:'2026-09-12',comp:'校际比赛',opp:'未来小学',venue:'陶吓创意园足球场',home:false,note:'无球衣者可穿校服参加'},
- {d:'2026-09-05',comp:'友谊赛',opp:'清湖小学',venue:'清湖小学',home:false,res:'W',win:'完胜',note:'比分未公布；满翊杰当日请假'},
- {d:'2026-06-23',comp:'友谊赛',opp:'未来小学（三、四年级）',venue:'未来小学',home:false,note:'需交比赛安全责任书'},
- {d:'2026-05-17',comp:'校际比赛',form:'二、三、四年级',opp:'龙华中心小学',venue:'龙华中心小学场地',home:false,note:'分三四年级与二年级两场同时进行，当天有进球记录'},
- {d:'2026-05-10',comp:'校际比赛',form:'二、三年级',opp:'深圳中学光明',venue:'本校',home:true,roster:'戚俊谦、侯肖恩、满翊杰、王子谦、熊晨熙、官子淇、温承瑜、易安然、郑弘远'},
- {d:'2025-12-27',comp:'友谊赛',form:'七人制',opp:'华盛学校（四、五年级）',venue:'本校',home:true,note:'王嘉诚赛前请假；每名队员限一名家长观赛'},
- {d:'2025-11-21',comp:'区级比赛',opp:'深圳高级中学北校区',venue:'玉龙学校',home:false,score:[1,10],res:'L',time:'08:00 集合',roster:'沈柏成、王子谦、熊晨熙、满翊杰、朱光浩、戚俊谦、贾文赫、梁兆麒、王嘉诚、李坤航'},
- {d:'2025-11-17',comp:'区级比赛',opp:'万科双语学校',venue:'玉龙学校',home:false,score:[2,4],res:'L',half:'上半场 2:1 领先',roster:'沈柏成、王子谦、熊晨熙、满翊杰、朱光浩、戚俊谦、贾文赫、梁兆麒、王嘉诚、李坤航'},
- {d:'2025-11-16',comp:'区级比赛',form:'第二场',opp:'华南实验学校',venue:'龙华实验学校',home:false,roster:'15 人大名单',note:'官子淇发烧请假，实际可上场 14 人'},
- {d:'2025-11-15',comp:'区级比赛',form:'第一场 · 五人制',opp:'龙华中心小学',venue:'玉龙学校',home:false,score:[2,3],res:'L',roster:'15 人大名单全员参加，每场 5 人上场'},
- {d:'2025-11-08',comp:'友谊赛',opp:'清湖小学',venue:'本校足球场',home:true,score:[7,2],res:'W',roster:'熊晨熙、侯肖恩、朱光浩、易安然、戚俊谦、沈柏成、温承瑜、王嘉诚、王子谦、梁兆麒、官子淇、李坤航、贾文赫、满翊杰、郑雍霖',note:'15 人大名单全员参加'},
- {d:'2025-04-26',comp:'外出交流赛',form:'队史首场外出比赛',opp:'深圳中学光明城学校小学足球队',venue:'深圳中学光明科学城学校',home:false,score:[1,12],res:'L',time:'09:50 开赛',detail:'三节比分 0:5、1:2、0:5（我方在前）',note:'双方各 5 名家长现场观赛'},
- {d:'2024-11-13',comp:'区级比赛',form:'赛规定额 10 人大名单',opp:'对手未公布',venue:'—',home:null,roster:'熊晨熙（守门员）、侯肖恩、朱光浩、姚宗辰、易安然、戚俊谦、沈柏成、温承瑜、王梓旭、王子谦',note:'名单 11-13 公布，比赛日期未在群内公布'}
-];
-const INTERNAL=[
- {d:'2025-11-24',note:'宣传片拍摄后的队内比赛，全体队员参加'},
- {d:'2025-09-30',note:'队内比赛'},
- {d:'2025-06-18',note:'队内对抗，绿队落后仍奋力追赶'},
- {d:'2025-03-19',note:'队内对抗，红队获胜'}
-];
+/* ==========================================================================
+   9. MATCH RECORDS (#view-matches) — With Clickable Player Roster Chips
+   ========================================================================== */
 function renderMatches(){
   const box=$("#matches-box");
-  const W=MATCHES.filter(m=>m.res==="W").length,L=MATCHES.filter(m=>m.res==="L").length,D=MATCHES.filter(m=>m.res==="D").length,NR=MATCHES.filter(m=>!m.res&&m.comp!=="热身赛").length;
+  const W=MATCHES.filter(m=>m.res==="W").length;
+  const L=MATCHES.filter(m=>m.res==="L").length;
+  const D=MATCHES.filter(m=>m.res==="D").length;
+  const NR=MATCHES.filter(m=>!m.res&&m.comp!=="热身赛").length;
   let gf=0,ga=0;MATCHES.forEach(m=>{if(m.score){gf+=m.score[0];ga+=m.score[1]}});
-  let html='<div class="mt-hero glass"><div class="mt-hero-top"><span class="mt-hero-t">对外比赛战绩</span><span class="mt-hero-n">2024.10 – 2026.12 · '+MATCHES.length+' 场</span></div>'
-    +'<div class="mt-stats"><div class="st"><div class="sv w">'+W+'</div><div class="sk">胜</div></div><div class="st"><div class="sv">'+D+'</div><div class="sk">平</div></div><div class="st"><div class="sv l">'+L+'</div><div class="sk">负</div></div><div class="st"><div class="sv">'+NR+'</div><div class="sk">比分未记录</div></div></div>'
-    +'<div class="mt-ga">进 '+gf+' 球 · 失 '+ga+' 球（仅计已记录比分场次）· 另有热身赛 1 场</div></div>';
-  html+=MATCHES.map((m,i)=>{
-    const res=m.res==="W"?'<span class="mt-res w">胜</span>':m.res==="L"?'<span class="mt-res l">负</span>':(m.comp==="热身赛"?'<span class="mt-res">热身</span>':'<span class="mt-res">未记录</span>');
+  const gfPct=(gf+ga)?Math.round((gf/(gf+ga))*100):50;
+
+  const filters=["全部","区级比赛","友谊赛","校际/交流"];
+  const list=MATCHES.filter(m=>{
+    if(mtFilter==="全部")return true;
+    if(mtFilter==="校际/交流")return m.comp==="校际比赛"||m.comp==="外出交流赛"||m.comp==="热身赛";
+    return m.comp===mtFilter;
+  });
+
+  let html=
+    '<div class="mt-hero glass">'
+      +'<div class="mt-hero-banner">'
+        +'<div class="mt-hero-top"><span class="mt-hero-t">对外比赛战绩</span><span class="mt-hero-n">2024.10 – 2026.12 · 共 '+MATCHES.length+' 场</span></div>'
+      +'</div>'
+      +'<div class="mt-stats">'
+        +'<div class="st"><div class="sv w">'+W+'</div><div class="sk">胜场</div></div>'
+        +'<div class="st"><div class="sv">'+D+'</div><div class="sk">平局</div></div>'
+        +'<div class="st"><div class="sv l">'+L+'</div><div class="sk">负场</div></div>'
+        +'<div class="st"><div class="sv">'+NR+'</div><div class="sk">未录比分</div></div>'
+      +'</div>'
+      +'<div class="mt-ga-wrap">'
+        +'<div class="mt-ga-bar"><div class="gf" style="width:'+gfPct+'%"></div></div>'
+        +'<div class="mt-ga"><span>进 '+gf+' 球 · 失 '+ga+' 球（已记录比分场次）</span><span>含热身赛 1 场</span></div>'
+      +'</div>'
+    +'</div>'
+    +'<div class="pill-rail" style="margin-bottom:12px">'
+      +filters.map(f=>'<button class="pill-btn'+(mtFilter===f?' on':'')+'" data-mf="'+f+'">'+f+'</button>').join("")
+    +'</div>';
+
+  html+=list.map((m,i)=>{
+    const isPen=m.detail&&m.detail.includes("点球");
+    const pill=m.res==="W"?'<span class="res-pill w">'+(isPen?'点球胜':'胜')+'</span>':m.res==="L"?'<span class="res-pill l">负</span>':(m.comp==="热身赛"?'<span class="res-pill d">热身</span>':'<span class="res-pill n">未记录</span>');
     const dd=m.d.split("-");
-    const badge=(m.comp?'<span class="mt-badge">'+m.comp+'</span>':'')+(m.form?'<span class="mt-badge">'+m.form+'</span>':'');
-    const sc=m.score?'<div class="mt-sc"><span class="'+(m.score[0]>m.score[1]?'w':'')+'">'+m.score[0]+'</span><em>:</em><span class="'+(m.score[1]>m.score[0]?'w':'')+'">'+m.score[1]+'</span></div>':(m.win?'<div class="mt-sc win">'+m.win+'</div>':'<div class="mt-sc na">—</div>');
+    const badge=(m.comp?'<span class="mt-badge">'+esc(m.comp)+'</span>':'')+(m.form?'<span class="mt-badge">'+esc(m.form)+'</span>':'');
+    const sc=m.score
+      ?'<div class="mt-sc"><span class="'+(m.score[0]>m.score[1]?'w':'')+'">'+m.score[0]+'</span><em>:</em><span>'+m.score[1]+'</span></div>'
+      :(m.win?'<div class="mt-sc win">'+esc(m.win)+'</div>':'<div class="mt-sc na">—</div>');
     const pre=(m.home===true&&!m.venue.includes("本校"))?'主场 · ':(m.home===false?'客场 · ':'');
     const ven=pre+m.venue+(m.time?' · '+m.time:'');
-    let det='';
+
+    let det="";
     if(m.detail)det+='<div class="mt-row"><span class="k">比分细节</span><span class="v">'+esc(m.detail)+'</span></div>';
     if(m.half)det+='<div class="mt-row"><span class="k">比赛进程</span><span class="v">'+esc(m.half)+'</span></div>';
-    if(m.roster)det+='<div class="mt-row"><span class="k">参与人员</span><span class="v">'+esc(m.roster)+'</span></div>';
+    if(m.note)det+='<div class="mt-row"><span class="k">赛事备注</span><span class="v">'+esc(m.note)+'</span></div>';
+    if(m.roster){
+      const rawNames=rosterNames(m.roster);
+      if(rawNames.length>1){
+        det+='<div class="mt-row"><span class="k">出战名单</span><div class="v roster-chips">'+rawNames.map(rn=>{
+          const pi=findPlayerIndexByName(rn);
+          return pi>=0
+            ?'<button type="button" class="r-chip" data-pi="'+pi+'">#'+PLAYERS[pi].num+' '+esc(rn)+'</button>'
+            :'<span class="r-chip ghost">'+esc(rn)+'</span>';
+        }).join("")+'</div></div>';
+      }else{
+        det+='<div class="mt-row"><span class="k">出战名单</span><span class="v">'+esc(m.roster)+'</span></div>';
+      }
+    }
     const ph=photos.filter(x=>x.a==="比赛照"&&x.d===m.d);
-    if(ph.length)det+='<div class="mt-photos">'+ph.map(x=>'<div class="ph" data-i="'+photos.indexOf(x)+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\')"></div>').join("")+'</div>';
-    return '<div class="mt-card glass" data-i="'+i+'" style="animation-delay:'+Math.min(i*45,400)+'ms"><div class="mt-top"><span class="mt-d">'+dd[0]+'.'+dd[1]+'.'+dd[2]+'</span>'+badge+res+'</div><div class="mt-main"><div><div class="mt-opp">'+esc(m.opp)+'</div><div class="mt-ven">'+esc(ven)+'</div></div>'+sc+'</div>'+'<div class="mt-detail">'+det+'</div></div>';
+    if(ph.length){
+      det+='<div class="mt-photos">'+ph.map(x=>'<div class="ph" data-i="'+photos.indexOf(x)+'"><img loading="lazy" src="'+x.u+'" alt="" onload="this.classList.add(\'ok\');this.parentNode.classList.add(\'loaded\')"></div>').join("")+'</div>';
+    }
+    return '<article class="mt-card glass" style="animation-delay:'+Math.min(i*35,340)+'ms">'
+      +'<div class="mt-top"><span class="mt-d">'+dd[0]+'.'+dd[1]+'.'+dd[2]+'</span>'+badge+pill+'</div>'
+      +'<div class="mt-main"><div style="min-width:0"><div class="mt-opp">'+esc(m.opp)+'</div><div class="mt-ven">'+esc(ven)+'</div></div>'+sc+'</div>'
+      +(det?'<div class="mt-toggle-hint">点击查看赛况与出战名单 ›</div><div class="mt-detail">'+det+'</div>':'')
+    +'</article>';
   }).join("");
-  html+='<div class="sec-title">队内对抗 · '+INTERNAL.length+' 场</div><div class="mt-int glass">'+INTERNAL.map(x=>'<div class="di"><span class="d">'+x.d.replace(/-/g,'.')+'</span><span>'+esc(x.note)+'</span></div>').join("")+'</div>';
+
+  html+='<div class="sec-head"><span class="sec-title">队内对抗</span><span class="sec-sub">'+INTERNAL.length+' 场</span></div>'
+    +'<div class="mt-int glass">'+INTERNAL.map(x=>'<div class="di"><span class="d">'+x.d.replace(/-/g,'.')+'</span><span>'+esc(x.note)+'</span></div>').join("")+'</div>';
+
   box.innerHTML=html;
-  box.querySelectorAll(".mt-card").forEach(el=>el.addEventListener("click",()=>el.classList.toggle("open")));
+  box.querySelectorAll("[data-mf]").forEach(b=>b.addEventListener("click",()=>{mtFilter=b.dataset.mf;renderMatches()}));
+  box.querySelectorAll(".mt-card").forEach(el=>el.addEventListener("click",()=>{if(el.querySelector(".mt-detail"))el.classList.toggle("open")}));
+  box.querySelectorAll(".r-chip[data-pi]").forEach(btn=>btn.addEventListener("click",e=>{e.stopPropagation();openPlayer(+btn.dataset.pi)}));
   box.querySelectorAll(".mt-photos .ph").forEach(el=>el.addEventListener("click",e=>{e.stopPropagation();openLb(+el.dataset.i)}));
 }
 
-const EVAL_ICON='<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>';
-/* 评价记录：{d:'2026-09-14',type:'训练'|'比赛',topic:'传接球专项',
-   rec:{ <号码>:{att:'出|迟|假|缺',disc:1-5纪律,perf:1-5表现,note:'备注'} }} */
-const EVALS=[];
+/* ==========================================================================
+   10. TRAINING EVALUATIONS (#view-eval)
+   ========================================================================== */
 const ATT_LAB={出:"出勤",迟:"迟到",假:"请假",缺:"缺席"};
 const ATT_CLS={出:"a-ok",迟:"a-late",假:"a-lv",缺:"a-abs"};
 function PL(n){return PLAYERS.find(p=>p.num===n)||{num:n,name:""}}
@@ -858,23 +2082,26 @@ function evHeadHtml(e){
 function renderEval(){
   const box=$("#eval-box");
   if(!EVALS.length){
-    box.innerHTML='<div class="state glass">还没有评价记录<div class="es-s">每次训练/比赛后，把出勤情况与纪律、表现评价发给助手，即可添加到此处</div></div>';
+    box.innerHTML='<div class="state glass">'
+      +'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg>'
+      +'<div class="es-t">还没有评价记录</div>'
+      +'<div class="es-s">每次训练或比赛后录入考勤、纪律与表现星级，即可在这里按期查看</div></div>';
     return;
   }
   const list=EVALS.map((e,i)=>({e,i})).sort((a,b)=>a.e.d<b.e.d?1:-1);
-  box.innerHTML=list.map((x,k)=>'<div class="ev-card glass" data-i="'+x.i+'" style="animation-delay:'+Math.min(k*60,420)+'ms">'+evHeadHtml(x.e)+'<div class="ev-go">查看全队 ›</div></div>').join("");
+  box.innerHTML=list.map((x,k)=>'<div class="ev-card glass" data-i="'+x.i+'" style="animation-delay:'+Math.min(k*50,360)+'ms">'+evHeadHtml(x.e)+'<div class="ev-go">查看全队明细 ›</div></div>').join("");
   box.querySelectorAll(".ev-card").forEach(el=>el.addEventListener("click",()=>renderEvalPeriod(+el.dataset.i)));
 }
 function renderEvalPeriod(i){
   const e=EVALS[i]||{},box=$("#eval-box");
   const recs=Object.entries(e.rec||{}).map(([n,r])=>({num:+n,r})).sort((a,b)=>a.num-b.num);
-  let html='<button class="ev-back">‹ 返回评价列表</button>'
+  let html='<button class="btn-pill" id="ev-back" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>返回评价列表</button>'
     +'<div class="ev-head glass">'+evHeadHtml(e)+'</div>'
-    +'<div class="ev-legend">考勤 · <b class="lc-disc">纪律</b>（守时/服从/专注） · <b class="lc-perf">表现</b>（训练质量/临场发挥），点击球员行可看历次记录</div>'
+    +'<div class="ev-legend">考勤 · <b class="lc-disc">纪律</b>（守时/服从/专注） · <b class="lc-perf">表现</b>（训练质量/临场发挥），点击球员查看历次记录</div>'
     +'<div class="ev-rows">';
   for(const x of recs){
     const p=PL(x.num),nm=esc(p.name||("球员"+x.num+"号"));
-    html+='<div class="ev-row glass" data-n="'+x.num+'" style="animation-delay:'+Math.min(x.num*25,500)+'ms">'
+    html+='<div class="ev-row glass" data-n="'+x.num+'">'
       +'<div class="ev-av">'+x.num+'</div>'
       +'<div class="ev-nm"><div class="n">'+nm+'</div>'+(x.r.note?'<div class="ev-note">'+esc(x.r.note)+'</div>':'')+'</div>'
       +attPill(x.r.att)
@@ -884,7 +2111,7 @@ function renderEvalPeriod(i){
   }
   html+='</div>';
   box.innerHTML=html;
-  box.querySelector(".ev-back").addEventListener("click",()=>renderEval());
+  $("#ev-back").addEventListener("click",()=>renderEval());
   box.querySelectorAll(".ev-row").forEach(el=>el.addEventListener("click",()=>renderEvalPlayer(i,+el.dataset.n)));
   window.scrollTo(0,0);
 }
@@ -894,13 +2121,17 @@ function renderEvalPlayer(pi,n){
   const rec={};hist.forEach(x=>rec[x.e.d]=x.r);
   const ad=evAvg(rec,"disc"),ap=evAvg(rec,"perf");
   const pres=hist.filter(x=>x.r.att==="出").length;
-  let html='<button class="ev-back">‹ 返回本期评价</button>'
-    +'<div class="pl-detail-head glass"><div class="pl-avatar">'+n+'</div><div><div class="pl-nm">'+esc(p.name||("球员"+n+"号"))+(p.bd?'<span class="lh-c">C</span>':'')+'</div>'
-    +'<div class="pl-pz">'+pres+'/'+hist.length+' 次出勤 · 纪律均分 '+(ad?ad.toFixed(1):"—")+' · 表现均分 '+(ap?ap.toFixed(1):"—")+'</div></div></div>'
-    +'<div class="sec-title">历次记录</div><div class="ev-rows">';
+  let html='<button class="btn-pill" id="ev-back" style="margin-bottom:14px"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>返回本期评价</button>'
+    +'<div class="sq-hero glass"><div class="sq-hero-top">'
+      +'<div class="pl-jersey">'+n+'</div>'
+      +'<div class="sq-h-txt"><div class="sq-title">'+esc(p.name||("球员"+n+"号"))+cBadgeHtml(p,false)+'</div>'
+      +'<div class="sq-sub">'+pres+'/'+hist.length+' 次出勤 · 纪律均分 '+(ad?ad.toFixed(1):"—")+' · 表现均分 '+(ap?ap.toFixed(1):"—")+'</div></div>'
+    +'</div></div>'
+    +'<div class="sec-head"><span class="sec-title">历次记录</span><span class="sec-sub">'+hist.length+' 期</span></div>'
+    +'<div class="ev-rows">';
   for(const x of hist){
     html+='<div class="ev-row glass static">'
-      +'<div class="ev-rt ev-wide"><span class="k">'+esc(x.e.d)+' '+esc(x.e.type||"")+(x.e.topic?' · '+esc(x.e.topic):"")+'</span></div>'
+      +'<div class="ev-rt ev-wide" style="grid-column:1/3"><span class="k">'+esc(x.e.d)+' '+esc(x.e.type||"")+(x.e.topic?' · '+esc(x.e.topic):"")+'</span></div>'
       +attPill(x.r.att)
       +'<div class="ev-rt"><span class="k">纪律</span>'+stars(x.r.disc,"s-disc")+'</div>'
       +'<div class="ev-rt"><span class="k">表现</span>'+stars(x.r.perf,"s-perf")+'</div>'
@@ -909,11 +2140,13 @@ function renderEvalPlayer(pi,n){
   }
   html+='</div>';
   box.innerHTML=html;
-  box.querySelector(".ev-back").addEventListener("click",()=>renderEvalPeriod(pi));
+  $("#ev-back").addEventListener("click",()=>renderEvalPeriod(pi));
   window.scrollTo(0,0);
 }
 
-/* ---- 启动 ---- */
+/* ==========================================================================
+   11. BOOTSTRAP
+   ========================================================================== */
 document.body.classList.add("locked");
 if(passOk())unlock();
 </script>
